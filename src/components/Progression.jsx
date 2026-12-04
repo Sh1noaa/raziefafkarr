@@ -569,7 +569,7 @@ export default function Progression() {
           </h2>
 
           <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-500 font-normal leading-relaxed text-balance">
-            Charting the milestones from early formal education to executive leadership and honors.
+            Rekam jejak pendidikan, kepemimpinan organisasi, dan prestasi nasional Razief Afkar Rusli (Razief F. Afkar).
           </p>
         </div>
 

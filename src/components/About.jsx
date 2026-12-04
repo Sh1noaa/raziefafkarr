@@ -486,7 +486,7 @@ export default function About() {
                   </div>
 
                   <p className="font-['Inter'] text-sm sm:text-[14.5px] leading-relaxed text-neutral-900 font-normal">
-                    Seorang pelajar di SMKN 2 Purwakarta. Menjelajahi dunia kepemimpinan, organisasi,
+                    Razief Afkar Rusli — pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 2 Purwakarta. Menjelajahi dunia kepemimpinan, organisasi,
                     teknologi, dan pengembangan diri.
                   </p>
                 </div>
