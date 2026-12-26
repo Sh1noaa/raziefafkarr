@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
-import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -14,9 +13,6 @@ export default function Navbar({ onOpenContact }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const tabRefs = useRef({})
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 4, width: 68, ready: false })
-  const prefersReducedMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const smoothScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 })
 
   // Update sliding pill position on tab change, resize, and font load
   const updatePosition = useCallback(() => {
@@ -188,13 +184,6 @@ export default function Navbar({ onOpenContact }) {
           </button>
         </div>
       </nav>
-
-      {/* Scroll-Driven Reading Progress Hairline */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothScaleX, transformOrigin: 'left center' }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#111111]/85 pointer-events-none"
-      />
 
       {/* Mobile Navigation Drawer (< md) */}
       {isMobileMenuOpen && (

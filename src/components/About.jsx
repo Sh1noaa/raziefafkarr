@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   MousePointer2,
   Sparkles,
@@ -88,6 +89,7 @@ export default function About() {
   const toolTimerRef = useRef(null)
   const noTimerRef = useRef(null)
   const touchStartXRef = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
 
   // STATE 1: Floating Miro Toolbar visibility via IntersectionObserver (zero scroll overhead)
   const [isAboutVisible, setIsAboutVisible] = useState(false)
@@ -294,8 +296,14 @@ export default function About() {
           </p>
         </div>
 
-        {/* PERSONA BOARD CANVAS (Removed expensive full-board backdrop-blur for smooth mobile scrolling) */}
-        <div className="relative rounded-3xl bg-white/85 border border-black/[0.07] p-4 xs:p-5 sm:p-7 lg:p-10 shadow-[0_12px_45px_rgba(0,0,0,0.03)]">
+        {/* PERSONA BOARD CANVAS */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0.85, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
+          className="relative rounded-3xl bg-white/85 border border-black/[0.07] p-4 xs:p-5 sm:p-7 lg:p-10 shadow-[0_12px_45px_rgba(0,0,0,0.03)]"
+        >
           {/* Collaborator Cursors with Miro Tags (Desktop Only, safely positioned) */}
           <div
             aria-hidden="true"
@@ -768,9 +776,9 @@ export default function About() {
                         <div className="flex items-center gap-1.5">
                           {isPlayingMusic ? (
                             <div className="flex items-end gap-0.5 h-3 flex-none">
-                              <span className="w-1 h-3 bg-emerald-400 rounded-full animate-bounce" />
-                              <span className="w-1 h-2 bg-emerald-400 rounded-full animate-bounce [animation-delay:0.2s]" />
-                              <span className="w-1 h-3.5 bg-emerald-400 rounded-full animate-bounce [animation-delay:0.4s]" />
+                              <span className="w-1 h-3 bg-emerald-400 rounded-full animate-pulse" />
+                              <span className="w-1 h-2 bg-emerald-400 rounded-full animate-pulse [animation-delay:0.2s]" />
+                              <span className="w-1 h-3.5 bg-emerald-400 rounded-full animate-pulse [animation-delay:0.4s]" />
                             </div>
                           ) : (
                             <Music className="w-2.5 h-2.5 text-neutral-500 flex-none" />
@@ -969,7 +977,7 @@ export default function About() {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

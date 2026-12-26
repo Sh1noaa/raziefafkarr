@@ -21,38 +21,28 @@ import {
   ExternalLink,
 } from 'lucide-react'
 
-// Lightweight zero-dependency IntersectionObserver reveal (replaces ~140KB framer-motion)
+// Unified exponential ease-out scroll reveal (respects prefers-reduced-motion, stays visible by default)
 function Reveal({ children, className = '', delayMs = 0 }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setVisible(true)
-      return
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  const prefersReducedMotion = useReducedMotion()
 
   return (
-    <div
-      ref={ref}
-      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`reveal-item ${visible ? 'is-visible' : ''} ${className}`}
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.35, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0.01 }
+          : {
+              duration: 0.52,
+              delay: Math.min(delayMs, 200) / 1000,
+              ease: [0.16, 1, 0.3, 1],
+            }
+      }
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   )
 }
 
