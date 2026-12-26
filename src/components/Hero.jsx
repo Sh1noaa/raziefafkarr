@@ -10,6 +10,8 @@ import {
   Users,
   Layers,
   Lightbulb,
+  Pause,
+  Play,
 } from 'lucide-react'
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
@@ -57,8 +59,9 @@ const ORBIT_CARDS = [
   },
 ]
 
-export default function Hero({ onOpenResume }) {
+export default function Hero() {
   const [isConnected, setIsConnected] = useState(true)
+  const [isOrbitPaused, setIsOrbitPaused] = useState(false)
   const sectionRef = useRef(null)
   const bgSlideRef = useRef(null)
   const textSlideRef = useRef(null)
@@ -123,7 +126,10 @@ export default function Hero({ onOpenResume }) {
         aria-hidden="true"
         className="hidden xl:flex absolute top-3 left-12 2xl:left-24 items-center justify-center pointer-events-none select-none z-10"
       >
-        <div className="relative w-24 h-24 flex items-center justify-center animate-[spin_24s_linear_infinite]">
+        <div
+          style={{ animationPlayState: isOrbitPaused ? 'paused' : 'running' }}
+          className="relative w-24 h-24 flex items-center justify-center animate-[spin_24s_linear_infinite]"
+        >
           <svg className="w-full h-full" viewBox="0 0 100 100">
             <path
               id="circlePath"
@@ -227,20 +233,20 @@ export default function Hero({ onOpenResume }) {
         <div className="flex flex-wrap items-center justify-center gap-2.5 xs:gap-3.5 mb-2 sm:mb-4">
           <a
             href="#about"
-            className="group inline-flex items-center gap-2 px-4.5 xs:px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium transition-all duration-200 hover:bg-neutral-800 hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="group inline-flex items-center gap-2 min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium transition-all duration-200 hover:bg-neutral-800 hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
           >
             <span>Persona Map</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
           </a>
 
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="group inline-flex items-center gap-2 px-4.5 xs:px-5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-transparent border border-black/20 text-[#111111] text-xs sm:text-sm font-medium transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+          <a
+            href="/CV-Razief-Afkar-Rusli.pdf"
+            download="CV-Razief-Afkar-Rusli.pdf"
+            className="group inline-flex items-center gap-2 min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-transparent border border-black/20 text-[#111111] text-xs sm:text-sm font-medium transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
           >
-            <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+            <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
             <span>Download CV</span>
-          </button>
+          </a>
         </div>
       </motion.div>
 
@@ -366,7 +372,10 @@ export default function Hero({ onOpenResume }) {
               return (
                 <div
                   key={card.id}
-                  style={{ animationDelay: card.delay }}
+                  style={{
+                    animationDelay: card.delay,
+                    animationPlayState: isOrbitPaused ? 'paused' : 'running',
+                  }}
                   className="animate-orbit-dynamic absolute pointer-events-none select-none"
                 >
                   <div className="orbit-frosted-glass rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-2.5 md:p-3 w-[94px] xs:w-[112px] sm:w-[162px] md:min-w-[200px]">
@@ -445,13 +454,30 @@ export default function Hero({ onOpenResume }) {
           </div>
         </div>
 
-        <a
-          href="#about"
-          aria-label="Scroll to About Me"
-          className="group flex items-center justify-center w-8 h-8 rounded-full border border-black/15 bg-white/75 backdrop-blur-xs transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
-        >
-          <ChevronDown className="w-4 h-4 text-neutral-700 transition-transform duration-200 group-hover:translate-y-0.5" />
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsOrbitPaused((prev) => !prev)}
+            aria-pressed={isOrbitPaused}
+            aria-label={isOrbitPaused ? 'Lanjutkan animasi orbit' : 'Jeda animasi orbit'}
+            title={isOrbitPaused ? 'Lanjutkan animasi' : 'Jeda animasi'}
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-black/15 bg-white/80 text-neutral-700 hover:border-[#111111] hover:text-[#111111] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+          >
+            {isOrbitPaused ? (
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+          </button>
+
+          <a
+            href="#about"
+            aria-label="Scroll to About Me"
+            className="group flex items-center justify-center w-11 h-11 rounded-full border border-black/15 bg-white/80 transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+          >
+            <ChevronDown className="w-4 h-4 text-neutral-700 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   )

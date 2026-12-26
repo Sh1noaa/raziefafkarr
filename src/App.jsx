@@ -1,18 +1,51 @@
-import React, { useState, Suspense, lazy } from 'react'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import React, { useState, Suspense, lazy, Component } from 'react'
+import { ArrowUp, ArrowUpRight, RotateCcw } from 'lucide-react'
 import MobileIntro from './components/MobileIntro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ContactModal from './components/ContactModal'
-import ResumeModal from './components/ResumeModal'
 import QuickDock from './components/QuickDock'
 import SectionStage from './components/SectionStage'
 import LanyardBadge from './components/LanyardBadge'
 
-// Lazy-load below-the-fold sections for fast mobile First Contentful Paint & smaller initial chunk
 const About = lazy(() => import('./components/About'))
 const Projects = lazy(() => import('./components/Projects'))
 const Progression = lazy(() => import('./components/Progression'))
+
+class SectionErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false }
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          role="alert"
+          className="w-full max-w-3xl mx-auto px-4 py-16 text-center"
+        >
+          <p className="text-sm text-neutral-700 mb-4">
+            Bagian {this.props.label} gagal dimuat karena koneksi atau pembaruan versi.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-colors"
+          >
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <span>Muat Ulang Halaman</span>
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 function SectionFallback({ label }) {
   return (
@@ -30,48 +63,61 @@ function SectionFallback({ label }) {
 
 export default function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
-  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false)
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F9F9F9] text-[#111111] flex flex-col relative selection:bg-[#111111] selection:text-[#F9F9F9]">
-      {/* Mobile-Only Cinematic Intro Animation (width < 768px, once per session, tap to skip) */}
+      {/* Accessible Skip-to-Content Link for Keyboard Users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#111111] focus:text-white focus:text-xs focus:font-medium focus:shadow-lg"
+      >
+        Lompat ke konten utama
+      </a>
+
+      {/* Mobile-Only Intro Animation */}
       <MobileIntro />
 
       {/* Sticky Glass Navbar */}
       <Navbar onOpenContact={() => setIsContactModalOpen(true)} />
 
-      {/* Ragdoll Physics Lanyard anchored at top-right of Navbar, follows user scroll */}
+      {/* Weighted Ragdoll Lanyard pinned at top-right of Navbar */}
       <LanyardBadge />
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col w-full max-w-full">
+      <main id="main-content" className="flex-1 flex flex-col w-full max-w-full">
         {/* Hero Section */}
         <div
           id="home"
           className="scroll-mt-16 md:scroll-mt-20 min-h-[calc(100svh-60px)] lg:h-[calc(100dvh-68px)] lg:min-h-[640px] w-full max-w-full flex flex-col justify-between overflow-x-clip relative"
         >
-          <Hero onOpenResume={() => setIsResumeModalOpen(true)} />
+          <Hero />
         </div>
 
-        {/* SECTION: ABOUT ME ("My Persona Map" Miro Digital Vision Board) */}
+        {/* SECTION: ABOUT ME */}
         <SectionStage>
-          <Suspense fallback={<SectionFallback label="About" />}>
-            <About />
-          </Suspense>
+          <SectionErrorBoundary label="About">
+            <Suspense fallback={<SectionFallback label="About" />}>
+              <About />
+            </Suspense>
+          </SectionErrorBoundary>
         </SectionStage>
 
-        {/* SECTION: SELECTED PROJECTS (MP4 Spotlight & Scroll Fan-Out) */}
+        {/* SECTION: SELECTED PROJECTS */}
         <SectionStage>
-          <Suspense fallback={<SectionFallback label="Projects" />}>
-            <Projects />
-          </Suspense>
+          <SectionErrorBoundary label="Projects">
+            <Suspense fallback={<SectionFallback label="Projects" />}>
+              <Projects />
+            </Suspense>
+          </SectionErrorBoundary>
         </SectionStage>
 
-        {/* SECTION: PROGRESSION (Timeline, Leadership Orbit, Honors & TOEFL 557) */}
+        {/* SECTION: PROGRESSION & TOEFL 557 */}
         <SectionStage>
-          <Suspense fallback={<SectionFallback label="Progression" />}>
-            <Progression />
-          </Suspense>
+          <SectionErrorBoundary label="Progression">
+            <Suspense fallback={<SectionFallback label="Progression" />}>
+              <Progression />
+            </Suspense>
+          </SectionErrorBoundary>
         </SectionStage>
       </main>
 
@@ -111,19 +157,12 @@ export default function App() {
       </footer>
 
       {/* Expandable Bottom Quick-Dock */}
-      <QuickDock
-        onOpenContact={() => setIsContactModalOpen(true)}
-        onOpenResume={() => setIsResumeModalOpen(true)}
-      />
+      <QuickDock onOpenContact={() => setIsContactModalOpen(true)} />
 
-      {/* Shared Modals */}
+      {/* Contact Modal */}
       <ContactModal
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
-      />
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
       />
     </div>
   )

@@ -4,7 +4,7 @@ import { Mail, FileText, Award, Code2, X } from 'lucide-react'
 
 const SPRING_DOCK = { type: 'spring', stiffness: 420, damping: 30, mass: 0.75 }
 
-export default function QuickDock({ onOpenContact, onOpenResume }) {
+export default function QuickDock({ onOpenContact }) {
   const [isOpen, setIsOpen] = useState(false)
   const dockRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
@@ -85,19 +85,18 @@ export default function QuickDock({ onOpenContact, onOpenResume }) {
             <span className="text-[10.5px] font-medium text-neutral-800 mt-1">Kontak</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(false)
-              onOpenResume()
-            }}
+          <a
+            href="/CV-Razief-Afkar-Rusli.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
             className="group flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1.5 rounded-2xl hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
             <span className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
               <FileText className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">CV</span>
-          </button>
+            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">CV PDF</span>
+          </a>
 
           <button
             type="button"
