@@ -93,9 +93,9 @@ export const PROJECTS_DATA = [
     tagline: 'Website resmi dan sistem pendaftaran SPMB online untuk PAUD KB Ar-Rahman Purwakarta (NPSN 69827495).',
     summary:
       'Sistem informasi sekolah dan penerimaan peserta didik baru daring untuk KB Ar-Rahman di bawah Yayasan Ilmu Berkah Utama, Purwakarta. Menghubungkan portal profil sekolah dengan formulir SPMB online, unggah berkas terkompresi, cetak bukti pendaftaran PNG, hingga dasbor verifikasi admin.',
-    liveUrl: 'https://kbarrahman.web.id',
+    liveUrl: 'https://kb-arrahman.vercel.app',
     repoUrl: 'https://github.com/Sh1noaa/kb-arrahman-web',
-    displayDomain: 'kbarrahman.web.id',
+    displayDomain: 'kb-arrahman.vercel.app',
     icon: '/projects/arrahman-icon.webp',
     iconBg: 'bg-[#EFF8FF]',
     accentHex: '#0284C7',
@@ -217,13 +217,13 @@ export const PROJECTS_DATA = [
     previews: [
       {
         src: '/projects/digisafe-preview-1.webp',
-        alt: 'Antarmuka utama DigiSafe Purwakarta untuk literasi keamanan digital',
-        caption: 'Portal & 6 Minigame Siber',
+        alt: 'Tampilan beranda live DigiSafe Purwakarta untuk literasi keamanan digital',
+        caption: 'Beranda & Akses Edukasi',
       },
       {
-        src: '/projects/digisafe-icon.webp',
-        alt: 'Identitas resmi DigiSafe Purwakarta',
-        caption: 'Bot Digika & Forum Warga',
+        src: '/projects/digisafe-preview-2.webp',
+        alt: 'Tampilan fitur streak harian dan tantangan kuis keamanan siber DigiSafe Purwakarta',
+        caption: 'Streak Harian & Kuis Siber',
       },
     ],
     floatingTags: ['6 Minigame & Kuis', 'Forum & Bot Digika'],

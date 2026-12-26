@@ -305,11 +305,7 @@ export default function Projects() {
                           height={420}
                           loading="lazy"
                           decoding="async"
-                          className={`w-full h-full ${
-                            spotlightProject.previews[1].src.includes('icon')
-                              ? 'object-contain p-6 bg-[#ECFDF5]'
-                              : 'object-cover object-top'
-                          }`}
+                          className="w-full h-full object-cover object-top"
                         />
                         <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
                           <span className="text-[10.5px] sm:text-xs font-medium text-white truncate block">
