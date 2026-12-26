@@ -118,10 +118,10 @@ export default function Hero({ onOpenResume }) {
         }}
       />
 
-      {/* Decorative Rotating Seal (Top Right, XL+ only) */}
+      {/* Decorative Rotating Seal (Top Left, XL+ only — keeps top-right clear for Lanyard) */}
       <div
         aria-hidden="true"
-        className="hidden xl:flex absolute top-3 right-12 2xl:right-24 items-center justify-center pointer-events-none select-none z-10"
+        className="hidden xl:flex absolute top-3 left-12 2xl:left-24 items-center justify-center pointer-events-none select-none z-10"
       >
         <div className="relative w-24 h-24 flex items-center justify-center animate-[spin_24s_linear_infinite]">
           <svg className="w-full h-full" viewBox="0 0 100 100">
