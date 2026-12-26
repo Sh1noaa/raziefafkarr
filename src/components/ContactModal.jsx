@@ -16,8 +16,6 @@ function buildContacts(emailAddress) {
       copyValue: emailAddress,
       description: 'Korespondensi proyek & rekrutmen',
       href: safeExternalUrl(`mailto:${emailAddress}`, { allowMailto: true }),
-      badge: 'Official Mail',
-      badgeColor: 'bg-sky-50 text-sky-800 border-sky-200/80',
       iconContainer:
         'bg-sky-50 text-sky-700 border border-sky-100 group-hover:bg-sky-600 group-hover:text-white',
       accentHover: 'hover:border-sky-300 hover:shadow-[0_8px_25px_rgba(2,132,199,0.12)]',
@@ -30,8 +28,6 @@ function buildContacts(emailAddress) {
       copyValue: '0895392821553',
       description: 'Pesan langsung & respon cepat',
       href: safeExternalUrl('https://wa.me/62895392821553'),
-      badge: 'Fast Response',
-      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
       iconContainer:
         'bg-emerald-50 text-emerald-600 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white',
       accentHover: 'hover:border-emerald-300 hover:shadow-[0_8px_25px_rgba(16,185,129,0.12)]',
@@ -48,8 +44,6 @@ function buildContacts(emailAddress) {
       copyValue: 'rzifafkarr',
       description: 'DM sosial & portofolio visual',
       href: safeExternalUrl('https://instagram.com/rzifafkarr'),
-      badge: 'Direct Message',
-      badgeColor: 'bg-rose-50 text-rose-700 border-rose-200/80',
       iconContainer:
         'bg-rose-50 text-rose-600 border border-rose-100 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-rose-500 group-hover:to-purple-600 group-hover:text-white',
       accentHover: 'hover:border-rose-300 hover:shadow-[0_8px_25px_rgba(244,63,94,0.12)]',
@@ -66,8 +60,6 @@ function buildContacts(emailAddress) {
       copyValue: 'Sh1noaa',
       description: 'Repositories, commits & code',
       href: safeExternalUrl('https://github.com/Sh1noaa'),
-      badge: 'Code Showcase',
-      badgeColor: 'bg-neutral-100 text-neutral-800 border-neutral-300',
       iconContainer:
         'bg-neutral-100 text-neutral-800 border border-neutral-200 group-hover:bg-neutral-900 group-hover:text-white',
       accentHover: 'hover:border-neutral-400 hover:shadow-[0_8px_25px_rgba(0,0,0,0.1)]',
@@ -188,21 +180,13 @@ export default function ContactModal({ isOpen, onClose }) {
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[10.5px] font-mono font-medium text-emerald-800 mb-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span>Direct Channels</span>
-            </div>
-
             <h3
               id="contact-modal-title"
               className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight"
             >
               Let&apos;s Connect &amp; Talk
             </h3>
-            <p className="font-['Inter'] text-xs sm:text-[12.5px] text-neutral-500 mt-0.5 leading-relaxed">
+            <p className="font-['Inter'] text-xs sm:text-[12.5px] text-neutral-600 mt-1 leading-relaxed">
               Pilih platform untuk menghubungi saya secara langsung:
             </p>
           </div>
@@ -242,18 +226,14 @@ export default function ContactModal({ isOpen, onClose }) {
                   </div>
 
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-['Inter'] text-[13.5px] font-semibold text-neutral-900 group-hover:text-black">
-                        {item.name}
-                      </span>
-                      <span
-                        className={`text-[9.5px] font-mono font-medium px-2 py-0.5 rounded-full border ${item.badgeColor}`}
-                      >
-                        {item.badge}
-                      </span>
-                    </div>
+                    <span className="font-['Inter'] text-[13.5px] font-semibold text-neutral-900 group-hover:text-black block leading-tight">
+                      {item.name}
+                    </span>
                     <p className="font-mono text-xs text-neutral-600 truncate mt-0.5 font-medium">
                       {item.handle}
+                    </p>
+                    <p className="font-['Inter'] text-[11px] text-neutral-500 truncate mt-0.5">
+                      {item.description}
                     </p>
                   </div>
                 </a>

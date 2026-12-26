@@ -271,13 +271,6 @@ export default function About() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* 1. SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 md:mb-18">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-black/[0.08] shadow-sm mb-4">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider text-neutral-600">
-              Interactive Whiteboard • Miro Vision Board
-            </span>
-          </div>
-
           <div className="relative inline-block mb-3">
             <span
               aria-hidden="true"
@@ -291,7 +284,7 @@ export default function About() {
             </h2>
           </div>
 
-          <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-500 font-normal leading-relaxed text-balance">
+          <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-600 font-normal leading-relaxed text-balance">
             A visual breakdown of who I am, what I do, and what drives me.
           </p>
         </div>
@@ -892,12 +885,12 @@ export default function About() {
                     <Heart className="w-4 h-4 text-rose-500 fill-rose-500/20" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block">
-                      Anonymous Community Poll
-                    </span>
                     <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-neutral-900">
                       Is he attractive??
                     </h3>
+                    <span className="text-xs font-['Inter'] text-neutral-600 block">
+                      Anonymous community poll
+                    </span>
                   </div>
                 </div>
 
