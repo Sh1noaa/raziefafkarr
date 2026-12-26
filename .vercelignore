@@ -1,0 +1,10 @@
+.git
+.github
+.githooks
+.env
+.env.*
+.DS_Store
+*.log
+*.map
+.playwright-mcp
+node_modules

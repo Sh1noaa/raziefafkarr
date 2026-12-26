@@ -1,0 +1,25 @@
+#!/bin/sh
+# Pre-commit secret and sensitive file guard
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -z "$staged" ]; then
+  exit 0
+fi
+
+# Block sensitive filenames (.env, private keys, sourcemaps)
+for f in $staged; do
+  case "$f" in
+    .env|.env.*|*.pem|*.key|*.p12|*.map)
+      echo "BLOCKED: Sensitive file staged: $f"
+      exit 1
+      ;;
+  esac
+done
+
+# Scan staged diff for accidental hardcoded tokens/secrets
+if git diff --cached -U0 | grep -E "^\+.*(AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{20,}|sk-[0-9A-Za-z]{20,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)" >/dev/null 2>&1; then
+  echo "BLOCKED: Potential secret or private key detected in staged diff."
+  exit 1
+fi
+
+exit 0

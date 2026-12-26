@@ -17,6 +17,7 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import { PROJECTS_DATA, PROJECT_CATEGORIES } from '../data/projects'
+import { safeExternalUrl } from '../utils/security'
 
 const SPRING_SNAPPY = { type: 'spring', stiffness: 340, damping: 28, mass: 0.85 }
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
@@ -501,7 +502,7 @@ export default function Projects() {
                       <div className="mt-7 pt-5 border-t border-black/[0.07] flex flex-wrap items-center gap-3">
                         {spotlightProject.liveUrl && (
                           <a
-                            href={spotlightProject.liveUrl}
+                            href={safeExternalUrl(spotlightProject.liveUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
@@ -513,7 +514,7 @@ export default function Projects() {
                         )}
 
                         <a
-                          href={spotlightProject.repoUrl}
+                          href={safeExternalUrl(spotlightProject.repoUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 ${
