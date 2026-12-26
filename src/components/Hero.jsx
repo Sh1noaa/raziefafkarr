@@ -25,7 +25,7 @@ const ORBIT_CARDS = [
     icon: Code2,
     iconColor: 'text-neutral-800',
     badge: 'Hard Skills',
-    desc: 'React 19, TypeScript, Modern UI/UX',
+    desc: 'TypeScript, React, Flutter & Laravel',
     delay: '-4.8s',
   },
   {
@@ -200,10 +200,9 @@ export default function Hero({ onOpenResume }) {
 
         {/* Subheadline */}
         <p className="font-['Inter'] text-[13px] xs:text-[13.5px] sm:text-[15px] md:text-[15.5px] text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-4 sm:mb-5 font-normal text-balance px-1">
-          I&apos;m <span className="text-neutral-900 font-medium">Razief Afkar Rusli</span> (Razief F. Afkar). I clock in, write
-          clean code, and meet deadlines, just like everyone else. But I also believe that the best
-          digital experiences are made by people who haven&apos;t forgotten how to have fun. This is
-          my little corner of the internet.
+          I&apos;m <span className="text-neutral-900 font-medium">Razief Afkar Rusli</span>, a Full-Stack
+          Web &amp; Mobile Developer at SMKN 2 Purwakarta. I build structured web platforms, Android
+          apps, and government portals while keeping the craft playful and human.
         </p>
 
         {/* CTA Buttons */}

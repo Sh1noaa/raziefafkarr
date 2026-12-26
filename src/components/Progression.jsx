@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   GraduationCap,
-  Plus,
   Search,
   Sparkles,
   Trophy,
@@ -15,6 +15,10 @@ import {
   Droplets,
   Flame,
   X,
+  Briefcase,
+  Award,
+  Download,
+  ExternalLink,
 } from 'lucide-react'
 
 // Lightweight zero-dependency IntersectionObserver reveal (replaces ~140KB framer-motion)
@@ -262,7 +266,7 @@ const ACADEMIC_NODES = [
     number: '1',
     school: 'SDIT Al-Manar',
     level: 'Early Education',
-    period: '2015 — 2021',
+    period: '2015 - 2021',
     desc: 'Fondasi dasar karakter, kedisiplinan belajar, dan pembentukan nilai budi pekerti yang kokoh.',
     isPlaceholder: false,
     FrostedWidget: FrostedFolderIcon,
@@ -273,7 +277,7 @@ const ACADEMIC_NODES = [
     number: '2',
     school: 'SMP Negeri 1 Purwakarta',
     level: 'Middle School',
-    period: '2021 — 2024',
+    period: '2021 - 2024',
     desc: 'Mulai aktif dalam dinamika organisasi kesiswaan, public speaking, dan kerja sama tim.',
     isPlaceholder: false,
     FrostedWidget: FrostedCalendarIcon,
@@ -283,9 +287,9 @@ const ACADEMIC_NODES = [
     position: 'below',
     number: '3',
     school: 'SMK Negeri 2 Purwakarta',
-    level: 'Vocational High',
-    period: '2024 — Now',
-    desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, kepemimpinan strategis, dan pencapaian teknologi.',
+    level: 'Software Engineering',
+    period: '2024 - Present',
+    desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, pengembangan full-stack web dan mobile, serta PKL di Diskominfo Purwakarta.',
     isPlaceholder: false,
     FrostedWidget: FrostedMathIcon,
   },
@@ -308,13 +312,13 @@ const ACADEMIC_NODES = [
 const SGE_LEADERSHIP_CARDS = [
   {
     id: 'pasusja',
-    code: 'PASUSJA-01',
-    title: 'Ketua Umum PASUSJA',
-    sub: 'Organizational Development',
+    code: 'CADET-01',
+    title: 'Leadership Coordinator',
+    sub: 'School Cadet Program (~1,600 siswa)',
     period: '2026',
     pinType: 'pink-pin',
     icon: Flag,
-    keywords: 'pasusja ketua umum organisasi leadership development 2026',
+    keywords: 'pasusja ketua umum cadet leadership coordinator 1600 organisasi 2026',
     theme: {
       outerBg: 'bg-[#FF4D4D]',
       outerBorder: 'border-red-300',
@@ -336,11 +340,11 @@ const SGE_LEADERSHIP_CARDS = [
     id: 'osis',
     code: 'OSIS-02',
     title: 'Sekretaris Umum OSIS',
-    sub: 'Administration & Governance',
-    period: '2024 — 2026',
+    sub: 'SMKN 2 Purwakarta',
+    period: '2025 - 2026',
     pinType: 'silver-clip',
     icon: FileText,
-    keywords: 'osis sekretaris umum administration governance 2024 2026',
+    keywords: 'osis sekretaris umum administration governance smkn 2 purwakarta 2025 2026',
     theme: {
       outerBg: 'bg-[#38B6FF]',
       outerBorder: 'border-blue-300',
@@ -360,13 +364,13 @@ const SGE_LEADERSHIP_CARDS = [
   },
   {
     id: 'xtik',
-    code: 'XTIK-03',
-    title: 'Vice President X-TIK',
-    sub: 'Tech Community & Sprint',
+    code: 'GPW-03',
+    title: 'Battalion Leader',
+    sub: 'Gapura Panca Waluya (~200 peserta)',
     period: '2025',
     pinType: 'green-clip',
     icon: Laptop,
-    keywords: 'xtik x-tik vice president tech community sprint coding it 2025',
+    keywords: 'battalion leader gapura panca waluya jawa barat 200 xtik tech 2025',
     theme: {
       outerBg: 'bg-[#FFD600]',
       outerBorder: 'border-yellow-400',
@@ -387,12 +391,12 @@ const SGE_LEADERSHIP_CARDS = [
   {
     id: 'gajah-mada',
     code: 'SCOUT-04',
-    title: 'Pradana & Krani Gajah Mada',
-    sub: 'Scout Coordination & Ops',
-    period: '2025 — 2026',
+    title: 'Scout Secretary & Pradana',
+    sub: 'Admin Records & Correspondence',
+    period: '2025 - 2026',
     pinType: 'bulldog-clip',
     icon: Compass,
-    keywords: 'pramuka scout pradana krani gajah mada field ops 2025 2026',
+    keywords: 'pramuka scout secretary pradana krani gajah mada field ops 2025 2026',
     theme: {
       outerBg: 'bg-[#C084FC]',
       outerBorder: 'border-purple-300',
@@ -439,9 +443,15 @@ const SGE_LEADERSHIP_CARDS = [
 ]
 
 const AI_LEADERSHIP_INSIGHTS = [
-  '5 mandat kepemimpinan aktif — memadukan tata kelola OSIS, disiplin lapangan Pramuka & PASUSJA, serta inovasi teknologi X-TIK.',
+  '5 mandat kepemimpinan aktif, mulai dari Sekretaris Umum OSIS, Koordinator Taruna (~1.600 siswa), Komandan Batalyon Gapura Panca Waluya (~200 peserta), hingga Pramuka Garuda Penegak.',
   'Fokus utama: membangun sistem kerja organisasi yang tertata, kolaboratif, dan berdampak nyata lintas generasi siswa.',
-  'Coba ketik "OSIS", "Tech", "Scout", atau "2026" di kotak pencarian untuk menyaring kartu kepemimpinan!',
+  'Coba ketik "OSIS", "Battalion", "Scout", atau "2026" di kotak pencarian untuk menyaring kartu kepemimpinan.',
+]
+
+const TOEFL_SECTIONS = [
+  { label: 'Listening Comprehension', score: 54, max: 68 },
+  { label: 'Structure & Written Expression', score: 54, max: 68 },
+  { label: 'Reading Comprehension', score: 59, max: 67 },
 ]
 
 // =========================================================================
@@ -517,6 +527,7 @@ const WASHI_ACHIEVEMENTS = [
 export default function Progression() {
   const [searchQuery, setSearchQuery] = useState('')
   const [aiInsightIndex, setAiInsightIndex] = useState(null)
+  const prefersReducedMotion = useReducedMotion()
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const isCardMatched = (card) => {
@@ -573,9 +584,7 @@ export default function Progression() {
           </p>
         </div>
 
-        {/* =========================================================================
-            SUB-SECTION 1: ACADEMIC JOURNEY
-            ========================================================================= */}
+        {/* Academy Journey*/}
         <div className="mb-20 sm:mb-28 relative">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-black/[0.08] mb-10 sm:mb-14">
             <div className="flex items-center gap-2.5">
@@ -586,8 +595,8 @@ export default function Progression() {
                 Academic Journey
               </h3>
             </div>
-            <span className="text-[11px] font-mono font-medium text-neutral-400 uppercase tracking-widest">
-              Process 01 — 04 • Glass Edition
+            <span className="text-[11px] font-mono font-medium text-neutral-600 uppercase tracking-widest">
+              Process 01 - 04 · Glass Edition
             </span>
           </div>
 
@@ -1159,8 +1168,8 @@ export default function Progression() {
                   Academic &amp; Competition Honors
                 </h3>
               </div>
-              <span className="text-[11px] font-mono font-medium text-neutral-400 uppercase tracking-widest">
-                Washi Note Portfolio • {'{1} — {4}'}
+              <span className="text-[11px] font-mono font-medium text-neutral-600 uppercase tracking-widest">
+                Washi Note Portfolio · {'{1} - {4}'}
               </span>
             </div>
 
@@ -1237,18 +1246,239 @@ export default function Progression() {
             </div>
 
             {/* Bottom Summary Pill Bar */}
-            <div className="mt-12 pt-6 border-t border-black/[0.05] flex items-center justify-center flex-wrap gap-2 text-xs font-mono text-neutral-500">
+            <div className="mt-12 pt-6 border-t border-black/[0.05] flex items-center justify-center flex-wrap gap-2 text-xs font-mono text-neutral-600">
               <span className="px-3 py-1 rounded-full bg-white border border-black/[0.07] shadow-xs">
                 ( Honors &amp; Awards )
               </span>
-              <span className="text-neutral-300 hidden xs:inline">›››››</span>
+              <span className="text-neutral-400 hidden xs:inline" aria-hidden="true">/</span>
               <span className="px-3 py-1 rounded-full bg-white border border-black/[0.07] shadow-xs">
                 ( Informatics &amp; Leadership )
               </span>
-              <span className="text-neutral-300 hidden xs:inline">›››››</span>
+              <span className="text-neutral-400 hidden xs:inline" aria-hidden="true">/</span>
               <span className="px-3 py-1 rounded-full bg-neutral-900 text-white font-medium shadow-xs">
                 ( 4 Major Titles )
               </span>
+            </div>
+          </div>
+
+          {/* PART 3: EXPERIENCE (PKL) & TOEFL CERTIFICATION */}
+          <div
+            id="sertifikasi"
+            aria-label="Pengalaman PKL dan Sertifikasi TOEFL Razief Afkar Rusli"
+            className="mt-20 sm:mt-28 scroll-mt-20"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-10 pb-5 border-b border-black/[0.08]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-6 h-6 rounded-md bg-neutral-900 text-white flex items-center justify-center flex-none">
+                  <Award className="w-3.5 h-3.5 text-neutral-100" aria-hidden="true" />
+                </div>
+                <h3 className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-neutral-900">
+                  Experience &amp; Certifications
+                </h3>
+              </div>
+              <span className="text-[11px] font-mono font-medium text-neutral-600 uppercase tracking-widest">
+                Verified Record · 2026
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+              {/* Left (5 cols): Diskominfo Purwakarta Internship (PKL) */}
+              <div className="lg:col-span-5 rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-7 shadow-[0_12px_32px_-16px_rgba(17,17,17,0.08)] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-medium text-blue-900">
+                      <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Pengalaman PKL</span>
+                    </span>
+                    <span className="font-mono text-xs text-neutral-600">2026</span>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#EEF5FF] border border-blue-200/70 p-2 flex items-center justify-center flex-none">
+                      <img
+                        src="/projects/purwakarta-icon.webp"
+                        alt="Logo Diskominfo Kabupaten Purwakarta"
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-[#111111] leading-tight">
+                        Application Developer Intern
+                      </h4>
+                      <p className="text-xs sm:text-sm font-medium text-neutral-700 mt-0.5">
+                        Diskominfo Kabupaten Purwakarta
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="font-['Inter'] text-sm text-neutral-600 leading-relaxed">
+                    Mengelola aplikasi internal pemerintahan daerah serta merancang dan membangun
+                    proyek web resmi, termasuk portal direktori subdomain, katalog aplikasi layanan
+                    digital, dan platform literasi publik DigiSafe Purwakarta.
+                  </p>
+
+                  <ul className="mt-5 pt-4 border-t border-black/[0.06] space-y-2.5 text-xs sm:text-[13px] text-neutral-700">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-none" aria-hidden="true" />
+                      <span>Pengelolaan dan pemeliharaan aplikasi internal instansi pemerintah.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-none" aria-hidden="true" />
+                      <span>Pengembangan portal direktori publik purwakartakab.go.id dan desa.id.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-none" aria-hidden="true" />
+                      <span>Pengembangan platform edukasi keamanan siber DigiSafe Purwakarta.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs font-mono text-neutral-600">
+                  <span>Purwakarta, Jawa Barat</span>
+                  <span className="text-emerald-700 font-semibold">Verified PKL</span>
+                </div>
+              </div>
+
+              {/* Right (7 cols): TOEFL Prediction Test Certificate of Achievement */}
+              <div className="lg:col-span-7 relative rounded-3xl bg-[#FFFDF8] border border-amber-900/15 p-6 sm:p-8 shadow-[0_14px_38px_-16px_rgba(17,17,17,0.1)] overflow-hidden flex flex-col justify-between">
+                {/* Tactile paper inner border frame evoking real official certificate */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-amber-700/15"
+                />
+
+                <div className="relative z-10">
+                  {/* Top Header Row */}
+                  <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-black/[0.08]">
+                    <div>
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-900">
+                        Central Course · Kampung Inggris, Pare, Kediri
+                      </span>
+                      <h4 className="font-['Playfair_Display'] text-2xl sm:text-3xl font-bold text-[#111111] mt-1 leading-tight">
+                        TOEFL Prediction Test
+                      </h4>
+                      <p className="text-xs sm:text-sm text-neutral-700 mt-1">
+                        Certificate of Achievement · Razief Afkar Rusli
+                      </p>
+                    </div>
+
+                    {/* Focal Score Stamp */}
+                    <div className="px-4 py-3 rounded-2xl bg-[#111111] text-white text-right shadow-sm">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+                        Total Score
+                      </span>
+                      <span className="font-['Playfair_Display'] text-3xl sm:text-4xl font-bold tabular-nums leading-none mt-0.5 block">
+                        557
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Animated Score Breakdown Bars (Scroll-Triggered with Reduced Motion Safe Default) */}
+                  <div className="mt-6 space-y-4">
+                    {TOEFL_SECTIONS.map((sec, idx) => {
+                      const pct = Math.round((sec.score / sec.max) * 100)
+                      return (
+                        <div key={sec.label}>
+                          <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                            <span className="font-['Inter'] text-xs sm:text-sm font-medium text-neutral-800">
+                              {sec.label}
+                            </span>
+                            <span className="font-mono text-xs sm:text-sm font-bold text-[#111111] tabular-nums">
+                              {sec.score}
+                            </span>
+                          </div>
+                          <div className="h-2.5 w-full rounded-full bg-neutral-200/80 overflow-hidden">
+                            <motion.div
+                              initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                              whileInView={{ scaleX: 1 }}
+                              viewport={{ once: true, amount: 0.4 }}
+                              transition={
+                                prefersReducedMotion
+                                  ? { duration: 0.01 }
+                                  : {
+                                      duration: 0.65,
+                                      delay: idx * 0.09,
+                                      ease: [0.16, 1, 0.3, 1],
+                                    }
+                              }
+                              style={{ width: `${pct}%`, transformOrigin: 'left center' }}
+                              className="h-full rounded-full bg-[#111111]"
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Official Verification Metadata Grid */}
+                  <dl className="mt-6 pt-5 border-t border-black/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                        Reg. No
+                      </dt>
+                      <dd className="font-mono font-semibold text-[#111111] tabular-nums mt-0.5">
+                        2609308576
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                        NPSN
+                      </dt>
+                      <dd className="font-mono font-semibold text-[#111111] mt-0.5">
+                        K9998792
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                        Test Date
+                      </dt>
+                      <dd className="font-medium text-[#111111] mt-0.5">
+                        13 Sep 2026
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                        Valid Until
+                      </dt>
+                      <dd className="font-medium text-emerald-800 mt-0.5">
+                        13 Sep 2028
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                {/* Actions: Open or Download Official Certificate PDF */}
+                <div className="relative z-10 mt-6 pt-5 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] text-neutral-600">
+                    SK DIKNAS 421.9/7845/418.20/2024
+                  </span>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href="/toefl-central-course-razief.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                    >
+                      <span>Lihat Sertifikat PDF</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+
+                    <a
+                      href="/toefl-central-course-razief.pdf"
+                      download="TOEFL-Central-Course-Razief-Afkar-Rusli.pdf"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white border border-neutral-300 text-neutral-900 text-xs sm:text-sm font-medium hover:border-[#111111] hover:bg-neutral-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                    >
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Unduh PDF</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

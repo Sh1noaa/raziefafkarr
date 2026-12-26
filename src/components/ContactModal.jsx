@@ -1,8 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { X, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react'
+import { X, ArrowUpRight, Copy, Check, MessageSquare, Mail } from 'lucide-react'
 
 const CONTACTS = [
+  {
+    id: 'email',
+    name: 'Email',
+    handle: 'raziefafkarruslii@gmail.com',
+    copyValue: 'raziefafkarruslii@gmail.com',
+    description: 'Korespondensi proyek & rekrutmen',
+    href: 'mailto:raziefafkarruslii@gmail.com',
+    badge: 'Official Mail',
+    badgeColor: 'bg-sky-50 text-sky-800 border-sky-200/80',
+    iconContainer:
+      'bg-sky-50 text-sky-700 border border-sky-100 group-hover:bg-sky-600 group-hover:text-white',
+    accentHover: 'hover:border-sky-300 hover:shadow-[0_8px_25px_rgba(2,132,199,0.12)]',
+    icon: <Mail className="w-5 h-5 flex-none" aria-hidden="true" />,
+  },
   {
     id: 'wa',
     name: 'WhatsApp',
