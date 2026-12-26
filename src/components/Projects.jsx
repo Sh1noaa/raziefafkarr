@@ -462,22 +462,15 @@ export default function Projects() {
                     {/* Left: Identity, Description, Tech Stack, Actions */}
                     <div className="lg:col-span-6 flex flex-col justify-between">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 mb-3">
-                          <span
-                            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${spotlightProject.accentSoft}`}
-                          >
-                            {spotlightProject.typeLabel}
-                          </span>
-                          <span className="font-mono text-xs text-neutral-600">
-                            {spotlightProject.displayDomain}
-                          </span>
-                        </div>
-
                         <h3 className="font-['Playfair_Display'] text-2xl xs:text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#111111] leading-tight">
                           {spotlightProject.name}
                         </h3>
 
-                        <p className="font-['Inter'] text-sm sm:text-base font-medium text-neutral-800 mt-2.5 leading-relaxed">
+                        <p className="font-mono text-xs text-neutral-600 mt-1.5">
+                          {spotlightProject.typeLabel} · {spotlightProject.displayDomain}
+                        </p>
+
+                        <p className="font-['Inter'] text-sm sm:text-base font-medium text-neutral-800 mt-3 leading-relaxed">
                           {spotlightProject.tagline}
                         </p>
 

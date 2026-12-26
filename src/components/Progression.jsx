@@ -15,7 +15,6 @@ import {
   Droplets,
   Flame,
   X,
-  Briefcase,
   Award,
   Download,
   ExternalLink,
@@ -558,18 +557,11 @@ export default function Progression() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 relative z-10 w-full">
         {/* GLOBAL SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-black/[0.08] shadow-sm mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-neutral-800" />
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-neutral-600">
-              Progression &amp; Milestones
-            </span>
-          </div>
-
           <h2 className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-[#111111] mb-4">
             A Journey of Growth &amp; Leadership
           </h2>
 
-          <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-500 font-normal leading-relaxed text-balance">
+          <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-600 font-normal leading-relaxed text-balance">
             Rekam jejak pendidikan, kepemimpinan organisasi, dan prestasi nasional Razief Afkar Rusli (Razief F. Afkar).
           </p>
         </div>
@@ -683,27 +675,12 @@ export default function Progression() {
                           </span>
 
                           <div className="relative z-10 flex flex-col items-center text-center">
-                            <div className="flex items-center gap-2 mb-2 justify-center flex-wrap">
-                              <div className="transition-transform group-hover:scale-110 duration-200">
-                                <FrostedWidget className="w-6 h-6" />
-                              </div>
-                              <span
-                                className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                                  node.isPlaceholder
-                                    ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                                    : 'bg-blue-50 text-blue-700 border border-blue-100'
-                                }`}
-                              >
-                                {node.level}
-                              </span>
+                            <div className="mb-2 transition-transform group-hover:scale-110 duration-200">
+                              <FrostedWidget className="w-6 h-6" />
                             </div>
 
-                            <span className="text-[10px] font-mono text-neutral-400 mb-1">
-                              {node.period}
-                            </span>
-
                             <h4
-                              className={`font-['Playfair_Display'] text-base xl:text-lg font-bold tracking-tight mb-1.5 ${
+                              className={`font-['Playfair_Display'] text-base xl:text-lg font-bold tracking-tight mb-1 ${
                                 node.isPlaceholder
                                   ? 'text-purple-950'
                                   : 'text-neutral-900 group-hover:text-[#0052FF] transition-colors'
@@ -712,7 +689,11 @@ export default function Progression() {
                               {node.school}
                             </h4>
 
-                            <p className="font-['Inter'] text-xs text-neutral-500 leading-relaxed">
+                            <span className="text-[10.5px] font-mono text-neutral-600 mb-2">
+                              {node.level} · {node.period}
+                            </span>
+
+                            <p className="font-['Inter'] text-xs text-neutral-600 leading-relaxed">
                               {node.desc}
                             </p>
                           </div>
@@ -783,31 +764,22 @@ export default function Progression() {
                     </span>
 
                     <div className="relative z-10">
-                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      <div className="flex items-center gap-2.5 mb-1">
                         <FrostedWidget className="w-5 h-5" />
-                        <span
-                          className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                            node.isPlaceholder
-                              ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                              : 'bg-blue-50 text-blue-700 border border-blue-100'
+                        <h4
+                          className={`font-['Playfair_Display'] text-lg font-bold ${
+                            node.isPlaceholder ? 'text-purple-950' : 'text-neutral-900'
                           }`}
                         >
-                          {node.level}
-                        </span>
-                        <span className="text-[10px] font-mono text-neutral-400">
-                          {node.period}
-                        </span>
+                          {node.school}
+                        </h4>
                       </div>
 
-                      <h4
-                        className={`font-['Playfair_Display'] text-lg font-bold mb-1 ${
-                          node.isPlaceholder ? 'text-purple-950' : 'text-neutral-900'
-                        }`}
-                      >
-                        {node.school}
-                      </h4>
+                      <p className="text-[11px] font-mono text-neutral-600 mb-2">
+                        {node.level} · {node.period}
+                      </p>
 
-                      <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-500 leading-relaxed">
+                      <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
                         {node.desc}
                       </p>
                     </div>
@@ -1198,7 +1170,7 @@ export default function Progression() {
                           <span className={`font-mono text-sm font-bold ${item.numColor}`}>
                             {item.num}
                           </span>
-                          <span className="text-[9.5px] font-mono px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200/60">
+                          <span className="text-[10px] font-mono font-medium uppercase tracking-wider text-neutral-600">
                             {item.badge}
                           </span>
                         </div>
@@ -1234,21 +1206,6 @@ export default function Progression() {
                 </Reveal>
               ))}
             </div>
-
-            {/* Bottom Summary Pill Bar */}
-            <div className="mt-12 pt-6 border-t border-black/[0.05] flex items-center justify-center flex-wrap gap-2 text-xs font-mono text-neutral-600">
-              <span className="px-3 py-1 rounded-full bg-white border border-black/[0.07] shadow-xs">
-                ( Honors &amp; Awards )
-              </span>
-              <span className="text-neutral-400 hidden xs:inline" aria-hidden="true">/</span>
-              <span className="px-3 py-1 rounded-full bg-white border border-black/[0.07] shadow-xs">
-                ( Informatics &amp; Leadership )
-              </span>
-              <span className="text-neutral-400 hidden xs:inline" aria-hidden="true">/</span>
-              <span className="px-3 py-1 rounded-full bg-neutral-900 text-white font-medium shadow-xs">
-                ( 4 Major Titles )
-              </span>
-            </div>
           </div>
 
           {/* PART 3: EXPERIENCE (PKL) & TOEFL CERTIFICATION */}
@@ -1275,15 +1232,7 @@ export default function Progression() {
               {/* Left (5 cols): Diskominfo Purwakarta Internship (PKL) */}
               <div className="lg:col-span-5 rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-7 shadow-[0_12px_32px_-16px_rgba(17,17,17,0.08)] flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-medium text-blue-900">
-                      <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Pengalaman PKL</span>
-                    </span>
-                    <span className="font-mono text-xs text-neutral-600">2026</span>
-                  </div>
-
-                  <div className="flex items-center gap-3.5 mb-4">
+                  <div className="flex items-start gap-3.5 mb-5 pb-5 border-b border-black/[0.06]">
                     <div className="w-12 h-12 rounded-2xl bg-[#EEF5FF] border border-blue-200/70 p-2 flex items-center justify-center flex-none">
                       <img
                         src="/projects/purwakarta-icon.webp"
@@ -1295,12 +1244,12 @@ export default function Progression() {
                         className="w-full h-full object-contain"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-[#111111] leading-tight">
                         Application Developer Intern
                       </h4>
-                      <p className="text-xs sm:text-sm font-medium text-neutral-700 mt-0.5">
-                        Diskominfo Kabupaten Purwakarta
+                      <p className="text-xs sm:text-sm font-medium text-neutral-700 mt-1">
+                        Diskominfo Kabupaten Purwakarta · PKL 2026
                       </p>
                     </div>
                   </div>
@@ -1345,13 +1294,10 @@ export default function Progression() {
                   {/* Top Header Row */}
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-black/[0.08]">
                     <div>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-900">
-                        Central Course · Kampung Inggris, Pare, Kediri
-                      </span>
-                      <h4 className="font-['Playfair_Display'] text-2xl sm:text-3xl font-bold text-[#111111] mt-1 leading-tight">
+                      <h4 className="font-['Playfair_Display'] text-2xl sm:text-3xl font-bold text-[#111111] leading-tight">
                         TOEFL Prediction Test
                       </h4>
-                      <p className="text-xs sm:text-sm text-neutral-700 mt-1">
+                      <p className="text-xs sm:text-sm text-neutral-700 mt-1.5">
                         Certificate of Achievement · Razief Afkar Rusli
                       </p>
                     </div>
@@ -1443,9 +1389,14 @@ export default function Progression() {
 
                 {/* Actions: Open or Download Official Certificate PDF */}
                 <div className="relative z-10 mt-6 pt-5 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] text-neutral-600">
-                    SK DIKNAS 421.9/7845/418.20/2024
-                  </span>
+                  <div>
+                    <p className="font-['Inter'] text-xs font-medium text-neutral-800">
+                      Central Course, Kampung Inggris, Pare, Kediri
+                    </p>
+                    <span className="font-mono text-[10.5px] text-neutral-600 block mt-0.5">
+                      SK DIKNAS 421.9/7845/418.20/2024
+                    </span>
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
                     <a
