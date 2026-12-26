@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   Download,
@@ -10,6 +11,8 @@ import {
   Layers,
   Lightbulb,
 } from 'lucide-react'
+
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 
 const ORBIT_CARDS = [
   {
@@ -56,8 +59,18 @@ const ORBIT_CARDS = [
 
 export default function Hero({ onOpenResume }) {
   const [isConnected, setIsConnected] = useState(true)
+  const sectionRef = useRef(null)
   const bgSlideRef = useRef(null)
   const textSlideRef = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 26, mass: 0.4 })
+  const stageParallaxY = useTransform(smoothScroll, [0, 1], [0, -34])
+  const stageParallaxScale = useTransform(smoothScroll, [0, 1], [1, 0.96])
 
   // Zero-re-render scroll animation via direct DOM refs + requestAnimationFrame
   useEffect(() => {
@@ -93,7 +106,7 @@ export default function Hero({ onOpenResume }) {
   }, [])
 
   return (
-    <section className="relative w-full max-w-full flex-1 flex flex-col justify-between pt-2 pb-3 px-4 sm:px-6 md:px-12 lg:px-20 overflow-x-clip">
+    <section ref={sectionRef} className="relative w-full max-w-full flex-1 flex flex-col justify-between pt-2 pb-3 px-4 sm:px-6 md:px-12 lg:px-20 overflow-x-clip">
       {/* Subtle Ambient Background Texture/Grid */}
       <div
         aria-hidden="true"
@@ -132,7 +145,12 @@ export default function Hero({ onOpenResume }) {
       {/* =========================================================================
           HERO CORE: HEADLINE, SUBHEADLINE, CTAS
           ========================================================================= */}
-      <div className="relative z-20 max-w-4xl mx-auto text-center flex flex-col items-center flex-none pt-2 sm:pt-4 md:pt-5">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0.7, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+        className="relative z-20 max-w-4xl mx-auto text-center flex flex-col items-center flex-none pt-2 sm:pt-4 md:pt-5"
+      >
         <h1 className="font-['Playfair_Display'] text-[1.75rem] xs:text-[2.1rem] sm:text-4xl md:text-5xl lg:text-[4.05rem] xl:text-[4.55rem] font-normal leading-[1.18] tracking-[-0.03em] text-[#111111] text-balance mb-3 sm:mb-3.5">
           Hello! Let&apos;s conn
           {/* Interactive Toggle Switch replacing letter 'E' in 'connect' */}
@@ -224,12 +242,15 @@ export default function Hero({ onOpenResume }) {
             <span>Download CV</span>
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* =========================================================================
           THE COMPOSITION (CENTER LEGO + 5 ORBITING CARDS + DESKTOP FLANK CARDS)
           ========================================================================= */}
-      <div className="relative w-full max-w-7xl mx-auto flex-1 min-h-[250px] xs:min-h-[285px] sm:min-h-[340px] flex items-center justify-center my-1 sm:my-0">
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: stageParallaxY, scale: stageParallaxScale }}
+        className="relative w-full max-w-7xl mx-auto flex-1 min-h-[250px] xs:min-h-[285px] sm:min-h-[340px] flex items-center justify-center my-1 sm:my-0 will-change-transform"
+      >
         {/* Animated Flowing Water Connecting Lines (Desktop lg+ only) */}
         <svg
           aria-hidden="true"
@@ -389,7 +410,7 @@ export default function Hero({ onOpenResume }) {
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-44 xs:w-52 sm:w-64 md:w-76 h-3.5 bg-black/[0.06] blur-md rounded-full pointer-events-none" />
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* =========================================================================
           BOTTOM OF HERO: CRAFT DISCIPLINES & MINIMALIST SCROLL BUTTON
