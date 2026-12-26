@@ -1,0 +1,4 @@
+Contact: mailto:raziefafkarruslii@gmail.com
+Canonical: https://www.raziefafkar.my.id/.well-known/security.txt
+Preferred-Languages: id, en
+Expires: 2028-12-31T23:59:59.000Z

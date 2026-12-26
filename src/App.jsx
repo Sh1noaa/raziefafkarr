@@ -1,4 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import MobileIntro from './components/MobileIntro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -6,7 +7,7 @@ import ContactModal from './components/ContactModal'
 import ResumeModal from './components/ResumeModal'
 import QuickDock from './components/QuickDock'
 import SectionStage from './components/SectionStage'
-import ClosingLanyard from './components/ClosingLanyard'
+import LanyardBadge from './components/LanyardBadge'
 
 // Lazy-load below-the-fold sections for fast mobile First Contentful Paint & smaller initial chunk
 const About = lazy(() => import('./components/About'))
@@ -38,6 +39,9 @@ export default function App() {
 
       {/* Sticky Glass Navbar */}
       <Navbar onOpenContact={() => setIsContactModalOpen(true)} />
+
+      {/* Ragdoll Physics Lanyard anchored at top-right of Navbar, follows user scroll */}
+      <LanyardBadge />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col w-full max-w-full">
@@ -71,11 +75,40 @@ export default function App() {
         </SectionStage>
       </main>
 
-      {/* Closing Monumental Lanyard Stage ("Let's [Lanyard] talk.") */}
-      <ClosingLanyard
-        onOpenContact={() => setIsContactModalOpen(true)}
-        onOpenResume={() => setIsResumeModalOpen(true)}
-      />
+      {/* Clean Compact Editorial Footer */}
+      <footer className="w-full max-w-full bg-[#F9F9F9] border-t border-black/[0.07] pt-10 pb-24 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          <div>
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-base font-bold tracking-tight text-[#111111]">
+              <span>Razief Afkar Rusli</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
+            </div>
+            <p className="text-xs text-neutral-600 mt-1">
+              Purwakarta, Indonesia · Software Developer (Web &amp; Mobile).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsContactModalOpen(true)}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              <span>Let&apos;s Talk!</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+
+            <a
+              href="#home"
+              aria-label="Kembali ke atas"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-white border border-black/10 text-xs font-medium text-neutral-700 hover:border-neutral-900 hover:text-neutral-900 transition-colors"
+            >
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Back to Top</span>
+            </a>
+          </div>
+        </div>
+      </footer>
 
       {/* Expandable Bottom Quick-Dock */}
       <QuickDock
