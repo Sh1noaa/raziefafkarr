@@ -38,6 +38,51 @@ body {
   box-sizing: border-box;
 }
 
+/* Base layer: interactive affordances & browser surface craft (R-39 & Craft Floor) */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea {
+    caret-color: #111111;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F9F9F9;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(17, 17, 17, 0.22);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(17, 17, 17, 0.42);
+  }
+}
+
 /* Custom Floating & Transition Keyframe Animations */
 @keyframes fadeIn {
   from {

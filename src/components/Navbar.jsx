@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -13,6 +14,9 @@ export default function Navbar({ onOpenContact }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const tabRefs = useRef({})
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 4, width: 68, ready: false })
+  const prefersReducedMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const smoothScaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 })
 
   // Update sliding pill position on tab change, resize, and font load
   const updatePosition = useCallback(() => {
@@ -178,12 +182,19 @@ export default function Navbar({ onOpenContact }) {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={isMobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-black/10 text-neutral-800 hover:bg-neutral-100 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-black/10 text-neutral-800 hover:bg-neutral-100 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
           >
-            {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {isMobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
           </button>
         </div>
       </nav>
+
+      {/* Scroll-Driven Reading Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothScaleX, transformOrigin: 'left center' }}
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#111111]/85 pointer-events-none"
+      />
 
       {/* Mobile Navigation Drawer (< md) */}
       {isMobileMenuOpen && (
