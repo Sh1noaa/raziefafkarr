@@ -165,10 +165,10 @@ export default function Navbar({ onOpenContact }) {
             type="button"
             id="lets-talk-btn"
             onClick={onOpenContact}
-            className="group relative inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#111111] text-white text-xs md:text-sm font-medium transition-all duration-200 hover:bg-neutral-800 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="group relative inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] px-4 sm:px-5 py-2 rounded-full bg-[#111111] text-white text-xs md:text-sm font-medium transition-all duration-200 hover:bg-neutral-800 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
           >
             <span>Let&apos;s Talk!</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </button>
 
           {/* Mobile Hamburger Button (< md) */}

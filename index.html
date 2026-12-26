@@ -169,10 +169,10 @@
     <link rel="preload" as="image" href="/lego-me-sm.webp" media="(max-width: 639px)" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" href="/lego-me.webp" media="(min-width: 640px)" type="image/webp" fetchpriority="high" />
 
-    <!-- Google Fonts: Playfair Display + Inter (Only used weights) -->
+    <!-- Google Fonts: Playfair Display + Inter (Only used weights, no referrer leak) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   </head>
   <body class="min-h-screen w-full max-w-full overflow-x-clip bg-[#F9F9F9] text-[#111111] antialiased selection:bg-[#111111] selection:text-[#F9F9F9] relative">
     <div id="root" class="min-h-screen w-full max-w-full overflow-x-clip flex flex-col relative"></div>
