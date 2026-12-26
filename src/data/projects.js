@@ -1,12 +1,12 @@
-export const PROJECT_CATEGORIES = [
+export const PROJECT_CATEGORIES = Object.freeze([
   { id: 'all', label: 'Semua (6)' },
   { id: 'mobile', label: 'Web & Mobile' },
   { id: 'commerce', label: 'Marketplace & Sekolah' },
   { id: 'gov', label: 'Pemerintahan' },
   { id: 'interactive', label: 'Interaktif' },
-]
+].map((c) => Object.freeze(c)))
 
-export const PROJECTS_DATA = [
+export const PROJECTS_DATA = Object.freeze([
   {
     id: 'striv',
     name: 'Striv',
@@ -235,4 +235,4 @@ export const PROJECTS_DATA = [
     ],
     stack: ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'PWA'],
   },
-]
+].map((p) => Object.freeze(p)))

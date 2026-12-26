@@ -1,5 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { safeSectionId } from '../utils/security'
+
+const ALLOWED_SECTION_IDS = Object.freeze(['home', 'about', 'projects', 'progression'])
 
 const NAV_LINKS = [
   { name: 'Home', id: 'home', href: '#home' },
@@ -104,9 +107,11 @@ export default function Navbar({ onOpenContact }) {
 
   const handleNavClick = (e, link) => {
     e.preventDefault()
+    const validId = safeSectionId(link.id, ALLOWED_SECTION_IDS)
+    if (!validId) return
     setActiveTab(link.name)
     setIsMobileMenuOpen(false)
-    const target = document.getElementById(link.id)
+    const target = document.getElementById(validId)
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }

@@ -13,6 +13,9 @@ export default defineConfig({
       strict: true,
     },
   },
+  esbuild: {
+    drop: ['console', 'debugger'],
+  },
   build: {
     sourcemap: false,
   },
