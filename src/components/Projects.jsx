@@ -1,12 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react'
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-  useSpring,
-  useReducedMotion,
-} from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -18,6 +11,7 @@ import {
 } from 'lucide-react'
 import { PROJECTS_DATA, PROJECT_CATEGORIES } from '../data/projects'
 import { safeExternalUrl } from '../utils/security'
+import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 
@@ -27,7 +21,6 @@ export default function Projects() {
   const [screenIdx, setScreenIdx] = useState(0)
 
   const prefersReducedMotion = useReducedMotion()
-  const sectionRef = useRef(null)
   const shelfRef = useRef(null)
 
   const filteredProjects = useMemo(() => {
@@ -43,14 +36,6 @@ export default function Projects() {
   const activeIndex = activeProject
     ? filteredProjects.findIndex((p) => p.id === activeProject.id)
     : -1
-
-  // Smooth scroll-linked console rise into viewport
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'start 24%'],
-  })
-  const smoothProg = useSpring(scrollYProgress, { stiffness: 135, damping: 24, mass: 0.4 })
-  const consoleY = useTransform(smoothProg, [0, 1], [44, 0])
 
   const selectProject = (id) => {
     setActiveId(id)
@@ -100,65 +85,75 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      ref={sectionRef}
       aria-labelledby="projects-heading"
-      className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#FAF9F5] text-[#111827] relative py-16 sm:py-24 overflow-x-clip border-b-4 border-[#111827]"
+      className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#EDF5FD] text-[#111827] relative py-24 sm:py-32 lg:py-36 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 relative z-10 w-full">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b-[3px] border-[#111827]/15">
-          <div className="max-w-2xl">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 relative z-10 w-full">
+        {/* Centered Spacious Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <PixelReveal variant="down">
+            <span className="font-pixel text-[11px] text-[#1D4ED8] tracking-widest block mb-3">
+              WORLD 04 · GAME LIBRARY
+            </span>
+          </PixelReveal>
+
+          <PixelReveal variant="pop" delay={0.06}>
             <h2
               id="projects-heading"
-              className="font-arcade text-xl xs:text-2xl sm:text-3xl text-[#111827] leading-snug"
+              className="font-arcade text-xl xs:text-2xl sm:text-3xl md:text-4xl text-[#111827] leading-snug"
             >
               ARCADE CARTRIDGES
             </h2>
-            <p className="text-sm sm:text-base text-neutral-700 mt-2.5 leading-relaxed">
+          </PixelReveal>
+
+          <PixelReveal variant="up" delay={0.12}>
+            <p className="text-sm sm:text-base text-neutral-700 mt-4 leading-relaxed">
               Pilih salah satu dari 6 kartrid proyek terbaru saya untuk dimasukkan ke konsol dan
               meninjau tangkapan layar asli beserta fiturnya.
             </p>
-          </div>
+          </PixelReveal>
 
-          <a
-            href="https://github.com/Sh1noaa"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#111827] text-white hover:bg-[#1D4ED8] font-pixel text-[11px] self-start md:self-auto lg:mr-32 2xl:mr-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
-          >
-            <Code2 className="w-4 h-4" aria-hidden="true" />
-            <span>GITHUB SH1NOAA</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          <PixelReveal variant="pop" delay={0.18} className="mt-6">
+            <a
+              href="https://github.com/Sh1noaa"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2 bg-[#111827] text-white hover:bg-[#1D4ED8] font-pixel text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            >
+              <Code2 className="w-4 h-4" aria-hidden="true" />
+              <span>GITHUB SH1NOAA</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </PixelReveal>
         </div>
 
-        {/* Category Filter Tabs + D-Pad Counter */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="tablist"
-            aria-label="Saring kategori proyek"
-            className="flex flex-wrap items-center gap-2"
+        {/* Category Tabs + D-Pad Counter (Staggered horizontal entrance) */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <StaggerGroup
+            stagger={0.06}
+            className="flex flex-wrap items-center gap-2.5"
           >
             {PROJECT_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id
               return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleCategoryChange(cat.id)}
-                  className={`min-h-[42px] px-3.5 py-1.5 border-[3px] font-pixel text-[10.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                    isSelected
-                      ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[3px_3px_0px_#111827]'
-                      : 'bg-white text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
-                  }`}
-                >
-                  {cat.label}
-                </button>
+                <StaggerItem key={cat.id} variant="left">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleCategoryChange(cat.id)}
+                    className={`min-h-[42px] px-4 py-1.5 border-[3px] font-pixel text-[10.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      isSelected
+                        ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[3px_3px_0px_#111827]'
+                        : 'bg-white text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                </StaggerItem>
               )
             })}
-          </div>
+          </StaggerGroup>
 
           {filteredProjects.length > 1 && (
             <div className="flex items-center gap-2">
@@ -202,84 +197,81 @@ export default function Projects() {
             </button>
           </div>
         ) : (
-          <motion.div
-            style={prefersReducedMotion ? undefined : { y: consoleY }}
-            className="mt-8 space-y-6 will-change-transform"
-          >
-            {/* 1. COLLECTIBLE PIXEL GAME CARTRIDGE SHELF */}
-            <div
-              ref={shelfRef}
-              role="tablist"
-              aria-label="Pilih kartrid proyek"
-              className="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-6 gap-3"
+          <div className="space-y-10 sm:space-y-12">
+            {/* 1. COLLECTIBLE GAME CARTRIDGE SHELF (Generous 3-col medium-large cards, dropping in from top!) */}
+            <div ref={shelfRef} role="tablist" aria-label="Pilih kartrid proyek">
+            <StaggerGroup
+              stagger={0.075}
+              className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
             >
               {filteredProjects.map((project, idx) => {
                 const isSelected = activeProject.id === project.id
                 return (
-                  <button
-                    key={project.id}
-                    type="button"
-                    role="tab"
-                    data-project-dock={project.id}
-                    aria-selected={isSelected}
-                    onClick={() => selectProject(project.id)}
-                    onKeyDown={(e) => handleCartKeyDown(e, idx)}
-                    className={`group text-left border-[3px] border-[#111827] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                      isSelected
-                        ? 'bg-[#FEF08A] shadow-[5px_5px_0px_#111827] -translate-y-1.5'
-                        : 'bg-[#E5E2D7] shadow-[3px_3px_0px_#111827] hover:-translate-y-0.5 hover:bg-white'
-                    }`}
-                  >
-                    {/* Cartridge Top Plastic Grip Ridges */}
-                    <div
-                      aria-hidden="true"
-                      className="h-3 border-b-2 border-[#111827] flex items-center justify-between px-2"
-                      style={{ backgroundColor: project.accentHex }}
+                  <StaggerItem key={project.id} variant="drop">
+                    <button
+                      type="button"
+                      role="tab"
+                      data-project-dock={project.id}
+                      aria-selected={isSelected}
+                      onClick={() => selectProject(project.id)}
+                      onKeyDown={(e) => handleCartKeyDown(e, idx)}
+                      className={`w-full text-left border-[3px] border-[#111827] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        isSelected
+                          ? 'bg-[#FEF08A] shadow-[5px_5px_0px_#111827] -translate-y-1'
+                          : 'bg-white shadow-[3px_3px_0px_#111827] hover:-translate-y-0.5 hover:bg-[#FAF9F5]'
+                      }`}
                     >
-                      <span className="w-6 h-1 bg-white/55" />
-                      <span className="w-3 h-1 bg-black/35" />
-                    </div>
-
-                    {/* Cartridge Label Sticker */}
-                    <div className="p-2.5 flex items-center gap-2.5">
                       <div
-                        className={`w-10 h-10 ${project.iconBg} border-2 border-[#111827] overflow-hidden flex items-center justify-center flex-none`}
+                        aria-hidden="true"
+                        className="h-3.5 border-b-2 border-[#111827] flex items-center justify-between px-3"
+                        style={{ backgroundColor: project.accentHex }}
                       >
-                        <img
-                          src={project.icon}
-                          alt={`Ikon ${project.name}`}
-                          width={40}
-                          height={40}
-                          loading="lazy"
-                          decoding="async"
-                          className={`w-full h-full ${
-                            project.id === 'franz-kafka' || project.id === 'modul-ajar'
-                              ? 'object-cover'
-                              : 'object-contain p-1'
-                          }`}
-                        />
+                        <span className="w-8 h-1 bg-white/60" />
+                        <span className="w-4 h-1 bg-black/35" />
                       </div>
 
-                      <div className="min-w-0">
-                        <span className="block font-pixel text-[10px] text-[#111827] truncate">
-                          {project.shortName}
-                        </span>
-                        <span className="block font-pixel text-[8.5px] text-neutral-700 mt-0.5">
-                          {isSelected ? '▶ LOADED' : project.year}
-                        </span>
+                      <div className="p-3.5 sm:p-4 flex items-center gap-3.5">
+                        <div
+                          className={`w-12 h-12 ${project.iconBg} border-2 border-[#111827] overflow-hidden flex items-center justify-center flex-none`}
+                        >
+                          <img
+                            src={project.icon}
+                            alt={`Ikon ${project.name}`}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-full h-full ${
+                              project.id === 'franz-kafka' || project.id === 'modul-ajar'
+                                ? 'object-cover'
+                                : 'object-contain p-1.5'
+                            }`}
+                          />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-pixel text-[11px] sm:text-xs text-[#111827] truncate">
+                            {project.shortName}
+                          </span>
+                          <span className="block text-xs text-neutral-700 truncate mt-0.5">
+                            {project.typeLabel}
+                          </span>
+                          <span className="inline-block font-pixel text-[9px] text-[#1D4ED8] mt-1">
+                            {isSelected ? '▶ LOADED IN CONSOLE' : project.year}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </button>
+                    </button>
+                  </StaggerItem>
                 )
               })}
+            </StaggerGroup>
             </div>
 
-            {/* 2. RETRO PIXEL ARCADE CONSOLE + CARTRIDGE MANUAL DOSSIER */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* LEFT (7 Cols): Chunky Retro Console Monitor */}
-              <div className="lg:col-span-7 pixel-window-dark bg-[#1E293B] p-4 sm:p-5 flex flex-col justify-between">
-                {/* Top Console Bezel */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-slate-700">
+            {/* 2. SPACIOUS CONSOLE MONITOR (slides left) + MANUAL DOSSIER (slides right) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              <PixelReveal variant="left" className="lg:col-span-7 pixel-window-dark bg-[#1E293B] p-5 sm:p-6 flex flex-col justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b-2 border-slate-700">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="w-2.5 h-2.5 bg-[#4ADE80] animate-led-blink flex-none" aria-hidden="true" />
                     <span className="font-pixel text-[10px] text-sky-200 truncate">
@@ -287,7 +279,6 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  {/* Screen Channel Switcher (CH-1 / CH-2) */}
                   <div className="flex items-center gap-1.5" role="group" aria-label="Pilih tampilan layar proyek">
                     {activeProject.previews.map((pv, i) => (
                       <button
@@ -295,7 +286,7 @@ export default function Projects() {
                         type="button"
                         onClick={() => setScreenIdx(i)}
                         aria-pressed={screenIdx === i}
-                        className={`min-h-[34px] px-2.5 py-1 border-2 font-pixel text-[9.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                        className={`min-h-[36px] px-3 py-1 border-2 font-pixel text-[9.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                           screenIdx === i
                             ? 'bg-[#FEF08A] text-[#111827] border-[#111827]'
                             : 'bg-[#0F172A] text-slate-300 border-slate-600 hover:text-white'
@@ -307,7 +298,6 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Main Live Screenshot Viewport */}
                 <div className="relative w-full aspect-[16/10] bg-[#0B132B] border-[3px] border-[#020617] overflow-hidden">
                   <AnimatePresence mode="wait">
                     {activePreview && (
@@ -328,7 +318,7 @@ export default function Projects() {
                           decoding="async"
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-[#0F172A]/90 border-t-2 border-[#111827] px-3 py-1.5 flex items-center justify-between gap-2">
+                        <div className="absolute inset-x-0 bottom-0 bg-[#0F172A]/92 border-t-2 border-[#111827] px-3.5 py-2 flex items-center justify-between gap-2">
                           <span className="font-pixel text-[10px] text-[#FEF08A] truncate">
                             {activePreview.caption}
                           </span>
@@ -341,8 +331,7 @@ export default function Projects() {
                   </AnimatePresence>
                 </div>
 
-                {/* Bottom Console Tag Strip */}
-                <div className="mt-3.5 pt-3 border-t-2 border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-4 pt-3.5 border-t-2 border-slate-700 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {activeProject.floatingTags.map((tag) => (
                       <span
@@ -357,10 +346,9 @@ export default function Projects() {
                     KLIK CH-01 / CH-02
                   </span>
                 </div>
-              </div>
+              </PixelReveal>
 
-              {/* RIGHT (5 Cols): Cartridge Instruction Manual & Verified Features */}
-              <div className="lg:col-span-5 pixel-window bg-white p-5 sm:p-6 flex flex-col justify-between">
+              <PixelReveal variant="right" delay={0.08} className="lg:col-span-5 pixel-window bg-white p-6 sm:p-7 flex flex-col justify-between">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeProject.id}
@@ -371,37 +359,35 @@ export default function Projects() {
                     className="flex-1 flex flex-col justify-between"
                   >
                     <div>
-                      <span className="font-pixel text-[10px] text-[#1D4ED8] block mb-1">
+                      <span className="font-pixel text-[10px] text-[#1D4ED8] block mb-1.5">
                         {activeProject.typeLabel}
                       </span>
                       <h3 className="font-arcade text-base sm:text-lg text-[#111827] leading-snug">
                         {activeProject.name}
                       </h3>
 
-                      <p className="text-sm sm:text-[15px] font-semibold text-neutral-900 mt-3 leading-relaxed">
+                      <p className="text-sm sm:text-[15px] font-semibold text-neutral-900 mt-3.5 leading-relaxed">
                         {activeProject.tagline}
                       </p>
 
-                      <p className="text-xs sm:text-sm text-neutral-700 mt-2 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-neutral-700 mt-2.5 leading-relaxed">
                         {activeProject.summary}
                       </p>
 
-                      {/* Pixel Tech Chips */}
-                      <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Teknologi proyek">
+                      <div className="mt-5 flex flex-wrap gap-2" aria-label="Teknologi proyek">
                         {activeProject.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 bg-[#FAF9F5] border-2 border-[#111827] font-pixel text-[9.5px] text-[#111827]"
+                            className="px-2.5 py-1 bg-[#FAF9F5] border-2 border-[#111827] font-pixel text-[9.5px] text-[#111827]"
                           >
                             {tech}
                           </span>
                         ))}
                       </div>
 
-                      {/* Verified Feature Checklist */}
-                      <ul className="mt-5 pt-4 border-t-2 border-[#111827]/12 space-y-2">
+                      <ul className="mt-5 pt-4 border-t-2 border-[#111827]/12 space-y-2.5">
                         {activeProject.highlights.map((point, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13px] text-neutral-800 leading-snug">
+                          <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-neutral-800 leading-snug">
                             <span
                               aria-hidden="true"
                               className="mt-0.5 w-4 h-4 bg-[#15803D] text-white border border-[#111827] flex items-center justify-center flex-none"
@@ -414,8 +400,7 @@ export default function Projects() {
                       </ul>
                     </div>
 
-                    {/* Real Working Links */}
-                    <div className="mt-6 pt-4 border-t-2 border-[#111827]/12 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-7 pt-5 border-t-2 border-[#111827]/12 flex flex-wrap items-center gap-3">
                       {activeProject.liveUrl && (
                         <a
                           href={safeExternalUrl(activeProject.liveUrl)}
@@ -446,9 +431,9 @@ export default function Projects() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-              </div>
+              </PixelReveal>
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

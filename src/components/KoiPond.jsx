@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { CornerDownLeft, Pause, Play, ArrowUpRight, RotateCcw } from 'lucide-react'
+import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
 const PRESET_TOPICS = [
   { id: 'projects', label: '6 PROYEK', query: 'proyek' },
@@ -113,15 +114,6 @@ export default function KoiPond({ onOpenContact }) {
   const cardPartingRef = useRef(false)
   const pausedRef = useRef(false)
 
-  // Smooth scroll glide-in for RPG Koi Shrine dialog
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'center center'],
-  })
-  const smoothProg = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.4 })
-  const shrineY = useTransform(smoothProg, [0, 1], [48, 0])
-  const shrineScale = useTransform(smoothProg, [0, 1], [0.95, 1])
-
   useEffect(() => {
     cardPartingRef.current = isCardActive || query.trim().length > 0 || result !== null
   }, [isCardActive, query, result])
@@ -139,7 +131,7 @@ export default function KoiPond({ onOpenContact }) {
     if (!ctx) return undefined
 
     let width = 1000
-    let height = 560
+    let height = 640
     const cell = 11
     let rafId = 0
     let tick = 0
@@ -147,7 +139,7 @@ export default function KoiPond({ onOpenContact }) {
     const initFish = () =>
       KOI_TYPES.map((spec, idx) => {
         const startX = (0.14 + idx * 0.18) * width
-        const startY = idx % 2 === 0 ? height * 0.22 : height * 0.78
+        const startY = idx % 2 === 0 ? height * 0.2 : height * 0.8
         const heading = (idx * 1.15) % (Math.PI * 2)
         const segments = Array.from({ length: 10 }, (_, s) => ({
           x: startX - Math.cos(heading) * s * 10,
@@ -169,7 +161,7 @@ export default function KoiPond({ onOpenContact }) {
       const rect = container.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = Math.max(320, Math.floor(rect.width))
-      height = Math.max(500, Math.floor(rect.height))
+      height = Math.max(580, Math.floor(rect.height))
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -179,7 +171,7 @@ export default function KoiPond({ onOpenContact }) {
       ctx.fillStyle = '#FAF9F5'
       ctx.fillRect(0, 0, width, height)
 
-      ctx.strokeStyle = 'rgba(17, 24, 39, 0.055)'
+      ctx.strokeStyle = 'rgba(17, 24, 39, 0.05)'
       ctx.lineWidth = 1
       ctx.beginPath()
       for (let x = 0; x <= width; x += cell) {
@@ -415,144 +407,149 @@ export default function KoiPond({ onOpenContact }) {
         pointerRef.current.active = false
       }}
       onClick={handlePondClick}
-      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[540px] sm:min-h-[580px] pt-16 pb-24 sm:py-22 px-4 sm:px-6 flex items-center justify-center overflow-hidden border-b-4 border-[#111827] bg-[#FAF9F5]"
+      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[620px] sm:min-h-[700px] py-24 sm:py-32 px-4 sm:px-6 flex items-center justify-center overflow-hidden bg-[#FAF9F5]"
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none block" />
 
-      {/* 8-Bit RPG Pond Dialogue Box gliding in on scroll */}
-      <motion.div
-        ref={cardRef}
-        style={prefersReducedMotion ? undefined : { y: shrineY, scale: shrineScale }}
-        className="relative z-10 w-full max-w-xl bg-white pixel-window overflow-hidden will-change-transform"
-      >
-        {/* Pixel Window Title Bar */}
-        <div className="bg-[#111827] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-[3px] border-[#111827]">
-          <span className="font-pixel text-[10.5px] text-[#FEF08A]">
+      {/* Spacious Centered Koi Oracle Block with Per-Element Pop & Staggered Topic Chips */}
+      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center text-center">
+        <PixelReveal variant="down" className="mb-4">
+          <span className="font-pixel text-[11px] text-[#1D4ED8] tracking-widest">
             WORLD 02 · KOI ORACLE
           </span>
-          <span className="font-pixel text-[9.5px] text-sky-300">
-            ESC HAPUS · ENTER TANYA
-          </span>
-        </div>
+        </PixelReveal>
 
-        <div className="p-5 sm:p-7">
+        <PixelReveal variant="pop" delay={0.06} className="mb-8">
           <h2
             id="pond-heading"
-            className="font-arcade text-base xs:text-lg sm:text-xl text-[#111827] leading-snug mb-2.5"
+            className="font-arcade text-xl xs:text-2xl sm:text-3xl text-[#111827] leading-snug"
           >
             TANYA KOLAM RAZIEF.
           </h2>
-
-          <p className="text-sm sm:text-[15px] text-neutral-700 mb-4 leading-relaxed">
-            Ketik topik tentang proyek, tech stack, Raspberry Pi, PKL Diskominfo, atau TOEFL 557.
-            Ikan koi pixel otomatis menepi saat kamu mengetik.
+          <p className="text-sm sm:text-base text-neutral-700 mt-3 max-w-lg mx-auto leading-relaxed">
+            Ketik topik apa saja tentang portofolio saya. Ikan koi pixel otomatis menepi saat kamu
+            mulai mengetik.
           </p>
+        </PixelReveal>
 
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
-            <label htmlFor="pond-query-input" className="sr-only">
-              Tanyakan informasi portofolio Razief Afkar Rusli
-            </label>
-            <input
-              ref={inputRef}
-              id="pond-query-input"
-              type="text"
-              value={query}
-              onFocus={() => setIsCardActive(true)}
-              onBlur={() => setIsCardActive(false)}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') handleClear()
-              }}
-              placeholder="Misal: proyek Flutter, Raspberry Pi, PKL, TOEFL..."
-              className="flex-1 min-h-[46px] px-3.5 py-2 bg-[#FAF9F5] border-[3px] border-[#111827] text-sm sm:text-base text-[#111827] placeholder:text-neutral-500 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
-            />
+        <PixelReveal variant="up" delay={0.12} className="w-full">
+          <div
+            ref={cardRef}
+            className="w-full bg-white pixel-window p-6 sm:p-8 text-left"
+          >
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+              <label htmlFor="pond-query-input" className="sr-only">
+                Tanyakan informasi portofolio Razief Afkar Rusli
+              </label>
+              <input
+                ref={inputRef}
+                id="pond-query-input"
+                type="text"
+                value={query}
+                onFocus={() => setIsCardActive(true)}
+                onBlur={() => setIsCardActive(false)}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') handleClear()
+                }}
+                placeholder="Misal: proyek Flutter, Raspberry Pi, PKL, TOEFL..."
+                className="flex-1 min-h-[48px] px-4 py-2.5 bg-[#FAF9F5] border-[3px] border-[#111827] text-sm sm:text-base text-[#111827] placeholder:text-neutral-500 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
+              />
 
-            <div className="flex items-center gap-2">
-              <button
-                type="submit"
-                className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-2 bg-[#1D4ED8] text-white font-pixel text-xs hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
-              >
-                <span>TANYA</span>
-                <CornerDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-
-              {(query || result) && (
+              <div className="flex items-center gap-2">
                 <button
-                  type="button"
-                  onClick={handleClear}
-                  aria-label="Bersihkan pertanyaan"
-                  className="inline-flex items-center justify-center min-w-[46px] min-h-[46px] bg-[#FAF9F5] border-[3px] border-[#111827] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  type="submit"
+                  className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#1D4ED8] text-white font-pixel text-xs hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                 >
-                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                  <span>TANYA</span>
+                  <CornerDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
-              )}
-            </div>
-          </form>
 
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Pertanyaan cepat">
-            {PRESET_TOPICS.map((topic) => (
-              <button
-                key={topic.id}
-                type="button"
-                onClick={() => handleChipClick(topic)}
-                className="min-h-[38px] px-3 py-1 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-[10px] text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-              >
-                {topic.label}
-              </button>
-            ))}
-          </div>
+                {(query || result) && (
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    aria-label="Bersihkan pertanyaan"
+                    className="inline-flex items-center justify-center min-w-[48px] min-h-[48px] bg-[#FAF9F5] border-[3px] border-[#111827] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </form>
 
-          {result && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="mt-5 pt-4 border-t-[3px] border-dashed border-[#111827]/25 animate-fadeIn"
+            {/* Staggered Topic Chips popping in one by one */}
+            <StaggerGroup
+              stagger={0.065}
+              delayChildren={0.14}
+              className="mt-5 flex flex-wrap justify-center sm:justify-start gap-2.5"
             >
-              {result.matched ? (
-                <div>
-                  <h3 className="font-pixel text-xs sm:text-sm text-[#1D4ED8]">
-                    {result.entry.title}
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-neutral-800 mt-2 leading-relaxed">
-                    {result.entry.body}
-                  </p>
+              {PRESET_TOPICS.map((topic) => (
+                <StaggerItem key={topic.id} variant="pop">
+                  <button
+                    type="button"
+                    onClick={() => handleChipClick(topic)}
+                    className="min-h-[40px] px-3.5 py-1.5 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-[10px] text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    {topic.label}
+                  </button>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
 
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                    {result.entry.ctaAction === 'contact' ? (
-                      <button
-                        type="button"
-                        onClick={onOpenContact}
-                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
-                      >
-                        <span>{result.entry.ctaLabel}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    ) : (
-                      <a
-                        href={result.entry.ctaHref}
-                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
-                      >
-                        <span>{result.entry.ctaLabel}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    )}
+            {result && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-6 pt-5 border-t-[3px] border-dashed border-[#111827]/20 animate-fadeIn"
+              >
+                {result.matched ? (
+                  <div>
+                    <h3 className="font-pixel text-xs sm:text-sm text-[#1D4ED8]">
+                      {result.entry.title}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-neutral-800 mt-2.5 leading-relaxed">
+                      {result.entry.body}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      {result.entry.ctaAction === 'contact' ? (
+                        <button
+                          type="button"
+                          onClick={onOpenContact}
+                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                        >
+                          <span>{result.entry.ctaLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      ) : (
+                        <a
+                          href={result.entry.ctaHref}
+                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                        >
+                          <span>{result.entry.ctaLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <p className="text-sm text-neutral-700 leading-relaxed">
-                  Belum ada catatan untuk{' '}
-                  <strong className="text-[#111827]">&ldquo;{result.query}&rdquo;</strong>. Coba
-                  kata kunci: <strong>proyek</strong>, <strong>Raspberry Pi</strong>,{' '}
-                  <strong>PKL</strong>, <strong>TOEFL</strong>, <strong>OSIS</strong>, atau{' '}
-                  <strong>kontak</strong>.
-                </p>
-              )}
-            </div>
-          )}
-        </div>
-      </motion.div>
+                ) : (
+                  <p className="text-sm text-neutral-700 leading-relaxed">
+                    Belum ada catatan untuk{' '}
+                    <strong className="text-[#111827]">&ldquo;{result.query}&rdquo;</strong>. Coba
+                    kata kunci: <strong>proyek</strong>, <strong>Raspberry Pi</strong>,{' '}
+                    <strong>PKL</strong>, <strong>TOEFL</strong>, <strong>OSIS</strong>, atau{' '}
+                    <strong>kontak</strong>.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </PixelReveal>
+      </div>
 
-      <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-10 flex items-center gap-2">
+      {/* Bottom-right Koi Pause Control */}
+      <div className="absolute bottom-5 right-4 sm:bottom-8 sm:right-8 z-10 flex items-center gap-2">
         <span className="hidden sm:inline font-pixel text-[10px] text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-2.5 py-1.5">
           5 ASCII KOI · KLIK AIR
         </span>

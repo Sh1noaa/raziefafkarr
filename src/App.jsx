@@ -6,8 +6,8 @@ import Hero from './components/Hero'
 import KoiPond from './components/KoiPond'
 import ContactModal from './components/ContactModal'
 import QuickDock from './components/QuickDock'
-import SectionStage from './components/SectionStage'
 import LanyardBadge from './components/LanyardBadge'
+import { PixelBlend, PixelReveal } from './components/PixelMotion'
 
 const About = lazy(() => import('./components/About'))
 const Projects = lazy(() => import('./components/Projects'))
@@ -50,25 +50,25 @@ function SectionFallback({ label }) {
     <div
       role="status"
       aria-label={`Memuat bagian ${label}`}
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 py-20"
+      className="w-full max-w-6xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 py-24"
     >
-      <div className="h-8 w-52 bg-neutral-300/70 animate-pulse mb-4" />
-      <div className="h-4 w-72 max-w-full bg-neutral-300/50 animate-pulse mb-8" />
+      <div className="h-8 w-52 bg-neutral-300/70 animate-pulse mb-4 mx-auto" />
+      <div className="h-4 w-72 max-w-full bg-neutral-300/50 animate-pulse mb-10 mx-auto" />
       <div className="h-64 w-full bg-white border-[3px] border-[#111827]/20 animate-pulse" />
     </div>
   )
 }
 
-// Animated Pixel Night Campfire Village Horizon completing the Dawn -> Night arc
+// Starlight Night Pixel Campfire Village Horizon flowing directly out of the sunset-to-midnight dither blend
 function PixelNightVillageHorizon() {
   return (
-    <div className="w-full overflow-hidden border-t-4 border-[#111827] bg-[#0B132B]" aria-hidden="true">
+    <div className="w-full overflow-hidden bg-[#0B132B]" aria-hidden="true">
       <svg
-        viewBox="0 0 960 88"
+        viewBox="0 0 960 96"
         preserveAspectRatio="xMidYMax slice"
-        className="w-full h-18 sm:h-20 block pixelated"
+        className="w-full h-20 sm:h-24 block pixelated"
       >
-        <rect x="0" y="0" width="960" height="88" fill="#0B132B" />
+        <rect x="0" y="0" width="960" height="96" fill="#0B132B" />
 
         {/* Twinkling Pixel Stars */}
         <rect x="44" y="14" width="3" height="3" fill="#FEF08A" />
@@ -86,33 +86,33 @@ function PixelNightVillageHorizon() {
 
         {/* Distant Indigo Hills */}
         <path
-          d="M0 64 L90 50 L180 58 L290 42 L410 56 L520 40 L650 56 L770 46 L880 54 L960 48 L960 88 L0 88 Z"
+          d="M0 72 L90 58 L180 66 L290 50 L410 64 L520 48 L650 64 L770 54 L880 62 L960 56 L960 96 L0 96 Z"
           fill="#15264A"
         />
         {/* Foreground Dark Pine Meadow */}
         <path
-          d="M0 74 L140 66 L270 72 L430 64 L560 70 L710 62 L850 70 L960 66 L960 88 L0 88 Z"
+          d="M0 82 L140 74 L270 80 L430 72 L560 78 L710 70 L850 78 L960 74 L960 96 L0 96 Z"
           fill="#0F2918"
         />
 
         {/* Cozy Tiny Pixel Cottage Left with Warm Glowing Windows */}
-        <rect x="174" y="54" width="32" height="20" fill="#1E293B" />
-        <polygon points="168,54 190,40 212,54" fill="#7C2D12" />
-        <rect x="180" y="60" width="6" height="6" fill="#FBBF24" />
-        <rect x="194" y="60" width="6" height="6" fill="#FEF08A" />
+        <rect x="174" y="62" width="32" height="20" fill="#1E293B" />
+        <polygon points="168,62 190,48 212,62" fill="#7C2D12" />
+        <rect x="180" y="68" width="6" height="6" fill="#FBBF24" />
+        <rect x="194" y="68" width="6" height="6" fill="#FEF08A" />
 
         {/* Cozy Tiny Pixel Tower Right */}
-        <rect x="720" y="46" width="26" height="26" fill="#1E293B" />
-        <rect x="731" y="38" width="4" height="8" fill="#64748B" />
-        <rect x="730" y="34" width="6" height="4" fill="#4ADE80" className="animate-led-blink" />
-        <rect x="726" y="52" width="5" height="5" fill="#38BDF8" />
-        <rect x="735" y="52" width="5" height="5" fill="#FEF08A" />
+        <rect x="720" y="54" width="26" height="26" fill="#1E293B" />
+        <rect x="731" y="46" width="4" height="8" fill="#64748B" />
+        <rect x="730" y="42" width="6" height="4" fill="#4ADE80" className="animate-led-blink" />
+        <rect x="726" y="60" width="5" height="5" fill="#38BDF8" />
+        <rect x="735" y="60" width="5" height="5" fill="#FEF08A" />
 
         {/* Center Flickering Pixel Campfire */}
-        <rect x="470" y="66" width="20" height="5" fill="#78350F" />
-        <rect x="475" y="56" width="10" height="10" fill="#E0532C" className="animate-led-blink" />
-        <rect x="478" y="50" width="5" height="8" fill="#FBBF24" className="animate-pixel-hop" />
-        <rect x="479" y="58" width="3" height="5" fill="#FEF08A" />
+        <rect x="470" y="74" width="20" height="5" fill="#78350F" />
+        <rect x="475" y="64" width="10" height="10" fill="#E0532C" className="animate-led-blink" />
+        <rect x="478" y="58" width="5" height="8" fill="#FBBF24" className="animate-pixel-hop" />
+        <rect x="479" y="66" width="3" height="5" fill="#FEF08A" />
       </svg>
     </div>
   )
@@ -137,46 +137,55 @@ export default function App() {
       <LanyardBadge />
 
       <main id="main-content" className="flex-1 flex flex-col w-full max-w-full">
-        {/* WORLD 01: SUNLIT PIXEL MEADOW + ORIGINAL RPG TITLE SCREEN */}
+        {/* WORLD 01: SUNLIT PIXEL MEADOW (Bottom of canvas dithers directly into #FAF9F5!) */}
         <div id="home" className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full">
           <Hero onOpenContact={() => setIsContactModalOpen(true)} />
         </div>
 
-        {/* WORLD 02: INTERACTIVE ASCII/PIXEL-MOSAIC KOI POND */}
+        {/* WORLD 02: INTERACTIVE ASCII/PIXEL-MOSAIC KOI POND (#FAF9F5) */}
         <KoiPond onOpenContact={() => setIsContactModalOpen(true)} />
 
-        {/* WORLD 03: 16-BIT PIXEL STUDIO DIORAMA, LIVE GPIO RASPBERRY PI & RPG INVENTORY */}
-        <SectionStage>
-          <SectionErrorBoundary label="Studio">
-            <Suspense fallback={<SectionFallback label="Studio" />}>
-              <About />
-            </Suspense>
-          </SectionErrorBoundary>
-        </SectionStage>
+        {/* Seamless Pixel Dither Transition: Koi Pond (#FAF9F5) -> Pixel Studio (#F2EFE4) */}
+        <PixelBlend stops={['#FAF9F5', '#F2EFE4']} heightClass="h-14 sm:h-20" />
 
-        {/* WORLD 04: RETRO PIXEL ARCADE CONSOLE & 6 COLLECTIBLE CARTRIDGES */}
-        <SectionStage>
-          <SectionErrorBoundary label="Projects">
-            <Suspense fallback={<SectionFallback label="Projects" />}>
-              <Projects />
-            </Suspense>
-          </SectionErrorBoundary>
-        </SectionStage>
+        {/* WORLD 03: SPACIOUS PIXEL STUDIO DIORAMA, LIVE GPIO LAB & RPG INVENTORY (#F2EFE4) */}
+        <SectionErrorBoundary label="Studio">
+          <Suspense fallback={<SectionFallback label="Studio" />}>
+            <About />
+          </Suspense>
+        </SectionErrorBoundary>
 
-        {/* WORLD 05: 2D PIXEL OVERWORLD QUEST MAP, TROPHY CABINET, PKL & TOEFL 557 */}
-        <SectionStage>
-          <SectionErrorBoundary label="Progression">
-            <Suspense fallback={<SectionFallback label="Progression" />}>
-              <Progression />
-            </Suspense>
-          </SectionErrorBoundary>
-        </SectionStage>
+        {/* Seamless Pixel Dither Transition: Studio (#F2EFE4) -> Sky-Lit Arcade (#EDF5FD) */}
+        <PixelBlend stops={['#F2EFE4', '#EDF5FD']} heightClass="h-14 sm:h-20" />
+
+        {/* WORLD 04: SPACIOUS COLLECTIBLE CARTRIDGE SHELF & RETRO CONSOLE (#EDF5FD) */}
+        <SectionErrorBoundary label="Projects">
+          <Suspense fallback={<SectionFallback label="Projects" />}>
+            <Projects />
+          </Suspense>
+        </SectionErrorBoundary>
+
+        {/* Seamless Pixel Dither Transition: Arcade (#EDF5FD) -> Warm Quest Parchment (#F7F2E6) */}
+        <PixelBlend stops={['#EDF5FD', '#F7F2E6']} heightClass="h-14 sm:h-20" />
+
+        {/* WORLD 05: OVERWORLD QUEST MAP, GUILD LEADERSHIP, TROPHIES, PKL & TOEFL 557 (#F7F2E6) */}
+        <SectionErrorBoundary label="Progression">
+          <Suspense fallback={<SectionFallback label="Progression" />}>
+            <Progression />
+          </Suspense>
+        </SectionErrorBoundary>
+
+        {/* WorkOS-Style Multi-Band Ordered Pixel-Dither Dusk-to-Starlight Blend into Night Village! */}
+        <PixelBlend
+          stops={['#F7F2E6', '#FDE68A', '#FDBA74', '#60A5FA', '#1E3A8A', '#0B132B']}
+          heightClass="h-36 sm:h-48"
+        />
       </main>
 
       <PixelNightVillageHorizon />
 
-      <footer className="w-full max-w-full bg-[#0F172A] text-white pt-9 pb-24 px-4 sm:px-6 md:px-12 lg:px-20">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <footer className="w-full max-w-full bg-[#0F172A] text-white pt-10 pb-24 px-4 sm:px-8 md:px-12 lg:px-20">
+        <PixelReveal variant="up" className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <div className="flex items-center justify-center sm:justify-start gap-2 font-pixel text-sm text-white">
               <span>RAZIEF AFKAR RUSLI</span>
@@ -206,7 +215,7 @@ export default function App() {
               <span>TOP</span>
             </a>
           </div>
-        </div>
+        </PixelReveal>
       </footer>
 
       <QuickDock onOpenContact={() => setIsContactModalOpen(true)} />
