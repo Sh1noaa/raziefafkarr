@@ -483,7 +483,7 @@ export default function Projects() {
                           </div>
 
                           {/* Card Name & Status */}
-                          <span className="block font-arcade text-xl sm:text-[1.35rem] leading-tight mt-4 truncate text-white">
+                          <span className="block font-arcade text-[1.05rem] sm:text-lg leading-tight mt-4 truncate text-white">
                             {project.shortName}
                           </span>
                           <span
