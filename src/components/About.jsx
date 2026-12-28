@@ -271,11 +271,11 @@ export default function About() {
                       </div>
 
                       {/* Twin Chunky 3D-Beveled Arcade Gem Buttons (Matching START & APPLY!) */}
-                      <div className="mt-8 sm:mt-9 flex flex-col xs:flex-row items-center justify-center gap-4 w-full max-w-md">
+                      <div className="mt-8 sm:mt-9 grid grid-cols-1 xs:grid-cols-2 gap-4 w-full max-w-lg items-stretch">
                         <button
                           type="button"
                           onClick={handleReveal}
-                          className="pixel-gem-btn w-full xs:w-auto flex-1 min-h-[58px] px-6 py-3 bg-[#EC4899] hover:bg-[#DB2777] text-white font-arcade text-2xl sm:text-3xl tracking-wider focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047]"
+                          className="pixel-gem-btn w-full min-h-[58px] px-5 py-3 bg-[#EC4899] hover:bg-[#DB2777] text-white font-arcade text-2xl sm:text-[1.7rem] tracking-wider whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047]"
                         >
                           BET, SHOW ME
                         </button>
@@ -283,7 +283,7 @@ export default function About() {
                         <button
                           type="button"
                           onClick={handleSkip}
-                          className="pixel-gem-btn w-full xs:w-auto flex-1 min-h-[58px] px-6 py-3 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-arcade text-2xl sm:text-3xl tracking-wider focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047]"
+                          className="pixel-gem-btn w-full min-h-[58px] px-5 py-3 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-arcade text-2xl sm:text-[1.7rem] tracking-wider whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047]"
                         >
                           NAH, SKIP
                         </button>
