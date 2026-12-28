@@ -1,29 +1,30 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
 
-// Scroll-linked sheet glide-in: keeps default visibility safe while sliding each pixel world cleanly into view
+// Smooth scroll-linked section entrance choreography across every pixel world
 export default function SectionStage({ children, className = '' }) {
   const ref = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', 'start 22%'],
+    offset: ['start end', 'start 26%'],
   })
 
   const smooth = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
+    stiffness: 120,
+    damping: 24,
     mass: 0.45,
   })
 
-  const y = useTransform(smooth, [0, 1], [36, 0])
-  const opacity = useTransform(smooth, [0, 0.45, 1], [0.9, 0.98, 1])
+  const y = useTransform(smooth, [0, 1], [46, 0])
+  const scale = useTransform(smooth, [0, 1], [0.985, 1])
+  const opacity = useTransform(smooth, [0, 0.4, 1], [0.88, 0.97, 1])
 
   return (
     <div ref={ref} className={`w-full max-w-full overflow-x-clip relative ${className}`}>
       <motion.div
-        style={prefersReducedMotion ? undefined : { y, opacity }}
+        style={prefersReducedMotion ? undefined : { y, scale, opacity }}
         className="w-full will-change-transform"
       >
         {children}

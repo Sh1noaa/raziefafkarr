@@ -11,7 +11,7 @@ function buildContacts(emailAddress) {
   return [
     {
       id: 'email',
-      name: 'Email',
+      name: 'EMAIL',
       handle: emailAddress,
       copyValue: emailAddress,
       description: 'Korespondensi proyek & rekrutmen',
@@ -21,7 +21,7 @@ function buildContacts(emailAddress) {
     },
     {
       id: 'jobstreet',
-      name: 'JobStreet',
+      name: 'JOBSTREET',
       handle: 'Profil Razief Afkar Rusli',
       copyValue: 'https://id.jobstreet.com/id/profiles/m00h9ppnlf',
       description: 'Profil karir & rekrutmen resmi',
@@ -31,7 +31,7 @@ function buildContacts(emailAddress) {
     },
     {
       id: 'wa',
-      name: 'WhatsApp',
+      name: 'WHATSAPP',
       handle: '0895-3928-21553',
       copyValue: '0895392821553',
       description: 'Pesan langsung & respon cepat',
@@ -45,7 +45,7 @@ function buildContacts(emailAddress) {
     },
     {
       id: 'ig',
-      name: 'Instagram',
+      name: 'INSTAGRAM',
       handle: '@rzifafkarr',
       copyValue: 'rzifafkarr',
       description: 'DM sosial & portofolio visual',
@@ -59,7 +59,7 @@ function buildContacts(emailAddress) {
     },
     {
       id: 'gh',
-      name: 'GitHub',
+      name: 'GITHUB',
       handle: 'Sh1noaa',
       copyValue: 'Sh1noaa',
       description: 'Repositories, commits & code',
@@ -92,9 +92,7 @@ export default function ContactModal({ isOpen, onClose }) {
     if (!isOpen) return
 
     previousFocusRef.current = document.activeElement
-    const focusTimer = setTimeout(() => {
-      closeBtnRef.current?.focus()
-    }, 30)
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 30)
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
@@ -162,7 +160,7 @@ export default function ContactModal({ isOpen, onClose }) {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/55 cursor-pointer animate-fadeIn"
+        className="fixed inset-0 bg-black/60 cursor-pointer animate-fadeIn"
         aria-hidden="true"
       />
 
@@ -170,12 +168,11 @@ export default function ContactModal({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="relative w-full max-w-[440px] max-h-[90dvh] overflow-y-auto bg-[#FAF9F5] pixel-card z-10 animate-modal-panel"
+        className="relative w-full max-w-[450px] max-h-[90dvh] overflow-y-auto bg-[#FAF9F5] pixel-window z-10 animate-modal-panel"
       >
-        {/* Retro Pixel Header Bar */}
-        <div className="bg-[#111827] text-white px-5 py-3 flex items-center justify-between">
-          <span className="font-pixel text-[10px] text-sky-200">
-            CONNECT · RAZIEF AFKAR RUSLI
+        <div className="bg-[#111827] text-white px-5 py-3 flex items-center justify-between border-b-[3px] border-[#111827]">
+          <span className="font-pixel text-[10.5px] text-[#FEF08A]">
+            COMMS · RAZIEF AFKAR RUSLI
           </span>
           <button
             ref={closeBtnRef}
@@ -192,11 +189,11 @@ export default function ContactModal({ isOpen, onClose }) {
           <div className="mb-4">
             <h3
               id="contact-modal-title"
-              className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-[#111827] tracking-tight"
+              className="font-arcade text-sm sm:text-base text-[#111827] leading-snug"
             >
-              Let&apos;s Connect &amp; Collaborate
+              HUBUNGI &amp; KOLABORASI
             </h3>
-            <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-700 mt-1 leading-relaxed">
+            <p className="text-sm text-neutral-700 mt-1.5 leading-relaxed">
               Pilih kanal di bawah untuk diskusi proyek, kolaborasi, atau peluang kerja:
             </p>
           </div>
@@ -208,7 +205,7 @@ export default function ContactModal({ isOpen, onClose }) {
               return (
                 <div
                   key={item.id}
-                  className="group relative flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white border-2 border-[#111827]/25 hover:border-[#111827] hover:shadow-[3px_3px_0px_#111827] transition-all"
+                  className="group relative flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white border-[3px] border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#FAF9F5] transition-colors"
                 >
                   <a
                     href={item.href}
@@ -223,13 +220,13 @@ export default function ContactModal({ isOpen, onClose }) {
                     </div>
 
                     <div className="min-w-0">
-                      <span className="font-['Inter'] text-[13.5px] font-bold text-[#111827] block leading-tight">
+                      <span className="font-pixel text-xs text-[#111827] block leading-tight">
                         {item.name}
                       </span>
-                      <p className="font-mono text-xs text-neutral-700 truncate mt-0.5 font-medium">
+                      <p className="text-xs sm:text-[13px] font-semibold text-neutral-800 truncate mt-0.5">
                         {item.handle}
                       </p>
-                      <p className="font-['Inter'] text-[11px] text-neutral-600 truncate mt-0.5">
+                      <p className="text-[11px] text-neutral-600 truncate">
                         {item.description}
                       </p>
                     </div>
@@ -241,16 +238,16 @@ export default function ContactModal({ isOpen, onClose }) {
                       onClick={() => copyToClipboard(item.id, item.copyValue)}
                       aria-label={`Salin ${item.name} (${item.handle})`}
                       title={`Salin ${item.name}`}
-                      className={`min-w-[38px] min-h-[38px] px-2 border-2 text-xs font-mono transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      className={`min-w-[38px] min-h-[38px] px-2 border-2 border-[#111827] font-pixel text-[9px] transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                         isCopied
-                          ? 'bg-[#15803D] text-white border-[#111827]'
-                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827] border-[#111827]/30'
+                          ? 'bg-[#15803D] text-white'
+                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
                       }`}
                     >
                       {isCopied ? (
                         <>
                           <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span className="text-[10px] font-bold">OK</span>
+                          <span>OK</span>
                         </>
                       ) : (
                         <Copy className="w-3.5 h-3.5" aria-hidden="true" />
@@ -262,7 +259,7 @@ export default function ContactModal({ isOpen, onClose }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buka ${item.name}`}
-                      className="min-w-[38px] min-h-[38px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                      className="min-w-[38px] min-h-[38px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                     >
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
@@ -272,12 +269,12 @@ export default function ContactModal({ isOpen, onClose }) {
             })}
           </div>
 
-          <div className="mt-4 pt-3.5 border-t border-[#111827]/12 flex items-center justify-between gap-2 text-[11px] font-['Inter'] text-neutral-600">
+          <div className="mt-4 pt-3.5 border-t-2 border-[#111827]/15 flex items-center justify-between gap-2 text-xs text-neutral-700">
             <span className="flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5 text-[#1D4ED8] flex-none" aria-hidden="true" />
               <span>Terbuka untuk kolaborasi &amp; diskusi</span>
             </span>
-            <span className="font-pixel text-[9px] text-neutral-600 flex-none">
+            <span className="font-pixel text-[9px] text-neutral-700 flex-none">
               PURWAKARTA
             </span>
           </div>

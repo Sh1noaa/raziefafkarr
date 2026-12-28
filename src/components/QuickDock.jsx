@@ -11,16 +11,12 @@ export default function QuickDock({ onOpenContact }) {
 
   useEffect(() => {
     if (!isOpen) return
-
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setIsOpen(false)
     }
     const onPointerDown = (e) => {
-      if (dockRef.current && !dockRef.current.contains(e.target)) {
-        setIsOpen(false)
-      }
+      if (dockRef.current && !dockRef.current.contains(e.target)) setIsOpen(false)
     }
-
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('pointerdown', onPointerDown)
     return () => {
@@ -33,10 +29,7 @@ export default function QuickDock({ onOpenContact }) {
     setIsOpen(false)
     const target = document.getElementById('sertifikasi')
     if (target) {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      })
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
     }
   }
 
@@ -55,11 +48,9 @@ export default function QuickDock({ onOpenContact }) {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0.08 } : SPRING_DOCK}
-          className="pixel-btn min-h-[44px] min-w-[64px] px-4 bg-[#FAF9F5] hover:bg-[#FEF08A] flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+          className="pixel-btn min-h-[44px] min-w-[78px] px-4 bg-[#FAF9F5] hover:bg-[#FEF08A] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
         >
-          <span className="w-1.5 h-1.5 bg-[#111827]" aria-hidden="true" />
-          <span className="w-1.5 h-1.5 bg-[#1D4ED8]" aria-hidden="true" />
-          <span className="w-1.5 h-1.5 bg-[#111827]" aria-hidden="true" />
+          <span className="font-pixel text-[10px] text-[#111827]">MENU</span>
         </motion.button>
       ) : (
         <motion.div
@@ -69,7 +60,7 @@ export default function QuickDock({ onOpenContact }) {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0.08 } : SPRING_DOCK}
-          className="flex items-center gap-1 sm:gap-2 px-3 py-2 bg-[#FAF9F5] pixel-card"
+          className="flex items-center gap-1 sm:gap-2 px-3 py-2 bg-[#FAF9F5] pixel-window"
         >
           <button
             type="button"
@@ -77,7 +68,7 @@ export default function QuickDock({ onOpenContact }) {
               setIsOpen(false)
               onOpenContact()
             }}
-            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <span className="w-8 h-8 bg-[#1D4ED8] border-2 border-[#111827] text-white flex items-center justify-center">
               <Mail className="w-4 h-4" aria-hidden="true" />
@@ -90,7 +81,7 @@ export default function QuickDock({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <span className="w-8 h-8 bg-[#111827] border-2 border-[#111827] text-white flex items-center justify-center">
               <FileText className="w-4 h-4" aria-hidden="true" />
@@ -101,7 +92,7 @@ export default function QuickDock({ onOpenContact }) {
           <button
             type="button"
             onClick={jumpToToefl}
-            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <span className="w-8 h-8 bg-[#E0532C] border-2 border-[#111827] text-white flex items-center justify-center">
               <Award className="w-4 h-4" aria-hidden="true" />
@@ -114,7 +105,7 @@ export default function QuickDock({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <span className="w-8 h-8 bg-[#15803D] border-2 border-[#111827] text-white flex items-center justify-center">
               <Code2 className="w-4 h-4" aria-hidden="true" />
@@ -126,7 +117,7 @@ export default function QuickDock({ onOpenContact }) {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Tutup pintasan cepat"
-            className="w-11 h-11 bg-white border-2 border-[#111827] hover:bg-neutral-200 text-[#111827] flex items-center justify-center ml-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="w-11 h-11 bg-white border-2 border-[#111827] hover:bg-[#E0532C] hover:text-white text-[#111827] flex items-center justify-center ml-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>

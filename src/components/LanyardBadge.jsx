@@ -548,15 +548,15 @@ export default function LanyardBadge() {
 
                   {/* Right Identity Copy */}
                   <div className="min-w-0 flex-1 leading-tight">
-                    <span className="block font-['Inter'] text-[11px] font-black tracking-tight text-[#111827] uppercase truncate">
+                    <span className="block font-pixel text-[9px] font-bold tracking-tight text-[#111827] uppercase truncate">
                       RAZIEF A.
                     </span>
-                    <span className="inline-block mt-0.5 px-1.5 py-0.5 bg-[#1D4ED8] text-white font-pixel text-[7px] leading-none">
+                    <span className="inline-block mt-0.5 px-1.5 py-0.5 bg-[#1D4ED8] text-white font-pixel text-[6.5px] leading-none">
                       DEV DEPT.
                     </span>
                     <div className="border-t border-dashed border-[#94A3B8] my-1" />
-                    <span className="block font-['Inter'] text-[8.5px] font-extrabold text-neutral-700 uppercase tracking-tight">
-                      THE BUILDER
+                    <span className="block font-pixel text-[7px] text-neutral-700 uppercase tracking-tight">
+                      BUILDER
                     </span>
                   </div>
                 </div>

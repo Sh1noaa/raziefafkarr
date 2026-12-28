@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 
 const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%*+='
-const TARGET_TEXT = 'ENTER'
-const WELCOME_TEXT = 'WELCOME'
+const TARGET_TEXT = 'START'
+const WELCOME_TEXT = 'BOOTING'
 const SESSION_KEY = 'rf_mobile_intro_seen'
 
 function getRandomChar() {
@@ -17,7 +17,7 @@ export default function MobileIntro() {
     try {
       if (sessionStorage.getItem(SESSION_KEY) === '1') return false
     } catch {
-      // Ignore storage access errors in private browsing
+      // Ignore storage access errors
     }
     return true
   })
@@ -43,15 +43,12 @@ export default function MobileIntro() {
     }
 
     setIsFadingOut(true)
-    const hideId = setTimeout(() => {
-      setShowIntro(false)
-    }, 280)
+    const hideId = setTimeout(() => setShowIntro(false), 260)
     timeoutsRef.current.push(hideId)
   }, [])
 
   useEffect(() => {
     if (!showIntro) return
-
     try {
       sessionStorage.setItem(SESSION_KEY, '1')
     } catch {
@@ -68,33 +65,29 @@ export default function MobileIntro() {
     }
 
     addTimeout(() => setTextOpacity(1), 40)
-
     addTimeout(() => {
       let tick = 0
       const totalTicks = 8
-
       intervalRef.current = setInterval(() => {
         tick += 1
         const lockedCount = Math.min(
           TARGET_TEXT.length,
           Math.floor((tick / (totalTicks - 2)) * TARGET_TEXT.length)
         )
-
         let result = ''
         for (let i = 0; i < TARGET_TEXT.length; i++) {
           result += i < lockedCount ? TARGET_TEXT[i] : getRandomChar()
         }
         setDisplayText(result)
-
         if (tick >= totalTicks) {
           clearInterval(intervalRef.current)
           setDisplayText(TARGET_TEXT)
         }
-      }, 60)
-    }, 360)
+      }, 55)
+    }, 340)
 
-    addTimeout(() => setIsFadingOut(true), 980)
-    addTimeout(() => setShowIntro(false), 1280)
+    addTimeout(() => setIsFadingOut(true), 920)
+    addTimeout(() => setShowIntro(false), 1200)
 
     return () => {
       document.body.style.overflow = originalOverflow
@@ -111,25 +104,24 @@ export default function MobileIntro() {
       role="status"
       aria-live="polite"
       onClick={dismissIntro}
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#FAF9F5] transition-opacity duration-300 ease-out select-none cursor-pointer ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0F172A] text-white transition-opacity duration-300 ease-out select-none cursor-pointer ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
     >
       <div className="flex flex-col items-center justify-center text-center px-6">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-2.5 h-2.5 bg-[#1D4ED8]" aria-hidden="true" />
-          <span className="font-pixel text-[10px] text-neutral-600">LOADING WORLD</span>
-        </div>
+        <span className="font-pixel text-[10px] text-[#4ADE80] mb-4">
+          INSERT COIN · RAZIEF.DEV
+        </span>
 
         <div
           style={{ opacity: textOpacity }}
-          className="transition-opacity duration-200 min-w-[180px] flex items-center justify-center px-5 py-2.5 bg-[#111827] text-white border-2 border-[#111827] shadow-[4px_4px_0px_#1D4ED8]"
+          className="transition-opacity duration-200 min-w-[200px] flex items-center justify-center px-6 py-3 bg-[#1D4ED8] text-white border-[3px] border-white shadow-[5px_5px_0px_#FEF08A]"
         >
-          <span className="font-pixel text-xl tracking-widest uppercase">{displayText}</span>
+          <span className="font-arcade text-lg tracking-widest uppercase">{displayText}</span>
         </div>
 
-        <span className="font-mono text-[10px] text-neutral-500 mt-5">
-          Razief Afkar Rusli · Ketuk layar untuk masuk
+        <span className="font-pixel text-[10px] text-slate-300 mt-6">
+          KETUK LAYAR UNTUK MASUK
         </span>
       </div>
     </div>

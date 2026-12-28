@@ -5,38 +5,31 @@ import { safeSectionId } from '../utils/security'
 const ALLOWED_SECTION_IDS = Object.freeze(['home', 'pond', 'about', 'projects', 'progression'])
 
 const NAV_LINKS = [
-  { name: 'Home', id: 'home', href: '#home' },
-  { name: 'Pond', id: 'pond', href: '#pond' },
-  { name: 'About', id: 'about', href: '#about' },
-  { name: 'Projects', id: 'projects', href: '#projects' },
-  { name: 'Progression', id: 'progression', href: '#progression' },
+  { name: 'HOME', id: 'home', href: '#home' },
+  { name: 'POND', id: 'pond', href: '#pond' },
+  { name: 'STUDIO', id: 'about', href: '#about' },
+  { name: 'PROJECTS', id: 'projects', href: '#projects' },
+  { name: 'QUEST', id: 'progression', href: '#progression' },
 ]
 
-// Handcrafted 16x16 inline SVG pixel avatar icon for Razief (zero external asset/CSP risk)
 function PixelAvatarMark() {
   return (
     <svg
-      width="24"
-      height="24"
+      width="26"
+      height="26"
       viewBox="0 0 12 12"
       className="pixelated flex-none"
       aria-hidden="true"
     >
-      {/* Rounded pixel head frame */}
       <rect x="2" y="1" width="8" height="10" fill="#111827" />
       <rect x="1" y="2" width="10" height="8" fill="#111827" />
-      {/* Hair */}
       <rect x="3" y="2" width="6" height="2" fill="#1E293B" />
       <rect x="2" y="3" width="1" height="2" fill="#1E293B" />
       <rect x="9" y="3" width="1" height="2" fill="#1E293B" />
-      {/* Face */}
       <rect x="3" y="4" width="6" height="4" fill="#FDE4C8" />
-      {/* Eyes */}
       <rect x="4" y="5" width="1" height="1" fill="#111827" />
       <rect x="7" y="5" width="1" height="1" fill="#111827" />
-      {/* Friendly smile */}
       <rect x="5" y="7" width="2" height="1" fill="#B45309" />
-      {/* Cobalt developer collar */}
       <rect x="3" y="8" width="6" height="2" fill="#1D4ED8" />
       <rect x="5" y="8" width="2" height="1" fill="#93C5FD" />
     </svg>
@@ -44,10 +37,9 @@ function PixelAvatarMark() {
 }
 
 export default function Navbar({ onOpenContact }) {
-  const [activeTab, setActiveTab] = useState('Home')
+  const [activeTab, setActiveTab] = useState('HOME')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-  // Track active section on scroll via rAF-throttled bounding rect
   useEffect(() => {
     let rafId = null
 
@@ -58,20 +50,18 @@ export default function Navbar({ onOpenContact }) {
       const docHeight = document.documentElement.scrollHeight
 
       if (scrollY + viewportHeight >= docHeight - 60) {
-        setActiveTab((prev) => (prev === 'Progression' ? prev : 'Progression'))
+        setActiveTab((prev) => (prev === 'QUEST' ? prev : 'QUEST'))
         return
       }
 
       const triggerOffset = Math.min(180, viewportHeight * 0.28)
-      let currentName = 'Home'
+      let currentName = 'HOME'
 
       for (const link of NAV_LINKS) {
         const el = document.getElementById(link.id)
         if (el) {
           const rect = el.getBoundingClientRect()
-          if (rect.top <= triggerOffset) {
-            currentName = link.name
-          }
+          if (rect.top <= triggerOffset) currentName = link.name
         }
       }
 
@@ -79,9 +69,7 @@ export default function Navbar({ onOpenContact }) {
     }
 
     const onScroll = () => {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(updateActiveSection)
-      }
+      if (rafId === null) rafId = requestAnimationFrame(updateActiveSection)
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -93,17 +81,14 @@ export default function Navbar({ onOpenContact }) {
     }
   }, [])
 
-  // Close mobile menu on Escape or resize to desktop
   useEffect(() => {
     if (!isMobileMenuOpen) return
-
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setIsMobileMenuOpen(false)
     }
     const handleResize = () => {
       if (window.innerWidth >= 768) setIsMobileMenuOpen(false)
     }
-
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('resize', handleResize)
     return () => {
@@ -119,30 +104,26 @@ export default function Navbar({ onOpenContact }) {
     setActiveTab(link.name)
     setIsMobileMenuOpen(false)
     const target = document.getElementById(validId)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
-    <header className="sticky top-0 w-full max-w-full py-2.5 md:py-3 px-4 sm:px-6 md:px-10 lg:pl-14 lg:pr-44 2xl:px-20 z-40 bg-[#FAF9F5] border-b-2 border-[#111827]/12 transition-colors flex-none">
+    <header className="sticky top-0 w-full max-w-full py-2.5 md:py-3 px-4 sm:px-6 md:px-10 lg:pl-14 lg:pr-44 2xl:px-20 z-40 bg-[#FAF9F5] border-b-[3px] border-[#111827] flex-none">
       <nav
         aria-label="Navigasi Utama"
         className="max-w-7xl mx-auto flex items-center justify-between gap-2 w-full"
       >
-        {/* Left: Handcrafted Pixel Avatar + Clean Brand Name (Reference Image 2) */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, NAV_LINKS[0])}
-          className="group flex items-center gap-2 text-[15px] xs:text-base sm:text-[17px] font-bold tracking-tight text-[#111827] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-sm py-1"
+          className="group flex items-center gap-2 font-pixel text-xs sm:text-sm font-bold text-[#111827] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] py-1"
         >
-          <span className="inline-flex items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5">
+          <span className="inline-flex items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5">
             <PixelAvatarMark />
           </span>
-          <span>Razief Afkar</span>
+          <span>RAZIEF AFKAR</span>
         </a>
 
-        {/* Center/Right: Minimal Clean Text Links with Tiny Cobalt Pixel Active Square */}
         <div className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((link) => {
             const isActive = activeTab === link.name
@@ -152,17 +133,17 @@ export default function Navbar({ onOpenContact }) {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-3 py-2 text-xs lg:text-[13.5px] font-medium transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                className={`relative px-2.5 lg:px-3 py-2 font-pixel text-[11px] lg:text-xs transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                   isActive
-                    ? 'text-[#111827] font-semibold'
-                    : 'text-neutral-600 hover:text-[#111827]'
+                    ? 'text-[#1D4ED8] font-bold'
+                    : 'text-neutral-700 hover:text-[#111827]'
                 }`}
               >
                 <span>{link.name}</span>
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 -translate-x-1/2 bottom-0.5 w-1.5 h-1.5 bg-[#1D4ED8]"
+                    className="absolute left-1/2 -translate-x-1/2 bottom-0.5 w-2 h-2 bg-[#1D4ED8]"
                   />
                 )}
               </a>
@@ -170,15 +151,14 @@ export default function Navbar({ onOpenContact }) {
           })}
         </div>
 
-        {/* Right: Tactile Pixel CTA + Mobile Menu Button */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             id="lets-talk-btn"
             onClick={onOpenContact}
-            className="pixel-btn inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white text-xs sm:text-[13px] font-semibold hover:bg-[#1D4ED8] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="pixel-btn inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 sm:px-4 py-1.5 bg-[#111827] text-white font-pixel text-[11px] hover:bg-[#1D4ED8] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
           >
-            <span>Let&apos;s Talk!</span>
+            <span>TALK!</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
@@ -188,7 +168,7 @@ export default function Navbar({ onOpenContact }) {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={isMobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="md:hidden pixel-btn inline-flex items-center justify-center w-11 h-11 bg-white text-[#111827] hover:bg-[#FEF08A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             {isMobileMenuOpen ? (
               <X className="w-4 h-4" aria-hidden="true" />
@@ -199,19 +179,18 @@ export default function Navbar({ onOpenContact }) {
         </div>
       </nav>
 
-      {/* Mobile Navigation Drawer (< md) */}
       {isMobileMenuOpen && (
         <>
           <div
             onClick={() => setIsMobileMenuOpen(false)}
-            className="md:hidden fixed inset-0 top-[62px] bg-black/30 z-30"
+            className="md:hidden fixed inset-0 top-[64px] bg-black/35 z-30"
             aria-hidden="true"
           />
           <div
             id="mobile-nav-drawer"
-            className="md:hidden absolute left-0 right-0 top-full bg-[#FAF9F5] border-b-2 border-[#111827] shadow-[0_12px_28px_rgba(17,24,39,0.14)] px-4 py-3.5 z-40 animate-fadeIn"
+            className="md:hidden absolute left-0 right-0 top-full bg-[#FAF9F5] border-b-[3px] border-[#111827] shadow-[0_12px_28px_rgba(17,24,39,0.2)] px-4 py-4 z-40 animate-fadeIn"
           >
-            <div className="grid grid-cols-2 gap-2 max-w-md mx-auto">
+            <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
               {NAV_LINKS.map((link, idx) => {
                 const isActive = activeTab === link.name
                 return (
@@ -220,18 +199,14 @@ export default function Navbar({ onOpenContact }) {
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center justify-between min-h-[44px] px-3.5 py-2 border-2 text-xs font-semibold transition-colors ${
+                    className={`flex items-center justify-between min-h-[44px] px-3 py-2 border-[3px] font-pixel text-[11px] transition-colors ${
                       isActive
-                        ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[2px_2px_0px_#111827]'
-                        : 'bg-white text-[#111827] border-[#111827]/25 hover:border-[#111827]'
+                        ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[3px_3px_0px_#111827]'
+                        : 'bg-white text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
                     }`}
                   >
                     <span>{link.name}</span>
-                    <span
-                      className={`font-pixel text-[10px] ${
-                        isActive ? 'text-sky-100' : 'text-neutral-500'
-                      }`}
-                    >
+                    <span className={isActive ? 'text-[#FEF08A]' : 'text-neutral-500'}>
                       0{idx + 1}
                     </span>
                   </a>

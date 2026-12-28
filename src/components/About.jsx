@@ -1,18 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import {
-  ChevronLeft,
-  ChevronRight,
-  Music,
-  Play,
-  Pause,
-  Check,
-  X,
-  ShieldAlert,
-  AlertCircle,
-  CheckCircle2,
-  Camera,
-} from 'lucide-react'
+import React, { useState, useRef } from 'react'
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, Camera, Music, Play, Pause } from 'lucide-react'
 
 const PHOTOS = [
   {
@@ -22,9 +10,8 @@ const PHOTOS = [
     width: 800,
     height: 533,
     alt: 'Razief Afkar Rusli dalam balutan batik formal kepemimpinan',
-    role: 'Young Leader & Strategic Thinker',
-    subtitle: 'Formal Leadership & Character',
-    tag: 'Leadership',
+    tag: 'LEADERSHIP',
+    caption: 'Formal Leadership & Character',
   },
   {
     id: 'party',
@@ -33,9 +20,8 @@ const PHOTOS = [
     width: 800,
     height: 854,
     alt: 'Razief Afkar Rusli dalam momen perayaan tim OSIS',
-    role: 'Playful by Nature & Team Spirit',
-    subtitle: 'Celebrating Milestones & Having Fun',
-    tag: 'Playful',
+    tag: 'PLAYFUL',
+    caption: 'Team Spirit & 9-to-5 Fun',
   },
   {
     id: 'school',
@@ -44,9 +30,8 @@ const PHOTOS = [
     width: 575,
     height: 1024,
     alt: 'Razief Afkar Rusli di lingkungan SMKN 2 Purwakarta',
-    role: 'SMKN 2 Purwakarta Journey',
-    subtitle: 'Rekayasa Perangkat Lunak',
-    tag: 'RPL Tech',
+    tag: 'RPL TECH',
+    caption: 'SMKN 2 Purwakarta Journey',
   },
   {
     id: 'sporty',
@@ -55,122 +40,316 @@ const PHOTOS = [
     width: 768,
     height: 1024,
     alt: 'Razief Afkar Rusli saat koordinasi lapangan dan acara',
-    role: 'Event Master & Action-Oriented',
-    subtitle: 'Field Operations & High Energy',
-    tag: 'Field Ops',
+    tag: 'FIELD OPS',
+    caption: 'Event Ops & High Energy',
   },
 ]
 
-const CORE_STACK = [
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Flutter',
-  'Laravel',
-  'Python',
-  'Raspberry Pi',
-  'Linux',
+const INVENTORY_ITEMS = [
+  {
+    id: 'react',
+    name: 'REACT + TS',
+    slot: 'WEAPON',
+    color: '#0284C7',
+    desc: 'Stack utama antarmuka web modern dan aplikasi interaktif seperti SPMB KB Ar-Rahman, Direktori Purwakartakab, dan Franz Kafka Monografi.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="2" y="2" width="8" height="8" fill="#0284C7" />
+        <rect x="3" y="3" width="6" height="6" fill="#E0F2FE" />
+        <rect x="5" y="5" width="2" height="2" fill="#0284C7" />
+        <rect x="4" y="4" width="1" height="1" fill="#38BDF8" />
+        <rect x="7" y="7" width="1" height="1" fill="#38BDF8" />
+      </svg>
+    ),
+  },
+  {
+    id: 'flutter',
+    name: 'FLUTTER',
+    slot: 'MOBILE',
+    color: '#1D4ED8',
+    desc: 'Membangun aplikasi Android APK dan Web lintas platform offline-first seperti Striv dengan analitik grafik dan timer Pomodoro.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="3" y="1" width="6" height="10" fill="#111827" />
+        <rect x="4" y="2" width="4" height="7" fill="#38BDF8" />
+        <rect x="5" y="4" width="2" height="2" fill="#FFFFFF" />
+        <rect x="5" y="10" width="2" height="1" fill="#94A3B8" />
+      </svg>
+    ),
+  },
+  {
+    id: 'laravel',
+    name: 'LARAVEL',
+    slot: 'BACKEND',
+    color: '#E0532C',
+    desc: 'Backend PHP & MySQL terstruktur untuk Pustaka Bahan Ajar (payment gateway & unduhan otomatis) serta platform DigiSafe Purwakarta.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="2" y="2" width="8" height="3" fill="#E0532C" />
+        <rect x="2" y="6" width="8" height="4" fill="#1E293B" />
+        <rect x="3" y="3" width="2" height="1" fill="#FEF08A" />
+        <rect x="3" y="7" width="4" height="1" fill="#4ADE80" />
+      </svg>
+    ),
+  },
+  {
+    id: 'raspi',
+    name: 'RASPBERRY PI',
+    slot: 'IOT LAB',
+    color: '#15803D',
+    desc: 'Eksperimen hardware IoT, GPIO sensor, otomasi Linux lokal, SSH networking, dan integrasi perangkat fisik dengan layanan web.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="1" y="2" width="10" height="8" fill="#15803D" />
+        <rect x="2" y="1" width="6" height="1" fill="#FACC15" />
+        <rect x="4" y="4" width="4" height="4" fill="#CBD5E1" />
+        <rect x="9" y="4" width="2" height="2" fill="#94A3B8" />
+        <rect x="2" y="8" width="1" height="1" fill="#4ADE80" />
+      </svg>
+    ),
+  },
+  {
+    id: 'security',
+    name: 'SECURITY',
+    slot: 'SHIELD',
+    color: '#0F172A',
+    desc: 'Penerapan CSP strict default-src none, SHA-384 SRI, COEP/COOP/CORP, sanitasi URL, obfuscation email, dan zero kebocoran rahasia di Git.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="3" y="1" width="6" height="8" fill="#1D4ED8" />
+        <rect x="4" y="9" width="4" height="2" fill="#1E40AF" />
+        <rect x="5" y="3" width="2" height="4" fill="#FEF08A" />
+        <rect x="4" y="4" width="4" height="2" fill="#FEF08A" />
+      </svg>
+    ),
+  },
+  {
+    id: 'data',
+    name: 'MYSQL + API',
+    slot: 'STORAGE',
+    color: '#0369A1',
+    desc: 'Perancangan skema MySQL, Supabase, Vercel Blob, REST API, dan ekspor otomatis laporan spreadsheet dengan ExcelJS.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="2" y="2" width="8" height="2" fill="#38BDF8" />
+        <rect x="2" y="5" width="8" height="2" fill="#0284C7" />
+        <rect x="2" y="8" width="8" height="2" fill="#0369A1" />
+        <rect x="8" y="2" width="1" height="1" fill="#FFFFFF" />
+        <rect x="8" y="5" width="1" height="1" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  {
+    id: 'python',
+    name: 'PYTHON + LINUX',
+    slot: 'SCRIPT',
+    color: '#D97706',
+    desc: 'Scripting otomasi, eksperimen AI/logika kompetisi (peraih medali Perak AI Implementation LOGICFEST), dan administrasi Linux.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="1" y="2" width="10" height="8" fill="#111827" />
+        <rect x="3" y="4" width="2" height="1" fill="#4ADE80" />
+        <rect x="4" y="5" width="2" height="1" fill="#4ADE80" />
+        <rect x="3" y="6" width="2" height="1" fill="#4ADE80" />
+        <rect x="6" y="7" width="3" height="1" fill="#FEF08A" />
+      </svg>
+    ),
+  },
+  {
+    id: 'music',
+    name: 'BOOMBOX',
+    slot: 'AUDIO',
+    color: '#7C2D12',
+    desc: 'Soundtrack sprint coding favorit: Am I Bothering You? oleh Reality Club. Klik tombol PLAY di inspektor untuk menyalakan equalizer pixel.',
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="1" y="3" width="10" height="7" fill="#1E293B" />
+        <rect x="3" y="2" width="6" height="1" fill="#111827" />
+        <rect x="2" y="5" width="3" height="3" fill="#F59E0B" />
+        <rect x="7" y="5" width="3" height="3" fill="#F59E0B" />
+        <rect x="3" y="6" width="1" height="1" fill="#111827" />
+        <rect x="8" y="6" width="1" height="1" fill="#111827" />
+      </svg>
+    ),
+  },
 ]
 
-const ORGANIZATIONS = [
-  { name: 'PASUSJA', desc: 'Pasukan Khusus & Koordinator Taruna', color: '#E0532C' },
-  { name: 'OSIS', desc: 'Sekretaris Umum OSIS SMKN 2 Purwakarta', color: '#1D4ED8' },
-  { name: 'X-TIK', desc: 'Komunitas Teknologi & IT', color: '#0284C7' },
-  { name: 'Garuda Penegak', desc: 'Ketua Pramuka Garuda Penegak 2026', color: '#15803D' },
+const CHARACTER_ATTRS = [
+  { label: 'NAMA', value: 'Razief Afkar Rusli' },
+  { label: 'CLASS', value: 'Full-Stack & Mobile Dev' },
+  { label: 'GUILD', value: 'SMKN 2 Purwakarta (RPL)' },
+  { label: 'PKL', value: 'Diskominfo Purwakarta' },
+  { label: 'HOBBY', value: 'Raspberry Pi IoT & CyberSec' },
+  { label: 'ORGS', value: 'PASUSJA · OSIS · X-TIK · Garuda' },
 ]
 
-// Original handcrafted pixel-art Raspberry Pi board with blinking status LED
-function PixelRaspberryPiArt() {
+// Interactive Cozy 16-Bit Pixel Dev Desk & Raspberry Pi GPIO Diorama
+function PixelStudioDiorama({ gpioGreen, gpioBlue, deskLamp }) {
   return (
     <svg
-      viewBox="0 0 64 42"
-      className="w-full max-w-[210px] h-auto pixelated select-none"
-      aria-hidden="true"
+      viewBox="0 0 640 168"
+      className="w-full h-auto block pixelated select-none"
+      role="img"
+      aria-label="Diorama pixel meja kerja developer Razief dengan monitor kode, jendela Purwakarta, dan papan Raspberry Pi interaktif"
     >
-      {/* PCB drop shadow */}
-      <rect x="4" y="5" width="54" height="34" fill="#0F172A" />
-      {/* Classic Raspberry Pi green board */}
-      <rect x="2" y="3" width="54" height="34" fill="#15803D" />
-      <rect x="3" y="4" width="52" height="2" fill="#22C55E" />
-      <rect x="3" y="35" width="52" height="1" fill="#14532D" />
+      {/* Room Wall */}
+      <rect x="0" y="0" width="640" height="168" fill={deskLamp ? '#1E293B' : '#0F172A'} />
+      {/* Subtle wall brick pixel lines */}
+      <g fill={deskLamp ? '#26354D' : '#17233B'}>
+        <rect x="20" y="22" width="36" height="4" />
+        <rect x="440" y="34" width="42" height="4" />
+        <rect x="520" y="18" width="32" height="4" />
+      </g>
 
-      {/* 4 Mounting holes */}
-      <rect x="4" y="5" width="3" height="3" fill="#FACC15" />
-      <rect x="5" y="6" width="1" height="1" fill="#0F172A" />
-      <rect x="40" y="5" width="3" height="3" fill="#FACC15" />
-      <rect x="41" y="6" width="1" height="1" fill="#0F172A" />
-      <rect x="4" y="32" width="3" height="3" fill="#FACC15" />
-      <rect x="5" y="33" width="1" height="1" fill="#0F172A" />
-      <rect x="40" y="32" width="3" height="3" fill="#FACC15" />
-      <rect x="41" y="33" width="1" height="1" fill="#0F172A" />
+      {/* Warm desk lamp glow halo when deskLamp ON */}
+      {deskLamp && (
+        <polygon points="94,54 34,128 168,128 124,54" fill="rgba(254, 240, 138, 0.14)" />
+      )}
 
-      {/* 40-Pin Gold GPIO Header */}
-      <rect x="10" y="5" width="28" height="4" fill="#111827" />
-      {Array.from({ length: 13 }).map((_, idx) => (
-        <g key={idx}>
-          <rect x={11 + idx * 2} y="6" width="1" height="1" fill="#FBBF24" />
-          <rect x={11 + idx * 2} y="8" width="1" height="1" fill="#FDE047" />
-        </g>
-      ))}
+      {/* Pixel Window Showing Purwakarta Sky & Hill */}
+      <rect x="36" y="16" width="136" height="78" fill="#0B132B" stroke="#111827" strokeWidth="4" />
+      <rect x="40" y="20" width="128" height="70" fill="#38BDF8" />
+      <rect x="40" y="20" width="128" height="24" fill="#0284C7" />
+      <rect x="56" y="30" width="28" height="8" fill="#FFFDF7" />
+      <rect x="64" y="24" width="14" height="6" fill="#FFFDF7" />
+      <rect x="122" y="34" width="24" height="6" fill="#FFFDF7" />
+      {/* Green hill outside window */}
+      <polygon points="40,90 88,62 132,76 168,58 168,90" fill="#4D9E3F" />
+      {/* Window Mullions */}
+      <rect x="102" y="20" width="4" height="70" fill="#111827" />
+      <rect x="40" y="54" width="128" height="4" fill="#111827" />
 
-      {/* Broadcom Silver SoC CPU */}
-      <rect x="17" y="15" width="13" height="13" fill="#94A3B8" />
-      <rect x="18" y="16" width="11" height="11" fill="#CBD5E1" />
-      <rect x="20" y="18" width="7" height="7" fill="#64748B" />
-      <rect x="21" y="19" width="2" height="2" fill="#E2E8F0" />
+      {/* Wall Shelf with Pixel Books + Gold Trophy */}
+      <rect x="210" y="36" width="130" height="8" fill="#78350F" stroke="#111827" strokeWidth="2" />
+      <rect x="220" y="16" width="10" height="20" fill="#E0532C" />
+      <rect x="232" y="18" width="10" height="18" fill="#1D4ED8" />
+      <rect x="244" y="14" width="10" height="22" fill="#15803D" />
+      {/* Mini Pixel Trophy */}
+      <rect x="292" y="16" width="14" height="10" fill="#F59E0B" />
+      <rect x="295" y="18" width="4" height="4" fill="#FEF08A" />
+      <rect x="297" y="26" width="4" height="6" fill="#D97706" />
+      <rect x="293" y="32" width="12" height="4" fill="#111827" />
 
-      {/* RAM chip */}
-      <rect x="33" y="17" width="7" height="9" fill="#1E293B" />
-      <rect x="34" y="18" width="5" height="2" fill="#334155" />
+      {/* Wooden Desk Surface */}
+      <rect x="0" y="122" width="640" height="14" fill="#B45309" stroke="#111827" strokeWidth="3" />
+      <rect x="0" y="136" width="640" height="32" fill="#78350F" />
 
-      {/* Ethernet & Dual USB Metallic Ports on Right Edge */}
-      <rect x="48" y="6" width="11" height="9" fill="#CBD5E1" />
-      <rect x="49" y="7" width="9" height="7" fill="#94A3B8" />
-      <rect x="56" y="8" width="2" height="2" fill="#FACC15" />
-      <rect x="56" y="11" width="2" height="2" fill="#4ADE80" />
+      {/* Pixel Desk Lamp (Left) */}
+      <rect x="80" y="114" width="28" height="8" fill="#334155" />
+      <rect x="92" y="76" width="6" height="38" fill="#64748B" />
+      <polygon
+        points="82,76 116,76 122,60 88,60"
+        fill={deskLamp ? '#FBBF24' : '#475569'}
+        stroke="#111827"
+        strokeWidth="2"
+      />
+      {deskLamp && <rect x="96" y="76" width="12" height="4" fill="#FEF9C3" />}
 
-      <rect x="49" y="17" width="10" height="7" fill="#E2E8F0" />
-      <rect x="50" y="18" width="8" height="5" fill="#1D4ED8" />
-      <rect x="49" y="26" width="10" height="7" fill="#E2E8F0" />
-      <rect x="50" y="27" width="8" height="5" fill="#334155" />
+      {/* Dual Code Monitors (Center) */}
+      {/* Main Monitor */}
+      <rect x="196" y="54" width="126" height="60" fill="#0F172A" stroke="#111827" strokeWidth="3" />
+      <rect x="202" y="60" width="114" height="48" fill="#0B132B" />
+      {/* Code lines glowing inside monitor */}
+      <rect x="210" y="68" width="28" height="4" fill="#38BDF8" />
+      <rect x="244" y="68" width="38" height="4" fill="#FEF08A" />
+      <rect x="218" y="78" width="44" height="4" fill="#4ADE80" />
+      <rect x="268" y="78" width="24" height="4" fill="#FDBA74" />
+      <rect x="218" y="88" width="60" height="4" fill="#93C5FD" />
+      <rect x="210" y="98" width="22" height="4" fill="#E0532C" />
+      <rect x="236" y="98" width="6" height="4" fill="#FFFFFF" className="animate-cursor-blink" />
+      {/* Monitor stand */}
+      <rect x="252" y="114" width="16" height="8" fill="#475569" />
 
-      {/* USB-C Power + Micro HDMI along bottom */}
-      <rect x="10" y="34" width="6" height="4" fill="#94A3B8" />
-      <rect x="20" y="34" width="5" height="4" fill="#CBD5E1" />
-      <rect x="28" y="34" width="5" height="4" fill="#CBD5E1" />
+      {/* Secondary Vertical Flutter/Mobile Emulator Monitor */}
+      <rect x="336" y="62" width="54" height="52" fill="#0F172A" stroke="#111827" strokeWidth="3" />
+      <rect x="342" y="68" width="42" height="40" fill="#1D4ED8" />
+      <rect x="348" y="74" width="30" height="6" fill="#FEF08A" />
+      <rect x="348" y="84" width="18" height="6" fill="#FFFFFF" />
+      <rect x="348" y="94" width="24" height="6" fill="#93C5FD" />
+      <rect x="357" y="114" width="12" height="8" fill="#475569" />
 
-      {/* PCB traces */}
-      <rect x="9" y="14" width="6" height="1" fill="#22C55E" />
-      <rect x="9" y="14" width="1" height="12" fill="#22C55E" />
-      <rect x="10" y="26" width="5" height="1" fill="#22C55E" />
+      {/* Steaming Coffee Mug */}
+      <rect x="406" y="102" width="18" height="20" fill="#FAF9F5" stroke="#111827" strokeWidth="2" />
+      <rect x="424" y="106" width="6" height="10" fill="none" stroke="#FAF9F5" strokeWidth="2" />
+      <g className="animate-steam" fill="#E2E8F0">
+        <rect x="410" y="92" width="3" height="6" />
+        <rect x="417" y="88" width="3" height="6" />
+      </g>
 
-      {/* Status LEDs: Red PWR + Blinking Green ACT */}
-      <rect x="5" y="23" width="2" height="2" fill="#EF4444" />
-      <rect x="5" y="27" width="2" height="2" fill="#4ADE80" className="animate-led-blink" />
+      {/* INTERACTIVE RASPBERRY PI + BREADBOARD CIRCUIT (Right side of desk) */}
+      <g transform="translate(454, 52)">
+        {/* PCB Shadow & Board */}
+        <rect x="4" y="12" width="144" height="58" fill="#15803D" stroke="#111827" strokeWidth="3" />
+        <rect x="8" y="16" width="136" height="4" fill="#22C55E" />
+        {/* 40-pin Gold GPIO */}
+        <rect x="16" y="22" width="76" height="10" fill="#111827" />
+        {Array.from({ length: 12 }).map((_, i) => (
+          <rect key={i} x={20 + i * 6} y="25" width="3" height="4" fill="#FACC15" />
+        ))}
+        {/* Silver SoC */}
+        <rect x="38" y="38" width="26" height="22" fill="#CBD5E1" stroke="#111827" strokeWidth="2" />
+        <rect x="44" y="44" width="14" height="10" fill="#64748B" />
+        {/* Ethernet + Dual USB Ports */}
+        <rect x="124" y="18" width="26" height="18" fill="#94A3B8" stroke="#111827" strokeWidth="2" />
+        <rect x="128" y="40" width="22" height="12" fill="#1D4ED8" stroke="#111827" strokeWidth="2" />
+        <rect x="128" y="54" width="22" height="12" fill="#334155" stroke="#111827" strokeWidth="2" />
+
+        {/* Live Toggleable GPIO LEDs! */}
+        {/* GPIO 17 Green LED */}
+        <rect
+          x="84"
+          y="42"
+          width="12"
+          height="12"
+          fill={gpioGreen ? '#4ADE80' : '#14532D'}
+          stroke="#111827"
+          strokeWidth="2"
+        />
+        {gpioGreen && <rect x="87" y="45" width="4" height="4" fill="#FFFFFF" />}
+
+        {/* GPIO 27 Blue LED */}
+        <rect
+          x="104"
+          y="42"
+          width="12"
+          height="12"
+          fill={gpioBlue ? '#38BDF8' : '#1E3A8A'}
+          stroke="#111827"
+          strokeWidth="2"
+        />
+        {gpioBlue && <rect x="107" y="45" width="4" height="4" fill="#FFFFFF" />}
+
+        {/* Red PWR LED */}
+        <rect x="14" y="48" width="8" height="8" fill="#EF4444" stroke="#111827" strokeWidth="2" />
+      </g>
     </svg>
   )
 }
 
 export default function About() {
-  const noTimerRef = useRef(null)
+  const sectionRef = useRef(null)
   const touchStartXRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
+  const [gpioGreen, setGpioGreen] = useState(true)
+  const [gpioBlue, setGpioBlue] = useState(true)
+  const [deskLamp, setDeskLamp] = useState(true)
   const [activePhotoIndex, setActivePhotoIndex] = useState(0)
   const [retroFilter, setRetroFilter] = useState(false)
+  const [selectedItemId, setSelectedItemId] = useState(INVENTORY_ITEMS[0].id)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false)
-  const [flippedChallenge1, setFlippedChallenge1] = useState(false)
-  const [flippedChallenge2, setFlippedChallenge2] = useState(false)
-  const [hasVotedYes, setHasVotedYes] = useState(false)
-  const [noError, setNoError] = useState(false)
 
   const currentPhoto = PHOTOS[activePhotoIndex]
+  const selectedItem =
+    INVENTORY_ITEMS.find((i) => i.id === selectedItemId) || INVENTORY_ITEMS[0]
 
-  useEffect(() => {
-    return () => {
-      if (noTimerRef.current) clearTimeout(noTimerRef.current)
-    }
-  }, [])
+  // Smooth scroll-linked diorama glide
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'start 25%'],
+  })
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 130, damping: 24, mass: 0.4 })
+  const dioramaY = useTransform(smoothScroll, [0, 1], [38, 0])
 
   const nextPhoto = () => setActivePhotoIndex((prev) => (prev + 1) % PHOTOS.length)
   const prevPhoto = () => setActivePhotoIndex((prev) => (prev - 1 + PHOTOS.length) % PHOTOS.length)
@@ -178,7 +357,6 @@ export default function About() {
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches[0].clientX
   }
-
   const handleTouchEnd = (e) => {
     if (touchStartXRef.current === null) return
     const deltaX = e.changedTouches[0].clientX - touchStartXRef.current
@@ -189,449 +367,334 @@ export default function About() {
     }
   }
 
-  const handleVoteNo = () => {
-    if (noTimerRef.current) clearTimeout(noTimerRef.current)
-    setNoError(true)
-    noTimerRef.current = setTimeout(() => setNoError(false), 1600)
-  }
-
   return (
     <section
       id="about"
+      ref={sectionRef}
       aria-labelledby="about-heading"
-      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#F3F1E8] text-[#111827] overflow-x-clip border-b-2 border-[#111827]/12"
+      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#EFECE1] text-[#111827] overflow-x-clip border-b-4 border-[#111827]"
     >
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Clean Editorial Header (Zero eyebrow AI-slop pill) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-[#111827]/12 mb-10 sm:mb-12">
+        {/* Section Title */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b-[3px] border-[#111827]/15 mb-8 sm:mb-10">
           <div className="max-w-2xl">
             <h2
               id="about-heading"
-              className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[#111827] leading-[1.08]"
+              className="font-arcade text-xl xs:text-2xl sm:text-3xl text-[#111827] leading-snug"
             >
-              Studio &amp; Persona
+              PIXEL STUDIO &amp; STATS
             </h2>
-            <p className="font-['Inter'] text-sm sm:text-base text-neutral-700 mt-2.5 leading-relaxed">
-              Potret singkat keseharian saya di meja kerja: dari membangun aplikasi full-stack dan
-              mengoprek Raspberry Pi hingga memimpin organisasi siswa di Purwakarta.
+            <p className="text-sm sm:text-base text-neutral-700 mt-2.5 leading-relaxed">
+              Meja kerja 16-bit interaktif: coba sakelar GPIO Raspberry Pi di bawah, telusuri
+              inventaris skill, dan kenali karakter di balik kode saya.
             </p>
           </div>
-          <span className="font-pixel text-[11px] text-[#1D4ED8] bg-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] px-3 py-1.5 self-start md:self-auto">
-            PURWAKARTA · ID
+          <span className="font-pixel text-[10.5px] text-white bg-[#1D4ED8] border-[3px] border-[#111827] shadow-[3px_3px_0px_#111827] px-3 py-1.5 self-start md:self-auto">
+            WORLD 03 · LAB
           </span>
         </div>
 
-        {/* ASYMMETRIC RETRO PIXEL WORKBENCH */}
+        {/* 1. FULL-WIDTH INTERACTIVE PIXEL STUDIO DIORAMA + LIVE GPIO HARDWARE SWITCHES */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.85, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start"
+          style={prefersReducedMotion ? undefined : { y: dioramaY }}
+          className="pixel-window-dark bg-[#0F172A] mb-8 sm:mb-10 overflow-hidden will-change-transform"
         >
-          {/* LEFT COLUMN (5 Cols): Retro Pixel Camera Viewfinder + Bio */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="pixel-card bg-white p-3.5 sm:p-5">
-              {/* Camera Top HUD */}
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2.5 h-2.5 bg-[#E0532C] flex-none" aria-hidden="true" />
-                  <span className="font-pixel text-[10.5px] text-[#111827] truncate">
-                    CAM 0{activePhotoIndex + 1} / 0{PHOTOS.length}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setRetroFilter((prev) => !prev)}
-                  aria-pressed={retroFilter}
-                  className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 border-2 border-[#111827] font-pixel text-[9.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                    retroFilter
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'bg-[#FAF9F5] text-[#111827] hover:bg-[#FEF08A]'
-                  }`}
-                >
-                  <Camera className="w-3 h-3" aria-hidden="true" />
-                  <span>{retroFilter ? 'RETRO ON' : 'FILM MODE'}</span>
-                </button>
-              </div>
-
-              {/* Viewfinder Viewport */}
-              <div
-                className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] border-2 border-[#111827] overflow-hidden bg-[#111827] select-none"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-              >
-                {PHOTOS.map((p, idx) => (
-                  <div
-                    key={p.id}
-                    className={`absolute inset-0 transition-opacity duration-300 ${
-                      idx === activePhotoIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
-                  >
-                    <picture>
-                      <source srcSet={p.src} type="image/webp" />
-                      <img
-                        src={p.fallback}
-                        alt={p.alt}
-                        width={p.width}
-                        height={p.height}
-                        className={`object-cover w-full h-full transition-all duration-300 ${
-                          retroFilter ? 'sepia-[0.28] contrast-125 saturate-90' : ''
-                        }`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </picture>
-                  </div>
-                ))}
-
-                {/* Crisp Pixel Corner Viewfinder Brackets */}
-                <div aria-hidden="true" className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-white/85 pointer-events-none" />
-                <div aria-hidden="true" className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-white/85 pointer-events-none" />
-                <div aria-hidden="true" className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-white/85 pointer-events-none" />
-                <div aria-hidden="true" className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-white/85 pointer-events-none" />
-
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"
-                />
-
-                {/* Caption Strip */}
-                <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-col items-start gap-1">
-                  <span className="inline-block px-2.5 py-1 bg-[#FAF9F5] border-2 border-[#111827] text-[#111827] text-xs font-bold leading-snug">
-                    {currentPhoto.role}
-                  </span>
-                  <span className="font-mono text-[11px] text-white/95 drop-shadow-sm">
-                    {currentPhoto.subtitle}
-                  </span>
-                </div>
-
-                {/* Prev / Next Shutter Buttons (44px tap targets) */}
-                <button
-                  type="button"
-                  onClick={prevPhoto}
-                  aria-label="Foto sebelumnya"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-[#FAF9F5]/95 hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={nextPhoto}
-                  aria-label="Foto berikutnya"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-[#FAF9F5]/95 hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* 4 Photo Selector Tabs */}
-              <div className="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Pilih foto profil">
-                {PHOTOS.map((p, idx) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activePhotoIndex}
-                    onClick={() => setActivePhotoIndex(idx)}
-                    className={`min-h-[40px] px-2 py-1.5 border-2 font-pixel text-[9.5px] transition-colors truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                      idx === activePhotoIndex
-                        ? 'bg-[#111827] text-white border-[#111827]'
-                        : 'bg-[#FAF9F5] text-neutral-700 border-[#111827]/25 hover:border-[#111827]'
-                    }`}
-                  >
-                    {p.tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Brief Manifesto Note */}
-            <div className="pixel-card bg-[#FEF9C3] p-5">
-              <span className="font-pixel text-[10px] text-[#78350F] block mb-2">
-                RINGKASAN SINGKAT
-              </span>
-              <p className="font-['Inter'] text-sm text-[#111827] leading-relaxed">
-                Pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 2 Purwakarta dan Application
-                Developer Intern (PKL) di Diskominfo Purwakarta. Fokus membangun sistem web, mobile,
-                dan perangkat IoT yang rapi, aman, serta mudah digunakan manusia.
-              </p>
-            </div>
+          <div className="bg-[#111827] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-slate-800">
+            <span className="font-pixel text-[10px] text-[#4ADE80]">
+              DESK DIORAMA · RASPBERRY PI LIVE GPIO
+            </span>
+            <span className="font-pixel text-[9.5px] text-sky-300">
+              KLIK SAKELAR DI BAWAH UNTUK UJI LED
+            </span>
           </div>
 
-          {/* RIGHT COLUMN (7 Cols): Raspberry Pi Pixel Lab + Boombox + Challenges + Poll */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            {/* 1. Original Pixel Raspberry Pi & Hardware Lab Banner */}
-            <div className="pixel-card bg-[#0F172A] text-white p-5 sm:p-7">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                <div className="sm:col-span-7">
-                  <span className="font-pixel text-[10px] text-emerald-300 block mb-2">
-                    FULL-STACK &amp; IOT HARDWARE LAB
-                  </span>
-                  <h3 className="font-['Playfair_Display'] text-2xl sm:text-[1.75rem] font-bold text-white leading-tight">
-                    Kode di layar, eksperimen di Raspberry Pi.
-                  </h3>
-                  <p className="font-['Inter'] text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
-                    Selain aplikasi web dan Flutter, saya gemar mengoprek Raspberry Pi untuk proyek
-                    IoT, otomasi Linux, jaringan lokal, serta menerapkan keamanan aplikasi secara
-                    disiplin.
-                  </p>
+          <PixelStudioDiorama
+            gpioGreen={gpioGreen}
+            gpioBlue={gpioBlue}
+            deskLamp={deskLamp}
+          />
 
-                  <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Teknologi inti">
-                    {CORE_STACK.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1 bg-white/10 border border-white/20 font-mono text-[11px] text-sky-100"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+          {/* Interactive Physical Hardware Switch Bar */}
+          <div className="bg-[#111827] px-4 py-3 border-t-[3px] border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sakelar GPIO diorama studio">
+              <button
+                type="button"
+                onClick={() => setGpioGreen((v) => !v)}
+                aria-pressed={gpioGreen}
+                className={`min-h-[40px] px-3 py-1.5 border-2 font-pixel text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  gpioGreen
+                    ? 'bg-[#15803D] text-white border-[#4ADE80]'
+                    : 'bg-slate-800 text-slate-300 border-slate-600 hover:text-white'
+                }`}
+              >
+                GPIO 17 HIJAU: {gpioGreen ? 'ON' : 'OFF'}
+              </button>
 
-                <div className="sm:col-span-5 flex flex-col items-center justify-center bg-[#1E293B] border-2 border-slate-600 p-4">
-                  <PixelRaspberryPiArt />
-                  <span className="font-pixel text-[9px] text-emerald-300 mt-3 tracking-wide">
-                    ACT LED: ONLINE
-                  </span>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => setGpioBlue((v) => !v)}
+                aria-pressed={gpioBlue}
+                className={`min-h-[40px] px-3 py-1.5 border-2 font-pixel text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  gpioBlue
+                    ? 'bg-[#1D4ED8] text-white border-[#38BDF8]'
+                    : 'bg-slate-800 text-slate-300 border-slate-600 hover:text-white'
+                }`}
+              >
+                GPIO 27 BIRU: {gpioBlue ? 'ON' : 'OFF'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDeskLamp((v) => !v)}
+                aria-pressed={deskLamp}
+                className={`min-h-[40px] px-3 py-1.5 border-2 font-pixel text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  deskLamp
+                    ? 'bg-[#D97706] text-white border-[#FEF08A]'
+                    : 'bg-slate-800 text-slate-300 border-slate-600 hover:text-white'
+                }`}
+              >
+                LAMPU MEJA: {deskLamp ? 'ON' : 'OFF'}
+              </button>
             </div>
 
-            {/* 2. Daily Toolkit + Pixel Boombox + Challenges Split */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
-              {/* Daily Essentials & Interactive Pixel Boombox */}
-              <div className="pixel-card bg-white p-5 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#111827]">
-                      Meja Kerja Harian
-                    </h3>
-                    <span className="font-pixel text-[9px] text-neutral-600">4 TOOLS</span>
-                  </div>
+            <span className="font-pixel text-[9.5px] text-slate-400">
+              PURWAKARTA HOME LAB
+            </span>
+          </div>
+        </motion.div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
-                      <span className="font-pixel text-[10px] text-[#1D4ED8] block mb-1">
-                        VS CODE
-                      </span>
-                      <p className="text-[11px] text-neutral-700 leading-snug">
-                        Modular React, TypeScript &amp; Laravel.
-                      </p>
-                    </div>
+        {/* 2. BOTTOM SPLIT: RPG CHARACTER PROFILE (5 COLS) + INTERACTIVE INVENTORY (7 COLS) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+          {/* LEFT (5 Cols): RPG Character Portrait Slot & Verified Profile Stats */}
+          <div className="lg:col-span-5 pixel-window bg-white p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="font-pixel text-[10.5px] text-[#111827]">
+                CHARACTER CARD 0{activePhotoIndex + 1}/0{PHOTOS.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setRetroFilter((prev) => !prev)}
+                aria-pressed={retroFilter}
+                className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 border-2 border-[#111827] font-pixel text-[9.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                  retroFilter
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'bg-[#FAF9F5] text-[#111827] hover:bg-[#FEF08A]'
+                }`}
+              >
+                <Camera className="w-3 h-3" aria-hidden="true" />
+                <span>{retroFilter ? '8-BIT ON' : '8-BIT FX'}</span>
+              </button>
+            </div>
 
-                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
-                      <span className="font-pixel text-[10px] text-[#15803D] block mb-1">
-                        FIGMA
-                      </span>
-                      <p className="text-[11px] text-neutral-700 leading-snug">
-                        Sistem desain &amp; prototipe antarmuka.
-                      </p>
-                    </div>
-
-                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
-                      <span className="font-pixel text-[10px] text-[#B45309] block mb-1">
-                        RASPI OS
-                      </span>
-                      <p className="text-[11px] text-neutral-700 leading-snug">
-                        Terminal SSH, sensor IoT &amp; server kecil.
-                      </p>
-                    </div>
-
-                    {/* Interactive Pixel Spotify Boombox Toggle */}
-                    <button
-                      type="button"
-                      onClick={() => setIsPlayingMusic((prev) => !prev)}
-                      aria-pressed={isPlayingMusic}
-                      className={`p-3 border-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                        isPlayingMusic
-                          ? 'bg-[#111827] text-white border-[#111827]'
-                          : 'bg-[#FAF9F5] text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
+            {/* Square RPG Portrait Frame */}
+            <div
+              className="relative w-full aspect-square border-[3px] border-[#111827] overflow-hidden bg-[#111827] select-none"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              {PHOTOS.map((p, idx) => (
+                <div
+                  key={p.id}
+                  className={`absolute inset-0 transition-opacity duration-250 ${
+                    idx === activePhotoIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                >
+                  <picture>
+                    <source srcSet={p.src} type="image/webp" />
+                    <img
+                      src={p.fallback}
+                      alt={p.alt}
+                      width={p.width}
+                      height={p.height}
+                      className={`object-cover w-full h-full transition-all duration-250 ${
+                        retroFilter ? 'sepia-[0.35] contrast-150 saturate-75' : ''
                       }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-pixel text-[10px]">SPOTIFY</span>
-                        {isPlayingMusic ? (
-                          <Pause className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                        ) : (
-                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        {isPlayingMusic ? (
-                          <div className="flex items-end gap-0.5 h-3 flex-none" aria-hidden="true">
-                            <span className="w-1 h-3 bg-emerald-400 animate-pulse" />
-                            <span className="w-1 h-2 bg-emerald-400 animate-pulse [animation-delay:0.2s]" />
-                            <span className="w-1 h-3.5 bg-emerald-400 animate-pulse [animation-delay:0.4s]" />
-                          </div>
-                        ) : (
-                          <Music className="w-3 h-3 flex-none" aria-hidden="true" />
-                        )}
-                        <span className="text-[10px] font-medium leading-tight truncate">
-                          {isPlayingMusic ? 'Reality Club · Play' : 'Am I Bothering You?'}
-                        </span>
-                      </div>
-                    </button>
-                  </div>
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
+              ))}
 
-                <p className="mt-4 pt-3 border-t border-[#111827]/10 font-mono text-[11px] text-neutral-600">
-                  &ldquo;Kerja profesional, tapi bukan robot.&rdquo;
-                </p>
-              </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"
+              />
 
-              {/* Flip Quest Log: Turning Challenges Into Fuel */}
-              <div className="pixel-card bg-[#E0F2FE] p-5 flex flex-col justify-between">
+              <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
                 <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#111827]">
-                      Tantangan &amp; Strategi
-                    </h3>
-                    <span className="font-pixel text-[9px] text-[#1D4ED8]">KLIK BALIK</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setFlippedChallenge1((prev) => !prev)}
-                    aria-expanded={flippedChallenge1}
-                    className="w-full text-left p-3 mb-2.5 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]">
-                        {flippedChallenge1 ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
-                        ) : (
-                          <AlertCircle className="w-3.5 h-3.5 text-[#E0532C]" aria-hidden="true" />
-                        )}
-                        <span>{flippedChallenge1 ? 'Strategi:' : 'OSIS vs Coding?'}</span>
-                      </span>
-                      <span className="font-pixel text-[8.5px] text-[#1D4ED8]">
-                        {flippedChallenge1 ? 'SOLVED' : 'FLIP'}
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-700 leading-snug">
-                      {flippedChallenge1
-                        ? 'Time-blocking ketat: siang untuk sekolah dan amanah OSIS, malam fokus sprint coding.'
-                        : 'Bagaimana membagi peran Sekretaris Umum OSIS dengan konsistensi membangun proyek?'}
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setFlippedChallenge2((prev) => !prev)}
-                    aria-expanded={flippedChallenge2}
-                    className="w-full text-left p-3 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]">
-                        {flippedChallenge2 ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
-                        ) : (
-                          <AlertCircle className="w-3.5 h-3.5 text-[#E0532C]" aria-hidden="true" />
-                        )}
-                        <span>{flippedChallenge2 ? 'Strategi:' : 'Perfeksionisme?'}</span>
-                      </span>
-                      <span className="font-pixel text-[8.5px] text-[#1D4ED8]">
-                        {flippedChallenge2 ? 'SOLVED' : 'FLIP'}
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-700 leading-snug">
-                      {flippedChallenge2
-                        ? 'Rilis cepat, uji bersama pengguna nyata, lalu rapikan detail interaksi dan keamanannya.'
-                        : 'Takut karya belum cukup sempurna sebelum dipublikasikan ke orang lain?'}
-                    </p>
-                  </button>
+                  <span className="inline-block px-2 py-0.5 bg-[#FEF08A] border-2 border-[#111827] font-pixel text-[9.5px] text-[#111827]">
+                    {currentPhoto.tag}
+                  </span>
+                  <span className="block text-xs text-white font-semibold mt-1 drop-shadow-sm">
+                    {currentPhoto.caption}
+                  </span>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#111827]/15 flex items-center justify-between font-pixel text-[9px] text-[#1E3A8A]">
-                  <span>GROWTH LOG</span>
-                  <span>ACTIVE</span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={prevPhoto}
+                    aria-label="Foto sebelumnya"
+                    className="w-10 h-10 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextPhoto}
+                    aria-label="Foto berikutnya"
+                    className="w-10 h-10 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>
 
-            {/* 3. Playful Interactive Mini Poll (Honest session state, zero fabricated counts) */}
-            <div className="pixel-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 relative">
-              <div>
-                <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-[#111827]">
-                  Is he attractive??
+            {/* Verified RPG Attributes Table */}
+            <dl className="mt-4 divide-y-2 divide-[#111827]/10 border-2 border-[#111827] bg-[#FAF9F5]">
+              {CHARACTER_ATTRS.map((attr) => (
+                <div
+                  key={attr.label}
+                  className="px-3 py-2 flex items-baseline justify-between gap-3 text-xs sm:text-[13px]"
+                >
+                  <dt className="font-pixel text-[9.5px] text-[#1D4ED8] flex-none">
+                    {attr.label}
+                  </dt>
+                  <dd className="font-semibold text-[#111827] text-right">{attr.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* RIGHT (7 Cols): Interactive 8-Bit RPG Inventory Grid + Item Inspector */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="pixel-window bg-white p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b-2 border-[#111827]/15 mb-4">
+                <h3 className="font-arcade text-xs sm:text-sm text-[#111827]">
+                  INVENTORY &amp; GEAR
                 </h3>
-                <span className="text-xs text-neutral-600 block">
-                  {hasVotedYes
-                    ? 'Terima kasih, suara kamu sudah dicatat di sesi ini.'
-                    : 'Polling singkat berhadiah senyum.'}
+                <span className="font-pixel text-[9.5px] text-neutral-600">
+                  PILIH SLOT ITEM
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5 relative">
-                <button
-                  type="button"
-                  onClick={() => setHasVotedYes(true)}
-                  aria-pressed={hasVotedYes}
-                  className={`pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 font-pixel text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                    hasVotedYes
-                      ? 'bg-[#15803D] text-white'
-                      : 'bg-[#111827] text-white hover:bg-[#1D4ED8]'
-                  }`}
-                >
-                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{hasVotedYes ? 'YES! (+1)' : 'YES!'}</span>
-                </button>
+              {/* 4x2 RPG Inventory Slots */}
+              <div
+                className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+                role="tablist"
+                aria-label="Inventaris skill dan perangkat Razief"
+              >
+                {INVENTORY_ITEMS.map((item) => {
+                  const active = item.id === selectedItem.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedItemId(item.id)}
+                      className={`p-3 border-[3px] flex flex-col items-center text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        active
+                          ? 'bg-[#FEF08A] border-[#111827] shadow-[4px_4px_0px_#111827] -translate-y-0.5'
+                          : 'bg-[#FAF9F5] border-[#111827]/35 hover:border-[#111827]'
+                      }`}
+                    >
+                      <div className="w-10 h-10 bg-white border-2 border-[#111827] flex items-center justify-center mb-2">
+                        {item.icon}
+                      </div>
+                      <span className="font-pixel text-[9.5px] text-[#111827] leading-tight">
+                        {item.name}
+                      </span>
+                      <span className="font-pixel text-[8px] text-neutral-600 mt-0.5">
+                        {item.slot}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
 
-                <button
-                  type="button"
-                  onClick={handleVoteNo}
-                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 border-2 font-pixel text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 ${
-                    noError
-                      ? 'bg-rose-600 text-white border-[#111827] animate-shake-error'
-                      : 'bg-[#FAF9F5] text-[#111827] border-[#111827] hover:bg-neutral-200'
-                  }`}
-                >
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>NO</span>
-                </button>
+              {/* RPG Item Inspector Dialogue Box */}
+              <div className="mt-5 p-4 sm:p-5 bg-[#0F172A] text-white border-[3px] border-[#111827] shadow-[4px_4px_0px_#1D4ED8]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b-2 border-slate-700">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-3 h-3 border border-white/40 flex-none"
+                      style={{ backgroundColor: selectedItem.color }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-pixel text-xs sm:text-sm text-[#FEF08A]">
+                      {selectedItem.name}
+                    </span>
+                  </div>
+                  <span className="font-pixel text-[9.5px] text-sky-300">
+                    TYPE: {selectedItem.slot}
+                  </span>
+                </div>
 
-                {noError && (
-                  <div
-                    role="alert"
-                    className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 bottom-full mb-2.5 w-max max-w-[min(270px,calc(100vw-3rem))] px-3 py-1.5 bg-rose-700 text-white border-2 border-[#111827] text-[11px] font-mono font-semibold shadow-[3px_3px_0px_#111827] flex items-center gap-1.5 z-50 pointer-events-none"
-                  >
-                    <ShieldAlert className="w-3.5 h-3.5 flex-none" aria-hidden="true" />
-                    <span>System Error: Opsi &apos;NO&apos; terkunci!</span>
+                <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                  {selectedItem.desc}
+                </p>
+
+                {selectedItem.id === 'music' && (
+                  <div className="mt-4 pt-3 border-t border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      {isPlayingMusic ? (
+                        <div className="flex items-end gap-1 h-4" aria-hidden="true">
+                          <span className="w-1.5 h-4 bg-[#4ADE80] animate-pulse" />
+                          <span className="w-1.5 h-2.5 bg-[#38BDF8] animate-pulse [animation-delay:0.15s]" />
+                          <span className="w-1.5 h-4 bg-[#FEF08A] animate-pulse [animation-delay:0.3s]" />
+                          <span className="w-1.5 h-3 bg-[#E0532C] animate-pulse [animation-delay:0.45s]" />
+                        </div>
+                      ) : (
+                        <Music className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                      )}
+                      <span className="font-pixel text-[10px] text-slate-200">
+                        {isPlayingMusic ? 'NOW PLAYING · REALITY CLUB' : 'AM I BOTHERING YOU?'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsPlayingMusic((v) => !v)}
+                      aria-pressed={isPlayingMusic}
+                      className="pixel-btn inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1 bg-[#4ADE80] text-[#111827] font-pixel text-[10px]"
+                    >
+                      {isPlayingMusic ? (
+                        <>
+                          <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>PAUSE</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>PLAY</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* 4. Organizations Led */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="font-pixel text-[10.5px] text-neutral-700">
-                ORGANISASI YANG DIPIMPIN:
-              </span>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {ORGANIZATIONS.map((org) => (
-                  <div
-                    key={org.name}
-                    title={org.desc}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827]"
-                  >
-                    <span
-                      className="w-2.5 h-2.5 flex-none"
-                      style={{ backgroundColor: org.color }}
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono text-xs font-bold text-[#111827]">
-                      {org.name}
-                    </span>
-                  </div>
-                ))}
+            {/* Philosophy Pixel Scroll Note */}
+            <div className="pixel-window bg-[#FEF9C3] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="font-pixel text-[10px] text-[#92400E] block mb-1">
+                  BUILD PHILOSOPHY
+                </span>
+                <p className="text-sm sm:text-base font-bold text-[#111827] leading-snug">
+                  &ldquo;Bangun sistem yang rapi dan aman, tapi biarkan detail antarmukanya tetap
+                  hidup dan menyenangkan.&rdquo;
+                </p>
               </div>
+              <span className="font-pixel text-[10px] bg-[#111827] text-[#FEF08A] px-3 py-1.5 self-start sm:self-center flex-none">
+                CODE · BUILD · SECURE
+              </span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

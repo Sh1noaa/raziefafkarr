@@ -1,62 +1,62 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
 import { CornerDownLeft, Pause, Play, ArrowUpRight, RotateCcw } from 'lucide-react'
 
 const PRESET_TOPICS = [
-  { id: 'projects', label: '6 Proyek Utama', query: 'proyek' },
-  { id: 'stack', label: 'Tech Stack & RasPi', query: 'tech stack raspberry pi' },
-  { id: 'pkl', label: 'PKL Diskominfo', query: 'pkl diskominfo' },
+  { id: 'projects', label: '6 PROYEK', query: 'proyek' },
+  { id: 'stack', label: 'STACK & RASPI', query: 'tech stack raspberry pi' },
+  { id: 'pkl', label: 'PKL DISKOMINFO', query: 'pkl diskominfo' },
   { id: 'toefl', label: 'TOEFL 557', query: 'toefl' },
-  { id: 'contact', label: 'Kontak & CV', query: 'kontak cv' },
+  { id: 'contact', label: 'KONTAK & CV', query: 'kontak cv' },
 ]
 
 const KNOWLEDGE_ENTRIES = [
   {
     id: 'projects',
     keywords: ['proyek', 'project', 'karya', 'portfolio', 'striv', 'modul', 'arrahman', 'ar-rahman', 'kafka', 'digisafe', 'purwakartakab', 'aplikasi', 'web', 'mobile'],
-    title: '6 Proyek Terbaru (Web, Mobile & Sistem Informasi)',
+    title: '6 PROYEK TERBARU (WEB, MOBILE & SISTEM)',
     body: 'Razief membangun Striv (Flutter offline-first UTBK/Kedinasan), Pustaka Bahan Ajar (Laravel 13 + payment gateway), KB Ar-Rahman & SPMB Online (React 19 + TypeScript + Express 5), Direktori Purwakartakab.go.id, Franz Kafka Monografi (Next.js 15 + halftone canvas), dan DigiSafe Purwakarta.',
-    ctaLabel: 'Lompat ke Selected Projects',
+    ctaLabel: 'BUKA KONSOL PROYEK',
     ctaHref: '#projects',
   },
   {
     id: 'stack',
     keywords: ['stack', 'tech', 'teknologi', 'bahasa', 'code', 'coding', 'flutter', 'react', 'laravel', 'typescript', 'python', 'rust', 'iot', 'raspberry', 'raspi', 'linux', 'hardware'],
-    title: 'Tech Stack, Web Security & Raspberry Pi IoT',
+    title: 'TECH STACK, KEAMANAN & RASPBERRY PI',
     body: 'Sehari-hari menggunakan TypeScript, React, Next.js, Flutter/Dart, Laravel/PHP, Node.js, Python, MySQL, dan Supabase. Di luar web dan mobile, Razief aktif mengoprek Raspberry Pi (IoT, Linux, jaringan) serta menerapkan keamanan web ketat (strict CSP, SRI, validasi input).',
-    ctaLabel: 'Lihat Studio & Stack',
+    ctaLabel: 'BUKA STUDIO RPG',
     ctaHref: '#about',
   },
   {
     id: 'pkl',
     keywords: ['pkl', 'magang', 'intern', 'diskominfo', 'kerja', 'pengalaman', 'experience', 'pemerintah', 'purwakarta'],
-    title: 'Application Developer Intern di Diskominfo Purwakarta',
+    title: 'PKL APPLICATION DEVELOPER DISKOMINFO',
     body: 'Selama PKL 2026 di Dinas Komunikasi dan Informatika Kabupaten Purwakarta, Razief mengelola aplikasi internal pemerintahan serta merancang Direktori Subdomain purwakartakab.go.id, katalog layanan digital desa.id, dan platform literasi keamanan siber DigiSafe Purwakarta.',
-    ctaLabel: 'Lihat Detail Pengalaman PKL',
+    ctaLabel: 'LIHAT QUEST PKL',
     ctaHref: '#sertifikasi',
   },
   {
     id: 'toefl',
     keywords: ['toefl', 'sertifikat', 'bahasa', 'inggris', 'english', '557', 'prestasi', 'juara', 'medali', 'lomba', 'arjuna', 'logicfest', 'marinir'],
-    title: 'TOEFL Prediction 557 & Prestasi Nasional',
+    title: 'TOEFL PREDICTION 557 & PRESTASI',
     body: 'Memperoleh skor TOEFL Prediction Test 557 (Listening 54, Structure 54, Reading 59) dari Central Course, Kampung Inggris, Pare (berlaku hingga 13 Sep 2028). Juga peraih Juara Umum Arjuna (3 Emas), Juara Umum LOGICFEST, Quick Math Vol 2, dan Purna Gapura Pancawaluya VII.',
-    ctaLabel: 'Lihat Sertifikat & Prestasi',
+    ctaLabel: 'LIHAT SERTIFIKAT',
     ctaHref: '#sertifikasi',
   },
   {
     id: 'org',
     keywords: ['osis', 'organisasi', 'leader', 'kepemimpinan', 'pramuka', 'garuda', 'pasusja', 'xtik', 'sekolah', 'smk', 'smkn'],
-    title: 'Sekretaris Umum OSIS & 5 Mandat Kepemimpinan',
+    title: 'SEKRETARIS UMUM OSIS & 5 MANDAT',
     body: 'Pelajar RPL SMKN 2 Purwakarta yang memegang amanah Sekretaris Umum OSIS, Koordinator Taruna (~1.600 siswa), Komandan Batalyon Gapura Panca Waluya (~200 peserta), Scout Secretary & Pradana, serta Ketua Pramuka Garuda Penegak 2026.',
-    ctaLabel: 'Buka Peta Perjalanan & Mandat',
+    ctaLabel: 'BUKA OVERWORLD MAP',
     ctaHref: '#progression',
   },
   {
     id: 'contact',
     keywords: ['kontak', 'contact', 'hubungi', 'hire', 'kolaborasi', 'email', 'wa', 'whatsapp', 'github', 'jobstreet', 'cv', 'resume', 'pdf'],
-    title: 'Terbuka untuk Kolaborasi, Proyek & Rekrutmen',
+    title: 'TERBUKA UNTUK KOLABORASI & KERJA',
     body: 'Razief berbasis di Purwakarta, Jawa Barat dan terbuka untuk diskusi proyek web/mobile, kolaborasi komunitas, maupun peluang magang dan kerja. CV PDF terbaru dan seluruh tautan resmi (Email, WhatsApp, GitHub Sh1noaa, JobStreet, Instagram) tersedia langsung.',
-    ctaLabel: 'Buka Kanal Kontak',
+    ctaLabel: 'BUKA KANAL KONTAK',
     ctaAction: 'contact',
   },
 ]
@@ -74,9 +74,7 @@ function matchPondQuery(raw) {
     for (const kw of entry.keywords) {
       if (clean.includes(kw)) score += 3
       for (const tok of tokens) {
-        if (tok.length >= 2 && (kw.includes(tok) || tok.includes(kw))) {
-          score += 1
-        }
+        if (tok.length >= 2 && (kw.includes(tok) || tok.includes(kw))) score += 1
       }
     }
     if (score > bestScore) {
@@ -85,23 +83,16 @@ function matchPondQuery(raw) {
     }
   }
 
-  if (bestEntry && bestScore > 0) {
-    return { matched: true, entry: bestEntry }
-  }
-
-  return {
-    matched: false,
-    query: raw.trim(),
-  }
+  if (bestEntry && bestScore > 0) return { matched: true, entry: bestEntry }
+  return { matched: false, query: raw.trim() }
 }
 
-// ASCII/Pixel-Mosaic Koi color variants matching Reference MP4 #1
 const KOI_TYPES = [
-  { base: '#E0532C', accent: '#FFF7ED', fin: '#FDBA74', glyph: '#FFFBEB', scale: 1.08 }, // Kohaku Vermilion
-  { base: '#334155', accent: '#E0532C', fin: '#CBD5E1', glyph: '#F8FAFC', scale: 1.0 },  // Showa Calico
-  { base: '#D97706', accent: '#FEF08A', fin: '#FDE68A', glyph: '#111827', scale: 0.94 }, // Yamabuki Gold
-  { base: '#1D4ED8', accent: '#93C5FD', fin: '#BFDBFE', glyph: '#EFF6FF', scale: 0.92 }, // Asagi Cobalt
-  { base: '#B91C1C', accent: '#F1F5F9', fin: '#FECACA', glyph: '#FFF5F5', scale: 0.88 }, // Tancho Crimson
+  { base: '#E0532C', accent: '#FFF7ED', fin: '#FDBA74', glyph: '#FFFBEB', scale: 1.08 },
+  { base: '#334155', accent: '#E0532C', fin: '#CBD5E1', glyph: '#F8FAFC', scale: 1.0 },
+  { base: '#D97706', accent: '#FEF08A', fin: '#FDE68A', glyph: '#111827', scale: 0.94 },
+  { base: '#1D4ED8', accent: '#93C5FD', fin: '#BFDBFE', glyph: '#EFF6FF', scale: 0.92 },
+  { base: '#B91C1C', accent: '#F1F5F9', fin: '#FECACA', glyph: '#FFF5F5', scale: 0.88 },
 ]
 
 const MOSAIC_GLYPHS = ['#', '%', '@', '+', '=', ':', '~', '0', '1']
@@ -122,6 +113,15 @@ export default function KoiPond({ onOpenContact }) {
   const cardPartingRef = useRef(false)
   const pausedRef = useRef(false)
 
+  // Smooth scroll glide-in for RPG Koi Shrine dialog
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  })
+  const smoothProg = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.4 })
+  const shrineY = useTransform(smoothProg, [0, 1], [48, 0])
+  const shrineScale = useTransform(smoothProg, [0, 1], [0.95, 1])
+
   useEffect(() => {
     cardPartingRef.current = isCardActive || query.trim().length > 0 || result !== null
   }, [isCardActive, query, result])
@@ -130,7 +130,6 @@ export default function KoiPond({ onOpenContact }) {
     pausedRef.current = isPaused
   }, [isPaused])
 
-  // Real-time ASCII/Pixel-Mosaic Koi Fish Pond Renderer (Reference MP4 #1)
   useEffect(() => {
     const canvas = canvasRef.current
     const container = sectionRef.current
@@ -170,7 +169,7 @@ export default function KoiPond({ onOpenContact }) {
       const rect = container.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       width = Math.max(320, Math.floor(rect.width))
-      height = Math.max(480, Math.floor(rect.height))
+      height = Math.max(500, Math.floor(rect.height))
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -180,8 +179,7 @@ export default function KoiPond({ onOpenContact }) {
       ctx.fillStyle = '#FAF9F5'
       ctx.fillRect(0, 0, width, height)
 
-      // Subtle crisp square mosaic grid lines (Reference MP4 #1 pond surface)
-      ctx.strokeStyle = 'rgba(17, 24, 39, 0.048)'
+      ctx.strokeStyle = 'rgba(17, 24, 39, 0.055)'
       ctx.lineWidth = 1
       ctx.beginPath()
       for (let x = 0; x <= width; x += cell) {
@@ -194,17 +192,15 @@ export default function KoiPond({ onOpenContact }) {
       }
       ctx.stroke()
 
-      // Soft pixel water ripples spawned on click
       const nextRipples = []
       for (let i = 0; i < ripplesRef.current.length; i++) {
         const rp = ripplesRef.current[i]
         rp.r += 2.2
         rp.alpha -= 0.022
         if (rp.alpha > 0.02) {
-          const steps = 20
           ctx.fillStyle = `rgba(29, 78, 216, ${rp.alpha.toFixed(2)})`
-          for (let s = 0; s < steps; s++) {
-            const a = (Math.PI * 2 * s) / steps
+          for (let s = 0; s < 20; s++) {
+            const a = (Math.PI * 2 * s) / 20
             const gx = Math.floor((rp.x + Math.cos(a) * rp.r) / cell) * cell
             const gy = Math.floor((rp.y + Math.sin(a) * rp.r) / cell) * cell
             ctx.fillRect(gx + 1, gy + 1, cell - 2, cell - 2)
@@ -226,19 +222,15 @@ export default function KoiPond({ onOpenContact }) {
 
       fishes.forEach((fish) => {
         const head = fish.segments[0]
-
-        // Gentle organic meander
         fish.turnRate += (Math.sin(tick * 0.03 + fish.phase) * 0.008 - fish.turnRate) * 0.12
         fish.heading += fish.turnRate
 
-        // Soft margin turn-back so koi remain inside pond
         const pad = 64
         if (head.x < pad) fish.heading += 0.065
         else if (head.x > width - pad) fish.heading -= 0.065
         if (head.y < pad) fish.heading += Math.cos(fish.heading) >= 0 ? 0.065 : -0.065
         else if (head.y > height - pad) fish.heading += Math.cos(fish.heading) >= 0 ? -0.065 : 0.065
 
-        // Steer around pointer
         if (pointerRef.current.active) {
           const dx = head.x - pointerRef.current.x
           const dy = head.y - pointerRef.current.y
@@ -252,7 +244,6 @@ export default function KoiPond({ onOpenContact }) {
           }
         }
 
-        // Part smoothly around the central prompt box when typing/reading (MP4 #1 signature!)
         if (avoidCard) {
           const dx = head.x - cardCenterX
           const dy = head.y - cardCenterY
@@ -268,7 +259,6 @@ export default function KoiPond({ onOpenContact }) {
           }
         }
 
-        // Advance head + follow spine kinematics with sinusoidal swim sway
         const sway = Math.sin(tick * 0.14 + fish.phase) * 0.16
         head.x = Math.max(12, Math.min(width - 12, head.x + Math.cos(fish.heading + sway) * fish.speed))
         head.y = Math.max(12, Math.min(height - 12, head.y + Math.sin(fish.heading + sway) * fish.speed))
@@ -294,15 +284,12 @@ export default function KoiPond({ onOpenContact }) {
 
       fishes.forEach((fish, fIdx) => {
         const occupied = new Map()
-
         const stampCell = (wx, wy, color, glyphChar, glyphColor) => {
           const cx = Math.floor(wx / cell)
           const cy = Math.floor(wy / cell)
           if (cx < 0 || cy < 0 || cx * cell >= width || cy * cell >= height) return
           const key = `${cx},${cy}`
-          if (!occupied.has(key)) {
-            occupied.set(key, { cx, cy, color, glyphChar, glyphColor })
-          }
+          if (!occupied.has(key)) occupied.set(key, { cx, cy, color, glyphChar, glyphColor })
         }
 
         const radii = [1.0, 1.75, 2.05, 1.9, 1.6, 1.25, 0.95, 0.72, 0.95, 1.25]
@@ -314,7 +301,6 @@ export default function KoiPond({ onOpenContact }) {
           const tangent = Math.atan2(prev.y - next.y, prev.x - next.x)
           const normal = tangent + Math.PI / 2
 
-          // Pectoral fins at segment 2
           if (idx === 2) {
             const finFlap = Math.sin(tick * 0.18 + fish.phase) * 0.3
             for (const side of [-1, 1]) {
@@ -326,21 +312,15 @@ export default function KoiPond({ onOpenContact }) {
             }
           }
 
-          // Rasterize segment disk onto discrete square pixel-mosaic cells
           const steps = Math.max(1, Math.ceil(r / cell))
           for (let oy = -steps; oy <= steps; oy++) {
             for (let ox = -steps; ox <= steps; ox++) {
               const wx = seg.x + ox * cell
               const wy = seg.y + oy * cell
               if (Math.hypot(ox * cell, oy * cell) <= r) {
-                const isAccent =
-                  (idx === 2 || idx === 3 || idx === 6) && (ox + oy + fIdx) % 2 === 0
+                const isAccent = (idx === 2 || idx === 3 || idx === 6) && (ox + oy + fIdx) % 2 === 0
                 const isTail = idx >= 8
-                const color = isTail
-                  ? fish.spec.fin
-                  : isAccent
-                    ? fish.spec.accent
-                    : fish.spec.base
+                const color = isTail ? fish.spec.fin : isAccent ? fish.spec.accent : fish.spec.base
                 const gIdx = Math.abs(Math.floor(wx / cell) + Math.floor(wy / cell) + idx) % MOSAIC_GLYPHS.length
                 const glyphColor = isTail || isAccent ? '#1E293B' : fish.spec.glyph
                 stampCell(wx, wy, color, MOSAIC_GLYPHS[gIdx], glyphColor)
@@ -349,7 +329,6 @@ export default function KoiPond({ onOpenContact }) {
           }
         })
 
-        // Paint crisp pixel-mosaic tiles + ASCII glyphs
         occupied.forEach(({ cx, cy, color, glyphChar, glyphColor }) => {
           const px = cx * cell
           const py = cy * cell
@@ -373,9 +352,7 @@ export default function KoiPond({ onOpenContact }) {
     }
     window.addEventListener('resize', onResize)
 
-    if (prefersReducedMotion) {
-      return () => window.removeEventListener('resize', onResize)
-    }
+    if (prefersReducedMotion) return () => window.removeEventListener('resize', onResize)
 
     const loop = () => {
       if (!pausedRef.current) {
@@ -418,23 +395,14 @@ export default function KoiPond({ onOpenContact }) {
   const handlePointerMove = (e) => {
     const rect = sectionRef.current?.getBoundingClientRect()
     if (!rect) return
-    pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    }
+    pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true }
   }
 
   const handlePondClick = (e) => {
     if (cardRef.current?.contains(e.target)) return
     const rect = sectionRef.current?.getBoundingClientRect()
     if (!rect) return
-    ripplesRef.current.push({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      r: 8,
-      alpha: 0.45,
-    })
+    ripplesRef.current.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 8, alpha: 0.45 })
   }
 
   return (
@@ -447,147 +415,145 @@ export default function KoiPond({ onOpenContact }) {
         pointerRef.current.active = false
       }}
       onClick={handlePondClick}
-      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[520px] sm:min-h-[560px] pt-16 pb-24 sm:py-20 px-4 sm:px-6 flex items-center justify-center overflow-hidden border-b-2 border-[#111827]/12 bg-[#FAF9F5]"
+      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[540px] sm:min-h-[580px] pt-16 pb-24 sm:py-22 px-4 sm:px-6 flex items-center justify-center overflow-hidden border-b-4 border-[#111827] bg-[#FAF9F5]"
     >
-      {/* Full-bleed ASCII/Pixel-Mosaic Koi Pond Canvas */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full pointer-events-none block"
-      />
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none block" />
 
-      {/* Central Floating Prompt Card (Koi gracefully part around this box on focus/type!) */}
-      <div
+      {/* 8-Bit RPG Pond Dialogue Box gliding in on scroll */}
+      <motion.div
         ref={cardRef}
-        className="relative z-10 w-full max-w-xl bg-white pixel-card p-5 sm:p-7"
+        style={prefersReducedMotion ? undefined : { y: shrineY, scale: shrineScale }}
+        className="relative z-10 w-full max-w-xl bg-white pixel-window overflow-hidden will-change-transform"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-          <h2
-            id="pond-heading"
-            className="font-['Playfair_Display'] text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#111827]"
-          >
-            Tanya kolam Razief.
-          </h2>
-          <span className="font-pixel text-[10px] text-neutral-600">
-            esc hapus · enter tanya
+        {/* Pixel Window Title Bar */}
+        <div className="bg-[#111827] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-[3px] border-[#111827]">
+          <span className="font-pixel text-[10.5px] text-[#FEF08A]">
+            WORLD 02 · KOI ORACLE
+          </span>
+          <span className="font-pixel text-[9.5px] text-sky-300">
+            ESC HAPUS · ENTER TANYA
           </span>
         </div>
 
-        <p className="font-['Inter'] text-xs sm:text-[13.5px] text-neutral-600 mb-4 leading-relaxed">
-          Ketik topik tentang proyek, tech stack, Raspberry Pi, PKL Diskominfo, atau TOEFL 557.
-          Ikan koi pixel akan otomatis menepi saat kamu mengetik.
-        </p>
-
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
-          <label htmlFor="pond-query-input" className="sr-only">
-            Tanyakan informasi portofolio Razief Afkar Rusli
-          </label>
-          <input
-            ref={inputRef}
-            id="pond-query-input"
-            type="text"
-            value={query}
-            onFocus={() => setIsCardActive(true)}
-            onBlur={() => setIsCardActive(false)}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') handleClear()
-            }}
-            placeholder="Misal: proyek Flutter, Raspberry Pi, PKL, TOEFL..."
-            className="flex-1 min-h-[44px] px-3.5 py-2 bg-[#FAF9F5] border-2 border-[#111827] text-sm text-[#111827] placeholder:text-neutral-500 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
-          />
-
-          <div className="flex items-center gap-2">
-            <button
-              type="submit"
-              className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
-            >
-              <span>Tanya</span>
-              <CornerDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-
-            {(query || result) && (
-              <button
-                type="button"
-                onClick={handleClear}
-                aria-label="Bersihkan pertanyaan"
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] bg-[#FAF9F5] border-2 border-[#111827] text-[#111827] hover:bg-neutral-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-              >
-                <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </form>
-
-        {/* Preset Suggestion Chips */}
-        <div className="mt-3.5 flex flex-wrap gap-1.5" role="group" aria-label="Pertanyaan cepat">
-          {PRESET_TOPICS.map((topic) => (
-            <button
-              key={topic.id}
-              type="button"
-              onClick={() => handleChipClick(topic)}
-              className="min-h-[36px] px-3 py-1 bg-[#FAF9F5] hover:bg-[#FEF08A] border border-[#111827]/35 text-[11.5px] font-medium text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-            >
-              {topic.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Live Answer Panel / Honest Empty-Match Feedback (R-27) */}
-        {result && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mt-4 pt-4 border-t-2 border-dashed border-[#111827]/20 animate-fadeIn"
+        <div className="p-5 sm:p-7">
+          <h2
+            id="pond-heading"
+            className="font-arcade text-base xs:text-lg sm:text-xl text-[#111827] leading-snug mb-2.5"
           >
-            {result.matched ? (
-              <div>
-                <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-[#111827]">
-                  {result.entry.title}
-                </h3>
-                <p className="font-['Inter'] text-xs sm:text-[13.5px] text-neutral-700 mt-1.5 leading-relaxed">
-                  {result.entry.body}
-                </p>
+            TANYA KOLAM RAZIEF.
+          </h2>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {result.entry.ctaAction === 'contact' ? (
-                    <button
-                      type="button"
-                      onClick={onOpenContact}
-                      className="pixel-btn inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 bg-[#111827] text-white text-xs font-semibold hover:bg-[#1D4ED8]"
-                    >
-                      <span>{result.entry.ctaLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <a
-                      href={result.entry.ctaHref}
-                      className="pixel-btn inline-flex items-center gap-1.5 min-h-[40px] px-4 py-1.5 bg-[#111827] text-white text-xs font-semibold hover:bg-[#1D4ED8]"
-                    >
-                      <span>{result.entry.ctaLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+          <p className="text-sm sm:text-[15px] text-neutral-700 mb-4 leading-relaxed">
+            Ketik topik tentang proyek, tech stack, Raspberry Pi, PKL Diskominfo, atau TOEFL 557.
+            Ikan koi pixel otomatis menepi saat kamu mengetik.
+          </p>
+
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
+            <label htmlFor="pond-query-input" className="sr-only">
+              Tanyakan informasi portofolio Razief Afkar Rusli
+            </label>
+            <input
+              ref={inputRef}
+              id="pond-query-input"
+              type="text"
+              value={query}
+              onFocus={() => setIsCardActive(true)}
+              onBlur={() => setIsCardActive(false)}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') handleClear()
+              }}
+              placeholder="Misal: proyek Flutter, Raspberry Pi, PKL, TOEFL..."
+              className="flex-1 min-h-[46px] px-3.5 py-2 bg-[#FAF9F5] border-[3px] border-[#111827] text-sm sm:text-base text-[#111827] placeholder:text-neutral-500 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
+            />
+
+            <div className="flex items-center gap-2">
+              <button
+                type="submit"
+                className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-2 bg-[#1D4ED8] text-white font-pixel text-xs hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              >
+                <span>TANYA</span>
+                <CornerDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+
+              {(query || result) && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Bersihkan pertanyaan"
+                  className="inline-flex items-center justify-center min-w-[46px] min-h-[46px] bg-[#FAF9F5] border-[3px] border-[#111827] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                >
+                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </form>
+
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Pertanyaan cepat">
+            {PRESET_TOPICS.map((topic) => (
+              <button
+                key={topic.id}
+                type="button"
+                onClick={() => handleChipClick(topic)}
+                className="min-h-[38px] px-3 py-1 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-[10px] text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              >
+                {topic.label}
+              </button>
+            ))}
+          </div>
+
+          {result && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-5 pt-4 border-t-[3px] border-dashed border-[#111827]/25 animate-fadeIn"
+            >
+              {result.matched ? (
+                <div>
+                  <h3 className="font-pixel text-xs sm:text-sm text-[#1D4ED8]">
+                    {result.entry.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-neutral-800 mt-2 leading-relaxed">
+                    {result.entry.body}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                    {result.entry.ctaAction === 'contact' ? (
+                      <button
+                        type="button"
+                        onClick={onOpenContact}
+                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                      >
+                        <span>{result.entry.ctaLabel}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <a
+                        href={result.entry.ctaHref}
+                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                      >
+                        <span>{result.entry.ctaLabel}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div>
-                <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
-                  Belum ada catatan yang cocok untuk{' '}
-                  <strong className="text-[#111827]">&ldquo;{result.query}&rdquo;</strong>. Coba kata
-                  kunci seperti <strong>proyek</strong>, <strong>Raspberry Pi</strong>,{' '}
+              ) : (
+                <p className="text-sm text-neutral-700 leading-relaxed">
+                  Belum ada catatan untuk{' '}
+                  <strong className="text-[#111827]">&ldquo;{result.query}&rdquo;</strong>. Coba
+                  kata kunci: <strong>proyek</strong>, <strong>Raspberry Pi</strong>,{' '}
                   <strong>PKL</strong>, <strong>TOEFL</strong>, <strong>OSIS</strong>, atau{' '}
                   <strong>kontak</strong>.
                 </p>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+              )}
+            </div>
+          )}
+        </div>
+      </motion.div>
 
-      {/* Bottom-Right Pond Motion Control (R-39: Pause control for >5s animation) */}
       <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-10 flex items-center gap-2">
-        <span className="hidden sm:inline font-pixel text-[10px] text-neutral-600 bg-white/90 border border-[#111827]/20 px-2.5 py-1.5">
+        <span className="hidden sm:inline font-pixel text-[10px] text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-2.5 py-1.5">
           5 ASCII KOI · KLIK AIR
         </span>
         <button
@@ -598,7 +564,7 @@ export default function KoiPond({ onOpenContact }) {
           }}
           aria-pressed={isPaused}
           aria-label={isPaused ? 'Lanjutkan renang ikan koi' : 'Jeda renang ikan koi'}
-          className="inline-flex items-center justify-center w-11 h-11 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+          className="pixel-btn inline-flex items-center justify-center w-11 h-11 bg-white text-[#111827] hover:bg-[#FEF08A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
         >
           {isPaused ? (
             <Play className="w-4 h-4" aria-hidden="true" />

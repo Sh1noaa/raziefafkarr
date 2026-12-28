@@ -3,9 +3,11 @@
 
 @theme {
   --breakpoint-xs: 24rem;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --font-sans: 'Pixelify Sans', 'Silkscreen', monospace;
+  --font-serif: 'Press Start 2P', 'Silkscreen', monospace;
+  --font-mono: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-pixel: 'Silkscreen', 'Press Start 2P', monospace;
+  --font-arcade: 'Press Start 2P', 'Silkscreen', monospace;
   --color-cream: #FAF9F5;
   --color-ink: #111827;
   --color-cobalt: #1D4ED8;
@@ -17,6 +19,10 @@
 :root {
   --bg-color: #FAF9F5;
   --text-color: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -44,7 +50,6 @@ body {
   box-sizing: border-box;
 }
 
-/* Base layer: interactive affordances & browser surface craft (R-39) */
 @layer base {
   a[href],
   button:not(:disabled),
@@ -64,6 +69,7 @@ body {
   input,
   textarea {
     caret-color: #1D4ED8;
+    font-family: var(--font-sans);
   }
 
   a {
@@ -71,25 +77,25 @@ body {
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #FAF9F5;
+    background: #F0EDE2;
+    border-left: 2px solid #111827;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(17, 24, 39, 0.24);
-    border-radius: 2px;
+    background: #1D4ED8;
+    border: 2px solid #111827;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(17, 24, 39, 0.45);
+    background: #111827;
   }
 }
 
-/* Crisp nearest-neighbor rendering for pixel-art canvases and sprites */
 .pixelated {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -99,81 +105,111 @@ body {
   font-family: var(--font-pixel);
 }
 
-/* Tactile pixel-craft card and button shadows (single cohesive elevation language) */
+.font-arcade {
+  font-family: var(--font-arcade);
+}
+
+/* Authentic 8-Bit Double-Bevel RPG Window Box */
+.pixel-window {
+  border: 3px solid #111827;
+  box-shadow:
+    inset -3px -3px 0px rgba(17, 24, 39, 0.14),
+    inset 3px 3px 0px rgba(255, 255, 255, 0.78),
+    6px 6px 0px #111827;
+}
+
+.pixel-window-dark {
+  border: 3px solid #0F172A;
+  box-shadow:
+    inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 0px rgba(148, 163, 184, 0.22),
+    6px 6px 0px #020617;
+}
+
 .pixel-card {
-  border: 2px solid #111827;
-  box-shadow: 4px 4px 0px #111827;
+  border: 3px solid #111827;
+  box-shadow: 5px 5px 0px #111827;
 }
 
-.pixel-card-soft {
-  border: 2px solid rgba(17, 24, 39, 0.16);
-  box-shadow: 4px 4px 0px rgba(17, 24, 39, 0.08);
-}
-
+/* Tactile 16-Bit Bevel Button with press-down physical feel */
 .pixel-btn {
-  border: 2px solid #111827;
-  box-shadow: 3px 3px 0px #111827;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  border: 3px solid #111827;
+  box-shadow:
+    inset -2px -2px 0px rgba(0, 0, 0, 0.22),
+    inset 2px 2px 0px rgba(255, 255, 255, 0.28),
+    4px 4px 0px #111827;
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end), background-color 0.12s ease;
 }
 
 .pixel-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #111827;
+  box-shadow:
+    inset -2px -2px 0px rgba(0, 0, 0, 0.22),
+    inset 2px 2px 0px rgba(255, 255, 255, 0.35),
+    5px 5px 0px #111827;
 }
 
 .pixel-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #111827;
+  transform: translate(3px, 3px);
+  box-shadow:
+    inset 2px 2px 0px rgba(0, 0, 0, 0.25),
+    1px 1px 0px #111827;
 }
 
-/* Waving cobalt banner cloth sheen animation (Hero flagship banner) */
-@keyframes flagRipple {
-  0%, 100% {
-    background-position: 0% 50%;
-    transform: skewY(-0.6deg);
-  }
-  50% {
-    background-position: 100% 50%;
-    transform: skewY(0.7deg);
-  }
+/* 3D Extruded Arcade Title Text Shadow */
+.pixel-title-shadow {
+  text-shadow:
+    3px 3px 0px #0F172A,
+    5px 5px 0px rgba(15, 23, 42, 0.42);
 }
 
-.animate-flag-ripple {
-  background-image: linear-gradient(
-    102deg,
-    #1E40AF 0%,
-    #2563EB 18%,
-    #1D4ED8 34%,
-    #3B82F6 48%,
-    #1E3A8A 64%,
-    #2563EB 82%,
-    #1D4ED8 100%
-  );
-  background-size: 220% 100%;
-  animation: flagRipple 4.2s ease-in-out infinite;
+/* Pixel Animation Primitives */
+@keyframes pixelBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
 }
 
-/* Retro LED blink for Raspberry Pi hardware diorama */
-@keyframes ledBlink {
-  0%, 42%, 100% { opacity: 1; }
-  50%, 82% { opacity: 0.2; }
+.animate-pixel-bob {
+  animation: pixelBob 1.2s steps(2, end) infinite;
 }
 
-.animate-led-blink {
-  animation: ledBlink 1.8s steps(2, end) infinite;
-}
-
-/* Step-frame bounce for tiny pixel traveler */
 @keyframes pixelHop {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-4px); }
 }
 
 .animate-pixel-hop {
-  animation: pixelHop 0.7s steps(2, end) infinite;
+  animation: pixelHop 0.68s steps(2, end) infinite;
 }
 
-/* Modal & Toast Transitions */
+@keyframes ledBlink {
+  0%, 45%, 100% { opacity: 1; }
+  50%, 88% { opacity: 0.2; }
+}
+
+.animate-led-blink {
+  animation: ledBlink 1.5s steps(2, end) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.9s steps(1, end) infinite;
+}
+
+@keyframes steamRise {
+  0% { transform: translateY(0px); opacity: 0.9; }
+  50% { transform: translateY(-3px); opacity: 0.55; }
+  100% { transform: translateY(-6px); opacity: 0.15; }
+}
+
+.animate-steam {
+  animation: steamRise 1.6s steps(3, end) infinite;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -186,13 +222,13 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalPanelIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.94) translateY(10px);
   }
   to {
     opacity: 1;
@@ -201,23 +237,20 @@ body {
 }
 
 .animate-modal-panel {
-  animation: modalPanelIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Comedy Poll Error Shake Animation */
 @keyframes shakeTool {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-5px) rotate(-3deg); }
-  40% { transform: translateX(5px) rotate(3deg); }
-  60% { transform: translateX(-4px) rotate(-2deg); }
-  80% { transform: translateX(4px) rotate(2deg); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
 }
 
 .animate-shake-error {
-  animation: shakeTool 0.42s ease-in-out;
+  animation: shakeTool 0.36s steps(4, end);
 }
 
-/* Hide scrollbars cleanly where needed */
 .scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -226,15 +259,16 @@ body {
   display: none;
 }
 
-/* Respect Reduced Motion Preferences (R-39) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
 
-  .animate-flag-ripple,
+  .animate-pixel-bob,
+  .animate-pixel-hop,
   .animate-led-blink,
-  .animate-pixel-hop {
+  .animate-cursor-blink,
+  .animate-steam {
     animation: none !important;
   }
 
@@ -243,7 +277,6 @@ body {
   }
 }
 
-/* Clean Print Layout */
 @media print {
   body * {
     visibility: hidden;
