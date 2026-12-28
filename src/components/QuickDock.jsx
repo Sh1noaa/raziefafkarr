@@ -55,11 +55,11 @@ export default function QuickDock({ onOpenContact }) {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0.08 } : SPRING_DOCK}
-          className="min-h-[44px] min-w-[60px] px-4 rounded-full bg-white/95 backdrop-blur-md border border-black/12 shadow-[0_10px_28px_-8px_rgba(17,17,17,0.2)] hover:border-[#111111] hover:shadow-[0_14px_32px_-8px_rgba(17,17,17,0.28)] active:scale-95 transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+          className="pixel-btn min-h-[44px] min-w-[64px] px-4 bg-[#FAF9F5] hover:bg-[#FEF08A] flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" aria-hidden="true" />
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" aria-hidden="true" />
-          <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 bg-[#111827]" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 bg-[#1D4ED8]" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 bg-[#111827]" aria-hidden="true" />
         </motion.button>
       ) : (
         <motion.div
@@ -69,7 +69,7 @@ export default function QuickDock({ onOpenContact }) {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0.08 } : SPRING_DOCK}
-          className="flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-3xl bg-white/95 backdrop-blur-md border border-black/12 shadow-[0_18px_42px_-12px_rgba(17,17,17,0.24)]"
+          className="flex items-center gap-1 sm:gap-2 px-3 py-2 bg-[#FAF9F5] pixel-card"
         >
           <button
             type="button"
@@ -77,12 +77,12 @@ export default function QuickDock({ onOpenContact }) {
               setIsOpen(false)
               onOpenContact()
             }}
-            className="group flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1.5 rounded-2xl hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
-            <span className="w-9 h-9 rounded-full bg-[#0284C7] text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+            <span className="w-8 h-8 bg-[#1D4ED8] border-2 border-[#111827] text-white flex items-center justify-center">
               <Mail className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">Kontak</span>
+            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">KONTAK</span>
           </button>
 
           <a
@@ -90,23 +90,23 @@ export default function QuickDock({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="group flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1.5 rounded-2xl hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
-            <span className="w-9 h-9 rounded-full bg-[#111111] text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+            <span className="w-8 h-8 bg-[#111827] border-2 border-[#111827] text-white flex items-center justify-center">
               <FileText className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">CV PDF</span>
+            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">CV PDF</span>
           </a>
 
           <button
             type="button"
             onClick={jumpToToefl}
-            className="group flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1.5 rounded-2xl hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
-            <span className="w-9 h-9 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+            <span className="w-8 h-8 bg-[#E0532C] border-2 border-[#111827] text-white flex items-center justify-center">
               <Award className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">TOEFL</span>
+            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">TOEFL</span>
           </button>
 
           <a
@@ -114,19 +114,19 @@ export default function QuickDock({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsOpen(false)}
-            className="group flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-2 py-1.5 rounded-2xl hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="group flex flex-col items-center justify-center min-w-[54px] min-h-[48px] px-2 py-1 hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
-            <span className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center shadow-xs transition-transform group-hover:scale-105">
+            <span className="w-8 h-8 bg-[#15803D] border-2 border-[#111827] text-white flex items-center justify-center">
               <Code2 className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-[10.5px] font-medium text-neutral-800 mt-1">GitHub</span>
+            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">GITHUB</span>
           </a>
 
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Tutup pintasan cepat"
-            className="w-11 h-11 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center ml-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="w-11 h-11 bg-white border-2 border-[#111827] hover:bg-neutral-200 text-[#111827] flex items-center justify-center ml-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>

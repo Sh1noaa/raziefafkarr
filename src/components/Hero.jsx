@@ -1,482 +1,730 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
-import {
-  ArrowRight,
-  Download,
-  Code2,
-  Sparkles,
-  Moon,
-  ChevronDown,
-  Users,
-  Layers,
-  Lightbulb,
-  Pause,
-  Play,
-} from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
+import { Download, ArrowDownRight, Sun, Sunset, Moon, Pause, Play } from 'lucide-react'
 
-const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
+const SKY_MODES = [
+  { id: 'day', label: 'Pagi', icon: Sun },
+  { id: 'sunset', label: 'Senja', icon: Sunset },
+  { id: 'night', label: 'Malam', icon: Moon },
+]
 
-const ORBIT_CARDS = [
+const SKY_PALETTES = {
+  day: {
+    sky: ['#4BB8F5', '#68C8FA', '#8AD8FD', '#BCE8FE'],
+    cloudHi: '#FFFDF7',
+    cloudMid: '#FEF3DC',
+    cloudSh: '#CBE8FA',
+    hillTop: '#8BC93F',
+    hillMid: '#64AD37',
+    hillDeep: '#4B8E2C',
+    hillDark: '#366F23',
+    farHill: '#72B844',
+    farHillLight: '#9BD453',
+    riverBase: '#0284C7',
+    riverMid: '#0EA5E9',
+    riverLight: '#38BDF8',
+    riverSparkle: '#E0F2FE',
+    foreDark: '#122917',
+    foreMid: '#1C3E21',
+    flowers: ['#FEF08A', '#FFFFFF', '#FDBA74'],
+    birdColor: '#1E3A5F',
+    poleColor: '#18222F',
+    poleHi: '#334155',
+  },
+  sunset: {
+    sky: ['#3B5BA9', '#7B74B8', '#E98D6C', '#FCD38D'],
+    cloudHi: '#FFF5E1',
+    cloudMid: '#FCD5A8',
+    cloudSh: '#C87E8C',
+    hillTop: '#7EA838',
+    hillMid: '#558230',
+    hillDeep: '#3A6126',
+    hillDark: '#26441C',
+    farHill: '#678C38',
+    farHillLight: '#97B54D',
+    riverBase: '#1E5B88',
+    riverMid: '#3C85A8',
+    riverLight: '#E8A57B',
+    riverSparkle: '#FFF1D0',
+    foreDark: '#131B16',
+    foreMid: '#1E2D1E',
+    flowers: ['#FDE68A', '#FDBA74', '#FCA5A5'],
+    birdColor: '#2B1F3A',
+    poleColor: '#1A1625',
+    poleHi: '#473D5C',
+  },
+  night: {
+    sky: ['#0B132B', '#132247', '#1B3466', '#254885'],
+    cloudHi: '#47699E',
+    cloudMid: '#2D4875',
+    cloudSh: '#182A4F',
+    hillTop: '#2E694C',
+    hillMid: '#1E4D3A',
+    hillDeep: '#15392D',
+    hillDark: '#0D2620',
+    farHill: '#235244',
+    farHillLight: '#387A5F',
+    riverBase: '#0C2D57',
+    riverMid: '#15477D',
+    riverLight: '#3882B8',
+    riverSparkle: '#BAE6FD',
+    foreDark: '#07110E',
+    foreMid: '#0D1E18',
+    flowers: ['#7DD3FC', '#A7F3D0', '#FDE68A'],
+    birdColor: '#FDE68A',
+    poleColor: '#0A0F1A',
+    poleHi: '#334155',
+  },
+}
+
+// Verified discipline highlights directly under hero meadow (R-18 & R-36: real facts only, zero fake testimonials)
+const HERO_HIGHLIGHTS = [
   {
-    id: 'organizations',
-    icon: Users,
-    iconColor: 'text-sky-600',
-    badge: 'Organizations',
-    desc: 'Leadership, teamwork & community',
-    delay: '0s',
+    id: 'fullstack',
+    title: 'Full-Stack Web & Mobile',
+    meta: 'React, Next.js, Laravel & Flutter',
+    desc: '6 proyek live dan open-source mulai dari marketplace bahan ajar, SPMB sekolah, hingga aplikasi belajar offline-first.',
+    href: '#projects',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="1" y="2" width="10" height="7" fill="#1D4ED8" />
+        <rect x="2" y="3" width="8" height="5" fill="#93C5FD" />
+        <rect x="3" y="4" width="2" height="1" fill="#1E3A8A" />
+        <rect x="3" y="6" width="4" height="1" fill="#1E3A8A" />
+        <rect x="4" y="9" width="4" height="1" fill="#111827" />
+        <rect x="3" y="10" width="6" height="1" fill="#111827" />
+      </svg>
+    ),
   },
   {
-    id: 'hard-skills',
-    icon: Code2,
-    iconColor: 'text-neutral-800',
-    badge: 'Hard Skills',
-    desc: 'TypeScript, React, Flutter & Laravel',
-    delay: '-4.8s',
+    id: 'diskominfo',
+    title: 'Diskominfo Purwakarta',
+    meta: 'Application Developer Intern (PKL)',
+    desc: 'Membangun direktori subdomain resmi purwakartakab.go.id, katalog layanan publik, dan platform literasi DigiSafe.',
+    href: '#sertifikasi',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="5" y="1" width="2" height="1" fill="#0284C7" />
+        <rect x="3" y="2" width="6" height="1" fill="#0284C7" />
+        <rect x="2" y="3" width="8" height="1" fill="#111827" />
+        <rect x="2" y="4" width="2" height="5" fill="#38BDF8" />
+        <rect x="5" y="4" width="2" height="5" fill="#38BDF8" />
+        <rect x="8" y="4" width="2" height="5" fill="#38BDF8" />
+        <rect x="1" y="9" width="10" height="2" fill="#111827" />
+      </svg>
+    ),
   },
   {
-    id: 'soft-skills',
-    icon: Sparkles,
-    iconColor: 'text-amber-500',
-    badge: 'Soft Skills',
-    desc: 'Problem solving & adaptability',
-    delay: '-9.6s',
+    id: 'iot',
+    title: 'IoT & Raspberry Pi',
+    meta: 'Embedded Linux & Tinkering',
+    desc: 'Eksperimen hardware Raspberry Pi, otomasi lokal, jaringan, serta penguatan keamanan siber pada aplikasi web.',
+    href: '#about',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="2" y="2" width="8" height="8" fill="#15803D" />
+        <rect x="3" y="1" width="1" height="1" fill="#F59E0B" />
+        <rect x="5" y="1" width="1" height="1" fill="#F59E0B" />
+        <rect x="7" y="1" width="1" height="1" fill="#F59E0B" />
+        <rect x="4" y="4" width="4" height="4" fill="#111827" />
+        <rect x="5" y="5" width="2" height="2" fill="#94A3B8" />
+        <rect x="8" y="8" width="1" height="1" fill="#EF4444" />
+        <rect x="3" y="8" width="1" height="1" fill="#4ADE80" />
+      </svg>
+    ),
   },
   {
-    id: 'projects',
-    icon: Layers,
-    iconColor: 'text-indigo-600',
-    badge: 'Projects',
-    desc: 'Clean architecture & fluid web apps',
-    delay: '-14.4s',
-  },
-  {
-    id: 'creative-mind',
-    icon: Lightbulb,
-    iconColor: 'text-emerald-600',
-    badge: 'Creative Mind',
-    desc: '9-to-5 fun & playful details',
-    delay: '-19.2s',
+    id: 'toefl',
+    title: 'TOEFL 557 & Kepemimpinan',
+    meta: 'Central Course · SMKN 2 Purwakarta',
+    desc: 'Skor prediksi TOEFL 557, Juara Umum Arjuna & LOGICFEST, Sekretaris Umum OSIS, dan Ketua Garuda Penegak.',
+    href: '#progression',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 12 12" className="pixelated" aria-hidden="true">
+        <rect x="3" y="1" width="6" height="5" fill="#F59E0B" />
+        <rect x="2" y="2" width="1" height="3" fill="#D97706" />
+        <rect x="9" y="2" width="1" height="3" fill="#D97706" />
+        <rect x="4" y="2" width="2" height="2" fill="#FEF08A" />
+        <rect x="5" y="6" width="2" height="3" fill="#D97706" />
+        <rect x="3" y="9" width="6" height="2" fill="#111827" />
+      </svg>
+    ),
   },
 ]
 
+function hillHeightAt(u, rows) {
+  // Asymmetric rolling green hill curving up from left brook to a sunlit right-side crest
+  const primary = Math.exp(-Math.pow((u - 0.74) / 0.44, 2)) * 0.45
+  const gentleSlope = Math.exp(-Math.pow((u - 0.45) / 0.36, 2)) * 0.14
+  const undulation = Math.sin(u * 13) * 0.012
+  return Math.floor(rows * (0.94 - primary - gentleSlope - undulation))
+}
+
+function farHillHeightAt(u, rows) {
+  const leftRidge = Math.exp(-Math.pow((u - 0.08) / 0.25, 2)) * 0.24
+  const dip = Math.sin(u * 18) * 0.014
+  return Math.floor(rows * (0.76 - leftRidge - dip))
+}
+
 export default function Hero() {
-  const [isConnected, setIsConnected] = useState(true)
-  const [isOrbitPaused, setIsOrbitPaused] = useState(false)
-  const sectionRef = useRef(null)
-  const bgSlideRef = useRef(null)
-  const textSlideRef = useRef(null)
+  const [skyMode, setSkyMode] = useState('day')
+  const [isPaused, setIsPaused] = useState(false)
   const prefersReducedMotion = useReducedMotion()
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 26, mass: 0.4 })
-  const stageParallaxY = useTransform(smoothScroll, [0, 1], [0, -34])
-  const stageParallaxScale = useTransform(smoothScroll, [0, 1], [1, 0.96])
+  const stageRef = useRef(null)
+  const canvasRef = useRef(null)
+  const modeRef = useRef(skyMode)
+  const pausedRef = useRef(isPaused)
+  const petalsRef = useRef([])
 
-  // Zero-re-render scroll animation via direct DOM refs + requestAnimationFrame
   useEffect(() => {
-    let ticking = false
+    modeRef.current = skyMode
+  }, [skyMode])
 
-    const updateScrollProgress = () => {
-      const threshold = Math.max(220, window.innerHeight * 0.36)
-      const currentScroll = window.scrollY || document.documentElement.scrollTop || 0
-      const progress = Math.min(1, Math.max(0, currentScroll / threshold))
+  useEffect(() => {
+    pausedRef.current = isPaused
+  }, [isPaused])
 
-      if (bgSlideRef.current && textSlideRef.current) {
-        const shift = progress * 102
-        bgSlideRef.current.style.transform = `translate3d(-${shift}%, 0, 0)`
-        bgSlideRef.current.style.opacity = String(Math.max(0, 1 - progress * 0.75))
-        textSlideRef.current.style.transform = `translate3d(${shift}%, 0, 0)`
-      }
-      ticking = false
+  // Real-time crisp square-pixel Aseprite-style meadow renderer
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const container = stageRef.current
+    if (!canvas || !container) return undefined
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return undefined
+
+    let cols = 160
+    let rows = 84
+    let pxSize = 8
+    let rafId = 0
+    let tick = 0
+    let lastDraw = 0
+
+    // Static seeded clouds & meadow flowers
+    const clouds = [
+      { x: 0.06, y: 0.14, r: 0.19, speed: 0.00018, puffs: 7 },
+      { x: 0.22, y: 0.36, r: 0.23, speed: 0.00014, puffs: 8 },
+      { x: 0.56, y: 0.12, r: 0.12, speed: 0.00024, puffs: 5 },
+      { x: 0.84, y: 0.22, r: 0.16, speed: 0.00016, puffs: 6 },
+      { x: 0.94, y: 0.44, r: 0.14, speed: 0.0002, puffs: 5 },
+    ]
+
+    const stars = Array.from({ length: 42 }, (_, i) => ({
+      u: ((i * 73 + 17) % 100) / 100,
+      v: ((i * 41 + 9) % 52) / 100,
+      phase: i * 0.7,
+    }))
+
+    const flowers = Array.from({ length: 34 }, (_, i) => ({
+      u: 0.18 + ((i * 29) % 78) / 100,
+      depth: 0.1 + ((i * 19) % 62) / 100,
+      colorIdx: i % 3,
+      phase: i * 0.5,
+    }))
+
+    const birds = [
+      { u: 0.28, v: 0.18, speed: 0.00065, offset: 0 },
+      { u: 0.33, v: 0.22, speed: 0.0006, offset: 1.7 },
+      { u: 0.62, v: 0.14, speed: 0.00052, offset: 3.1 },
+    ]
+
+    const resize = () => {
+      const rect = container.getBoundingClientRect()
+      const w = Math.max(320, Math.floor(rect.width))
+      const h = Math.max(360, Math.floor(rect.height))
+      pxSize = w < 520 ? 6 : w < 960 ? 7 : 8
+      cols = Math.ceil(w / pxSize)
+      rows = Math.ceil(h / pxSize)
+      canvas.width = cols
+      canvas.height = rows
+      ctx.imageSmoothingEnabled = false
     }
 
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollProgress)
-        ticking = true
+    const drawPixel = (x, y, color) => {
+      const ix = Math.floor(x)
+      const iy = Math.floor(y)
+      if (ix < 0 || ix >= cols || iy < 0 || iy >= rows) return
+      ctx.fillStyle = color
+      ctx.fillRect(ix, iy, 1, 1)
+    }
+
+    const drawCloudPuff = (cx, cy, rad, pal) => {
+      const r2 = rad * rad
+      const minX = Math.floor(cx - rad)
+      const maxX = Math.ceil(cx + rad)
+      const minY = Math.floor(cy - rad * 0.78)
+      const maxY = Math.ceil(cy + rad * 0.62)
+
+      for (let y = minY; y <= maxY; y++) {
+        if (y < 0 || y >= rows) continue
+        for (let x = minX; x <= maxX; x++) {
+          if (x < 0 || x >= cols) continue
+          const dx = x - cx
+          const dy = (y - cy) * 1.28
+          const d2 = dx * dx + dy * dy
+          if (d2 <= r2) {
+            const relY = (y - minY) / Math.max(1, maxY - minY)
+            if (relY > 0.76) {
+              ctx.fillStyle = (x + y) % 2 === 0 ? pal.cloudSh : pal.cloudMid
+            } else if (relY > 0.42) {
+              ctx.fillStyle = pal.cloudMid
+            } else {
+              ctx.fillStyle = pal.cloudHi
+            }
+            ctx.fillRect(x, y, 1, 1)
+          }
+        }
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true })
-    updateScrollProgress()
+    const renderScene = (t) => {
+      const mode = modeRef.current
+      const pal = SKY_PALETTES[mode] || SKY_PALETTES.day
 
+      // 1. Banded pixel sky with 2x2 ordered dithering between bands
+      const bandCount = pal.sky.length
+      for (let y = 0; y < rows; y++) {
+        const ny = (y / rows) * (bandCount - 1)
+        const idx = Math.min(bandCount - 2, Math.floor(ny))
+        const frac = ny - idx
+        const c1 = pal.sky[idx]
+        const c2 = pal.sky[idx + 1]
+
+        if (frac < 0.72) {
+          ctx.fillStyle = c1
+          ctx.fillRect(0, y, cols, 1)
+        } else {
+          for (let x = 0; x < cols; x++) {
+            const useNext = (x + y) % 2 === 0
+            ctx.fillStyle = useNext ? c2 : c1
+            ctx.fillRect(x, y, 1, 1)
+          }
+        }
+      }
+
+      // 2. Celestial accent (Sunset sun glow or Night stars + pixel crescent moon)
+      if (mode === 'sunset') {
+        const sx = Math.floor(cols * 0.24)
+        const sy = Math.floor(rows * 0.48)
+        for (let y = sy - 9; y <= sy + 9; y++) {
+          for (let x = sx - 9; x <= sx + 9; x++) {
+            const d = Math.hypot(x - sx, y - sy)
+            if (d <= 6.5) drawPixel(x, y, '#FFFBEB')
+            else if (d <= 8.5 && (x + y) % 2 === 0) drawPixel(x, y, '#FDE68A')
+          }
+        }
+      } else if (mode === 'night') {
+        stars.forEach((s) => {
+          const twinkle = Math.sin(t * 0.06 + s.phase)
+          const sx = Math.floor(s.u * cols)
+          const sy = Math.floor(s.v * rows)
+          drawPixel(sx, sy, twinkle > 0.35 ? '#FFFFFF' : '#93C5FD')
+          if (twinkle > 0.85) {
+            drawPixel(sx - 1, sy, '#38BDF8')
+            drawPixel(sx + 1, sy, '#38BDF8')
+          }
+        })
+
+        // Crisp pixel crescent moon
+        const mx = Math.floor(cols * 0.16)
+        const my = Math.floor(rows * 0.2)
+        for (let y = my - 7; y <= my + 7; y++) {
+          for (let x = mx - 7; x <= mx + 7; x++) {
+            const dMain = Math.hypot(x - mx, y - my)
+            const dCut = Math.hypot(x - (mx + 3.2), y - (my - 1.2))
+            if (dMain <= 6.2 && dCut > 5.2) {
+              drawPixel(x, y, dMain < 4.5 ? '#FEF9C3' : '#FDE68A')
+            }
+          }
+        }
+      }
+
+      // 3. Billowing pixel clouds drifting slowly across the sky
+      clouds.forEach((cl, idx) => {
+        const drift = (cl.x + t * cl.speed) % 1.32 - 0.16
+        const baseX = drift * cols
+        const baseY = cl.y * rows
+        const baseR = cl.r * Math.min(cols * 0.65, rows * 1.15)
+        for (let p = 0; p < cl.puffs; p++) {
+          const ox = (p - cl.puffs * 0.45) * baseR * 0.42
+          const oy = Math.sin(p * 1.35 + idx) * baseR * 0.22
+          const pr = baseR * (0.55 + (p % 3) * 0.18)
+          drawCloudPuff(baseX + ox, baseY + oy, pr, pal)
+        }
+      })
+
+      // 4. Distant left green meadow ridge behind the sparkling brook
+      for (let x = 0; x < Math.floor(cols * 0.46); x++) {
+        const u = x / cols
+        const topY = farHillHeightAt(u, rows)
+        for (let y = topY; y < rows; y++) {
+          const d = y - topY
+          const color = d < 2 ? pal.farHillLight : pal.farHill
+          ctx.fillStyle = color
+          ctx.fillRect(x, y, 1, 1)
+        }
+      }
+
+      // 5. Sparkling animated blue pixel river winding on the left side
+      const riverStartY = Math.floor(rows * 0.67)
+      for (let y = riverStartY; y < rows; y++) {
+        const progress = (y - riverStartY) / Math.max(1, rows - riverStartY)
+        const riverRight = Math.floor(cols * (0.42 - progress * 0.12))
+        for (let x = 0; x < riverRight; x++) {
+          const wave = Math.sin(x * 0.35 + y * 0.7 - t * 0.12)
+          const sparkle = Math.sin(x * 0.9 - y * 0.4 + t * 0.18)
+          let col = pal.riverBase
+          if (sparkle > 0.86) col = pal.riverSparkle
+          else if (wave > 0.35) col = pal.riverLight
+          else if (wave > -0.25) col = pal.riverMid
+          ctx.fillStyle = col
+          ctx.fillRect(x, y, 1, 1)
+        }
+      }
+
+      // 6. Main sunlit pixel green rolling hill rising to right crest
+      const crestX = Math.floor(cols * 0.74)
+      const crestY = hillHeightAt(0.74, rows)
+
+      for (let x = 0; x < cols; x++) {
+        const u = x / cols
+        const topY = hillHeightAt(u, rows)
+        if (u < 0.08) continue
+
+        // Grass blade silhouette tuft swaying gently in breeze
+        const breeze = Math.round(Math.sin(t * 0.07 + x * 0.35))
+        if ((x * 7) % 5 === 0) {
+          drawPixel(x + (breeze > 0 ? 1 : 0), topY - 1, pal.hillTop)
+        }
+        if ((x * 11) % 9 === 0) {
+          drawPixel(x, topY - 2, pal.hillTop)
+        }
+
+        for (let y = topY; y < rows; y++) {
+          const dy = y - topY
+          const patch = Math.sin(x * 0.22 + y * 0.18) + Math.cos(x * 0.11 - y * 0.27)
+          let color = pal.hillMid
+          if (dy <= 2 || (dy <= 5 && patch > 0.55)) {
+            color = pal.hillTop
+          } else if (dy > 14 && patch < -0.35) {
+            color = pal.hillDark
+          } else if (dy > 7 && patch < 0.1) {
+            color = pal.hillDeep
+          }
+          ctx.fillStyle = color
+          ctx.fillRect(x, y, 1, 1)
+        }
+      }
+
+      // 7. Tiny swaying pixel wildflowers scattered on sunlit slope
+      flowers.forEach((f) => {
+        const fx = Math.floor(f.u * cols)
+        const hTop = hillHeightAt(f.u, rows)
+        const fy = Math.floor(hTop + 3 + f.depth * (rows - hTop - 6))
+        if (fy < rows - 2) {
+          const nod = Math.sin(t * 0.06 + f.phase) > 0.5 ? 1 : 0
+          drawPixel(fx + nod, fy, pal.flowers[f.colorIdx])
+        }
+      })
+
+      // 8. Dark foreground pixel grass silhouette on bottom-right corner (exact Reference Image 2 depth)
+      for (let x = Math.floor(cols * 0.62); x < cols; x++) {
+        const u = (x - cols * 0.62) / (cols * 0.38)
+        const fgTop = Math.floor(rows - u * rows * 0.28 - Math.sin(x * 0.45) * 2.2)
+        if ((x * 5) % 3 === 0) {
+          drawPixel(x, fgTop - 1, pal.foreMid)
+        }
+        if ((x * 9) % 7 === 0) {
+          drawPixel(x, fgTop - 2, pal.foreDark)
+        }
+        for (let y = fgTop; y < rows; y++) {
+          ctx.fillStyle = y - fgTop < 2 ? pal.foreMid : pal.foreDark
+          ctx.fillRect(x, y, 1, 1)
+        }
+      }
+
+      // 9. Pixel Flagpole planted proudly on the hill crest (connects to waving cobalt flag banner)
+      const poleH = Math.max(16, Math.floor(rows * 0.3))
+      const poleTopY = Math.max(8, crestY - poleH)
+      for (let y = poleTopY; y <= crestY + 2; y++) {
+        drawPixel(crestX, y, pal.poleColor)
+        drawPixel(crestX + 1, y, pal.poleHi)
+      }
+      // Gold pixel finial cap atop flagpole
+      drawPixel(crestX, poleTopY - 1, '#FBBF24')
+      drawPixel(crestX + 1, poleTopY - 1, '#FDE68A')
+
+      // 10. Animated pixel birds (day/sunset) or drifting fireflies (night)
+      if (mode === 'night') {
+        for (let i = 0; i < 8; i++) {
+          const fu = (0.15 + i * 0.11 + Math.sin(t * 0.02 + i * 1.9) * 0.04) % 0.92
+          const fh = hillHeightAt(fu, rows)
+          const fy = fh - 2 - Math.abs(Math.sin(t * 0.045 + i)) * 8
+          const glow = Math.sin(t * 0.12 + i * 2.1) > 0
+          drawPixel(fu * cols, fy, glow ? '#FEF08A' : '#A3E635')
+        }
+      } else {
+        birds.forEach((b) => {
+          const bx = Math.floor(((b.u + t * b.speed) % 1.15 - 0.08) * cols)
+          const by = Math.floor(b.v * rows + Math.sin(t * 0.08 + b.offset) * 1.5)
+          const wingUp = Math.sin(t * 0.24 + b.offset) > 0
+          drawPixel(bx, by, pal.birdColor)
+          drawPixel(bx - 1, wingUp ? by - 1 : by, pal.birdColor)
+          drawPixel(bx + 1, wingUp ? by - 1 : by, pal.birdColor)
+        })
+      }
+
+      // 11. Interactive click petals/sparkles burst
+      const nextPetals = []
+      for (let i = 0; i < petalsRef.current.length; i++) {
+        const pt = petalsRef.current[i]
+        pt.x += pt.vx
+        pt.y += pt.vy
+        pt.vy += 0.06
+        pt.life -= 1
+        if (pt.life > 0) {
+          drawPixel(pt.x, pt.y, pt.color)
+          nextPetals.push(pt)
+        }
+      }
+      petalsRef.current = nextPetals
+    }
+
+    resize()
+    renderScene(0)
+
+    const onResize = () => {
+      resize()
+      renderScene(tick)
+    }
+    window.addEventListener('resize', onResize)
+
+    if (prefersReducedMotion) {
+      return () => window.removeEventListener('resize', onResize)
+    }
+
+    const loop = (now) => {
+      // Crisp retro 15-20 fps cadence feels authentically hand-animated and saves battery
+      if (!pausedRef.current && now - lastDraw >= 62) {
+        tick += 1
+        renderScene(tick)
+        lastDraw = now
+      } else if (pausedRef.current && petalsRef.current.length > 0 && now - lastDraw >= 62) {
+        renderScene(tick)
+        lastDraw = now
+      }
+      rafId = requestAnimationFrame(loop)
+    }
+
+    rafId = requestAnimationFrame(loop)
     return () => {
-      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', onResize)
     }
-  }, [])
+  }, [prefersReducedMotion])
+
+  // Redraw immediately when skyMode changes while paused or reduced-motion
+  useEffect(() => {
+    modeRef.current = skyMode
+    // Trigger one frame burst so paused/reduced motion reflects new palette right away
+    petalsRef.current.push({ x: -10, y: -10, vx: 0, vy: 0, life: 1, color: '#FFFFFF' })
+  }, [skyMode])
+
+  const handleCanvasClick = (e) => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const rect = canvas.getBoundingClientRect()
+    const gx = ((e.clientX - rect.left) / rect.width) * canvas.width
+    const gy = ((e.clientY - rect.top) / rect.height) * canvas.height
+    const colors = ['#FFFBEB', '#7DD3FC', '#FEF08A', '#86EFAC', '#FDBA74']
+    for (let i = 0; i < 12; i++) {
+      const angle = (Math.PI * 2 * i) / 12 + (i % 2) * 0.25
+      const speed = 0.45 + (i % 3) * 0.3
+      petalsRef.current.push({
+        x: gx,
+        y: gy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.55,
+        life: 16 + (i % 6) * 3,
+        color: colors[i % colors.length],
+      })
+    }
+  }
 
   return (
-    <section ref={sectionRef} className="relative w-full max-w-full flex-1 flex flex-col justify-between pt-2 pb-3 px-4 sm:px-6 md:px-12 lg:px-20 overflow-x-clip">
-      {/* Subtle Ambient Background Texture/Grid */}
+    <section
+      aria-label="Beranda Razief Afkar Rusli"
+      className="relative w-full max-w-full flex flex-col bg-[#FAF9F5] overflow-x-clip"
+    >
+      {/* =====================================================================
+          TOP PIXEL-ART MEADOW CANVAS STAGE (Reference Image 2 + MP4 #2)
+         ===================================================================== */}
       <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.22]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.08) 1px, transparent 0)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-
-      {/* Decorative Rotating Seal (Top Left, XL+ only — keeps top-right clear for Lanyard) */}
-      <div
-        aria-hidden="true"
-        className="hidden xl:flex absolute top-3 left-12 2xl:left-24 items-center justify-center pointer-events-none select-none z-10"
+        ref={stageRef}
+        className="relative w-full min-h-[470px] sm:min-h-[520px] lg:min-h-[560px] xl:min-h-[600px] border-b-2 border-[#111827] overflow-hidden select-none"
       >
-        <div
-          style={{ animationPlayState: isOrbitPaused ? 'paused' : 'running' }}
-          className="relative w-24 h-24 flex items-center justify-center animate-[spin_24s_linear_infinite]"
-        >
-          <svg className="w-full h-full" viewBox="0 0 100 100">
-            <path
-              id="circlePath"
-              d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-              fill="none"
-            />
-            <text className="text-[6.8px] tracking-[0.24em] uppercase font-medium fill-neutral-600">
-              <textPath href="#circlePath" startOffset="0%">
-                ✦ PROFESSIONAL BY DAY • PLAYFUL BY NATURE •
-              </textPath>
-            </text>
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-neutral-800 text-xs">✦</span>
+        {/* Crisp Nearest-Neighbor Pixel World Canvas */}
+        <canvas
+          ref={canvasRef}
+          onClick={handleCanvasClick}
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full pixelated cursor-crosshair block"
+        />
+
+        {/* Centered-Right Waving Cobalt Banner & Real Editorial CTAs */}
+        <div className="relative z-20 max-w-7xl mx-auto h-full min-h-[470px] sm:min-h-[520px] lg:min-h-[560px] xl:min-h-[600px] px-4 sm:px-6 md:px-12 lg:px-20 pt-8 sm:pt-12 pb-16 sm:pb-14 flex flex-col justify-between pointer-events-none">
+          {/* Waving Cobalt Flag Banner (Main Focal Point) */}
+          <div className="flex flex-col items-start sm:items-end lg:pr-[16%] xl:pr-[20%] mt-2 sm:mt-5">
+            <div className="relative max-w-full sm:max-w-[540px] lg:max-w-[580px] pointer-events-auto">
+              {/* Pixel flag mount rings linking flag edge to canvas flagpole */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex flex-col justify-between py-2.5 absolute -right-2.5 top-0 bottom-0 z-10"
+              >
+                <span className="w-3 h-2 bg-[#111827]" />
+                <span className="w-3 h-2 bg-[#111827]" />
+                <span className="w-3 h-2 bg-[#111827]" />
+              </div>
+
+              {/* Rippling Cobalt Flag Cloth */}
+              <div
+                style={{
+                  animationPlayState: isPaused || prefersReducedMotion ? 'paused' : 'running',
+                }}
+                className="animate-flag-ripple relative px-5 sm:px-8 py-4 sm:py-5 border-2 border-[#0F172A] shadow-[6px_6px_0px_rgba(15,23,42,0.38)]"
+              >
+                {/* Pixel fabric top/bottom stitch highlights */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 top-1 h-px bg-white/30"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 bottom-1 h-px bg-black/25"
+                />
+
+                <h1 className="font-['Playfair_Display'] text-[1.65rem] xs:text-[2rem] sm:text-[2.45rem] md:text-[2.8rem] font-bold text-white leading-[1.12] tracking-[-0.02em] sm:text-right drop-shadow-[0_2px_0_rgba(15,23,42,0.5)]">
+                  Software Developer
+                  <span className="block text-[1.2rem] xs:text-[1.45rem] sm:text-[1.75rem] md:text-[2rem] font-normal italic text-sky-100 mt-0.5">
+                    Web, Mobile &amp; Raspberry Pi IoT
+                  </span>
+                </h1>
+              </div>
+
+              {/* High-Contrast Identity Strip + Primary CTAs directly under flag */}
+              <div className="mt-4 flex flex-col sm:items-end gap-3">
+                <p className="inline-block bg-[#FAF9F5]/95 border-2 border-[#111827] shadow-[3px_3px_0px_#111827] px-3.5 py-2 text-xs sm:text-[13.5px] text-[#111827] font-medium leading-relaxed sm:text-right max-w-md">
+                  Razief Afkar Rusli, pelajar RPL SMKN 2 Purwakarta &amp; Application Developer
+                  Intern (PKL) Diskominfo Purwakarta.
+                </p>
+
+                <div className="flex flex-wrap items-center sm:justify-end gap-2.5">
+                  <a
+                    href="#projects"
+                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] focus-visible:ring-offset-2"
+                  >
+                    <span>Lihat 6 Proyek</span>
+                    <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href="/CV-Razief-Afkar-Rusli.pdf"
+                    download="CV-Razief-Afkar-Rusli.pdf"
+                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#FAF9F5] text-[#111827] text-xs sm:text-sm font-semibold hover:bg-[#FEF08A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] focus-visible:ring-offset-2"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <span>Download CV</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Interactive Pixel World Controls (Sky Cycle + Motion Pause R-39) */}
+          <div className="flex flex-wrap items-end justify-between gap-3 pt-6">
+            <div className="pointer-events-auto inline-flex items-center gap-2 bg-[#111827]/80 text-white border border-white/25 px-3 py-1.5 text-[10.5px] sm:text-xs font-mono">
+              <span className="w-2 h-2 bg-[#8BC93F] flex-none" aria-hidden="true" />
+              <span>Kanvas pixel interaktif · Klik padang rumput untuk efek kelopak</span>
+            </div>
+
+            <div className="pointer-events-auto flex items-center gap-1.5 bg-[#FAF9F5]/95 border-2 border-[#111827] shadow-[3px_3px_0px_#111827] p-1">
+              <div role="group" aria-label="Pilih waktu langit" className="flex items-center gap-1">
+                {SKY_MODES.map((m) => {
+                  const Icon = m.icon
+                  const active = skyMode === m.id
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setSkyMode(m.id)}
+                      aria-pressed={active}
+                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1 text-[11px] font-pixel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        active
+                          ? 'bg-[#1D4ED8] text-white'
+                          : 'text-[#111827] hover:bg-neutral-200/80'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="hidden xs:inline">{m.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <span className="w-px h-5 bg-[#111827]/20 mx-0.5" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-pressed={isPaused}
+                aria-label={isPaused ? 'Lanjutkan animasi pixel' : 'Jeda animasi pixel'}
+                title={isPaused ? 'Lanjutkan animasi' : 'Jeda animasi'}
+                className="inline-flex items-center justify-center min-w-[38px] min-h-[38px] text-[#111827] hover:bg-neutral-200/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              >
+                {isPaused ? (
+                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* =========================================================================
-          HERO CORE: HEADLINE, SUBHEADLINE, CTAS
-          ========================================================================= */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0.7, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-        className="relative z-20 max-w-4xl mx-auto text-center flex flex-col items-center flex-none pt-2 sm:pt-4 md:pt-5"
-      >
-        <h1 className="font-['Playfair_Display'] text-[1.75rem] xs:text-[2.1rem] sm:text-4xl md:text-5xl lg:text-[4.05rem] xl:text-[4.55rem] font-normal leading-[1.18] tracking-[-0.03em] text-[#111111] text-balance mb-3 sm:mb-3.5">
-          Hello! Let&apos;s conn
-          {/* Interactive Toggle Switch replacing letter 'E' in 'connect' */}
-          <button
-            type="button"
-            onClick={() => setIsConnected((prev) => !prev)}
-            aria-pressed={isConnected}
-            aria-label="Toggle connection status representing letter E"
-            title={isConnected ? 'Status: Connected (Letter E Active)' : 'Status: Standby'}
-            className="inline-flex items-center align-middle mx-0.5 sm:mx-1 -translate-y-0.5 sm:-translate-y-1.5 w-12 xs:w-14 sm:w-16 md:w-18 h-6 xs:h-7 sm:h-8 md:h-8.5 rounded-full p-0.5 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 border border-black/15 select-none shadow-[inset_0_2px_5px_rgba(0,0,0,0.22)] active:scale-95 bg-[#111111] relative overflow-hidden group/switch"
-          >
-            <span className="absolute inset-0 flex items-center justify-between px-2 sm:px-2.5 pointer-events-none">
-              <span
-                className={`text-[9px] xs:text-[10px] sm:text-xs font-serif font-bold tracking-wider transition-all duration-300 ${
-                  isConnected ? 'text-white/65 opacity-100 scale-100' : 'text-white/20 opacity-30 scale-90'
-                }`}
+      {/* =====================================================================
+          4-COLUMN VERIFIED EDITORIAL STRIP DIRECTLY BELOW MEADOW (Ref Image 2)
+         ===================================================================== */}
+      <div className="w-full bg-white border-b-2 border-[#111827]/12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#111827]/10">
+            {HERO_HIGHLIGHTS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className="group flex flex-col justify-between py-6 sm:px-5 first:sm:pl-0 last:sm:pr-0 hover:bg-[#FAF9F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D4ED8]"
               >
-                E
-              </span>
-              <span
-                className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
-                  isConnected
-                    ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
-                    : 'bg-neutral-600'
-                }`}
-              />
-            </span>
+                <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-700 leading-relaxed mb-4">
+                  {item.desc}
+                </p>
 
-            <span
-              className={`relative z-10 w-5 xs:w-6 sm:w-7 md:w-7.5 h-5 xs:h-6 sm:h-7 md:h-7.5 rounded-full bg-white shadow-md flex items-center justify-center transition-transform duration-300 ease-out ${
-                isConnected
-                  ? 'translate-x-6 xs:translate-x-7 sm:translate-x-8 md:translate-x-9'
-                  : 'translate-x-0.5'
-              }`}
-            >
-              <span className="font-serif italic font-bold text-[11px] xs:text-xs sm:text-sm text-[#111111] leading-none select-none -translate-y-0.5">
-                e
-              </span>
-            </span>
-          </button>
-          ct, <br className="hidden sm:inline" />
-          {/* 'and explore': Sliding solid black background revealing stationary black text */}
-          <span className="relative inline-flex items-center align-middle mx-1 sm:mx-2 select-none pointer-events-none cursor-default overflow-hidden rounded-xl -translate-y-0.5 sm:-translate-y-1">
-            <span className="px-3 sm:px-4.5 py-1 sm:py-1.5 inline-flex items-center justify-center italic font-light text-[#111111] leading-none">
-              and explore
-            </span>
-
-            <span
-              ref={bgSlideRef}
-              aria-hidden="true"
-              className="absolute inset-0 rounded-xl bg-[#111111] shadow-sm flex items-center justify-center overflow-hidden pointer-events-none"
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <span
-                ref={textSlideRef}
-                className="px-3 sm:px-4.5 py-1 sm:py-1.5 whitespace-nowrap italic font-light text-[#F9F9F9] leading-none inline-flex items-center justify-center"
-                style={{ willChange: 'transform' }}
-              >
-                and explore
-              </span>
-            </span>
-          </span>{' '}
-          with me
-        </h1>
-
-        {/* Subheadline */}
-        <p className="font-['Inter'] text-[13px] xs:text-[13.5px] sm:text-[15px] md:text-[15.5px] text-neutral-600 max-w-2xl mx-auto leading-relaxed mb-4 sm:mb-5 font-normal text-balance px-1">
-          I&apos;m <span className="text-neutral-900 font-medium">Razief Afkar Rusli</span>, a Full-Stack
-          Web &amp; Mobile Developer at SMKN 2 Purwakarta. I build structured web platforms, Android
-          apps, and government portals while keeping the craft playful and human.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 xs:gap-3.5 mb-2 sm:mb-4">
-          <a
-            href="#about"
-            className="group inline-flex items-center gap-2 min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium transition-all duration-200 hover:bg-neutral-800 hover:shadow-[0_8px_20px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-          >
-            <span>Persona Map</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-          </a>
-
-          <a
-            href="/CV-Razief-Afkar-Rusli.pdf"
-            download="CV-Razief-Afkar-Rusli.pdf"
-            className="group inline-flex items-center gap-2 min-h-[44px] px-5 sm:px-6 py-2.5 rounded-full bg-transparent border border-black/20 text-[#111111] text-xs sm:text-sm font-medium transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-          >
-            <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
-            <span>Download CV</span>
-          </a>
-        </div>
-      </motion.div>
-
-      {/* =========================================================================
-          THE COMPOSITION (CENTER LEGO + 5 ORBITING CARDS + DESKTOP FLANK CARDS)
-          ========================================================================= */}
-      <motion.div
-        style={prefersReducedMotion ? undefined : { y: stageParallaxY, scale: stageParallaxScale }}
-        className="relative w-full max-w-7xl mx-auto flex-1 min-h-[250px] xs:min-h-[285px] sm:min-h-[340px] flex items-center justify-center my-1 sm:my-0 will-change-transform"
-      >
-        {/* Animated Flowing Water Connecting Lines (Desktop lg+ only) */}
-        <svg
-          aria-hidden="true"
-          className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10"
-          viewBox="0 0 1200 540"
-          fill="none"
-          preserveAspectRatio="xMidYMid meet"
-        >
-          <defs>
-            <linearGradient id="streamGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0284c7" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#111111" stopOpacity="0.12" />
-            </linearGradient>
-            <linearGradient id="streamGradRight" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#111111" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.55" />
-            </linearGradient>
-          </defs>
-
-          <path
-            d="M 520 360 C 450 375, 390 350, 340 230 C 310 130, 270 120, 245 175 C 220 220, 195 90, 180 50"
-            stroke="rgba(17, 17, 17, 0.08)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 520 360 C 450 375, 390 350, 340 230 C 310 130, 270 120, 245 175 C 220 220, 195 90, 180 50"
-            stroke="url(#streamGradLeft)"
-            strokeWidth="1.6"
-            className="animate-flow-stream"
-          />
-          <path
-            d="M 530 380 C 460 395, 400 370, 350 250 C 320 150, 280 140, 255 195 C 230 240, 185 110, 170 70"
-            stroke="rgba(17, 17, 17, 0.06)"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-
-          <path
-            d="M 680 250 C 720 340, 760 380, 820 370 C 880 350, 860 80, 930 60 C 970 50, 990 65, 1020 50"
-            stroke="rgba(17, 17, 17, 0.08)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 680 250 C 720 340, 760 380, 820 370 C 880 350, 860 80, 930 60 C 970 50, 990 65, 1020 50"
-            stroke="url(#streamGradRight)"
-            strokeWidth="1.6"
-            className="animate-flow-stream-reverse"
-          />
-          <path
-            d="M 720 280 C 760 370, 800 400, 850 390 C 900 370, 890 110, 950 90 C 980 80, 1000 85, 1030 70"
-            stroke="rgba(17, 17, 17, 0.06)"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-
-          <circle cx="180" cy="50" r="3.5" fill="#0284c7" opacity="0.75" />
-          <circle cx="1020" cy="50" r="3.5" fill="#0284c7" opacity="0.75" />
-        </svg>
-
-        {/* Outer Flank Card Left ("Off the clock") */}
-        <div className="hidden lg:block absolute left-2 xl:left-6 2xl:left-10 top-[-6px] xl:top-[-10px] z-20 group">
-          <div className="editorial-glass rounded-xl p-3.5 max-w-[235px] xl:max-w-[260px] transition-all duration-300 ease-out group-hover:scale-[1.03] group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.1)] group-hover:border-black/20">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-1.5">
-                <div className="w-6 h-6 rounded-md bg-neutral-100 flex items-center justify-center text-neutral-800 border border-black/[0.06]">
-                  <Moon className="w-3.5 h-3.5 text-indigo-600" />
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 font-semibold">
-                  Off the clock
-                </span>
-              </div>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            </div>
-            <p className="text-xs font-semibold text-neutral-900 mb-1 leading-snug">
-              Still building side projects.
-            </p>
-            <p className="text-[11px] text-neutral-500 leading-snug">
-              Eksplorasi ide gila, eksperimen interaksi, dan prototipe seru.
-            </p>
-          </div>
-        </div>
-
-        {/* Outer Flank Card Right ("Filosofi Kerja") */}
-        <div className="hidden lg:block absolute right-2 xl:right-6 2xl:right-10 top-[-6px] xl:top-[-10px] z-20 group">
-          <div className="editorial-glass rounded-xl p-3.5 max-w-[235px] xl:max-w-[260px] transition-all duration-300 ease-out group-hover:scale-[1.03] group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.1)] group-hover:border-black/20">
-            <div className="flex items-center gap-1.5 text-neutral-400 mb-1.5">
-              <span className="text-xs text-neutral-700">✦</span>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 font-semibold">
-                Filosofi Kerja
-              </span>
-            </div>
-            <p className="text-xs font-serif italic text-neutral-800 leading-snug">
-              &ldquo;Saya kerja profesional, tapi saya bukan robot.&rdquo;
-            </p>
-          </div>
-        </div>
-
-        {/* CENTER STAGE: Lego Figure + 5 Orbiting Cards */}
-        <div className="relative flex items-center justify-center w-full h-full max-h-[340px] sm:max-h-[450px] xl:max-h-[510px] select-none">
-          {/* Ambient Backlight Halo (Desktop only for mobile GPU savings) */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 md:w-[460px] h-96 md:h-[460px] bg-gradient-to-b from-white/95 to-transparent rounded-full blur-3xl pointer-events-none z-0"
-          />
-
-          {/* 5 Constant-Speed Orbiting Cards */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-          >
-            {ORBIT_CARDS.map((card) => {
-              const Icon = card.icon
-              return (
-                <div
-                  key={card.id}
-                  style={{
-                    animationDelay: card.delay,
-                    animationPlayState: isOrbitPaused ? 'paused' : 'running',
-                  }}
-                  className="animate-orbit-dynamic absolute pointer-events-none select-none"
-                >
-                  <div className="orbit-frosted-glass rounded-xl sm:rounded-2xl p-1.5 xs:p-2 sm:p-2.5 md:p-3 w-[94px] xs:w-[112px] sm:w-[162px] md:min-w-[200px]">
-                    <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                      <div className="w-4 h-4 xs:w-5 xs:h-5 rounded-md bg-white border border-black/[0.06] flex items-center justify-center flex-none">
-                        <Icon className={`w-2.5 h-2.5 xs:w-3 xs:h-3 sm:w-3.5 sm:h-3.5 ${card.iconColor}`} />
-                      </div>
-                      <span className="text-[9px] xs:text-[10px] sm:text-[11.5px] font-semibold text-neutral-900 tracking-tight truncate">
-                        {card.badge}
-                      </span>
-                    </div>
-                    <p className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] md:text-[10.5px] text-neutral-600 leading-tight line-clamp-1 sm:line-clamp-2">
-                      {card.desc}
-                    </p>
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 bg-[#FAF9F5] border-2 border-[#111827] flex items-center justify-center flex-none group-hover:bg-[#FEF08A] transition-colors">
+                    {item.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-['Inter'] text-xs sm:text-[13px] font-bold text-[#111827] block truncate group-hover:text-[#1D4ED8] transition-colors">
+                      {item.title}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-neutral-600 block truncate">
+                      {item.meta}
+                    </span>
                   </div>
                 </div>
-              )
-            })}
+              </a>
+            ))}
           </div>
-
-          {/* Center Lego Minifigure (Optimized WebP with Responsive srcSet) */}
-          <div className="relative z-20 w-[235px] xs:w-[275px] sm:w-[375px] md:w-[445px] lg:w-[500px] xl:w-[545px] max-h-full flex items-center justify-center pointer-events-none select-none">
-            <picture className="w-full flex items-center justify-center">
-              <source
-                srcSet="/lego-me-sm.webp 560w, /lego-me.webp 900w"
-                sizes="(max-width: 639px) 275px, (max-width: 1023px) 445px, 545px"
-                type="image/webp"
-              />
-              <img
-                src="/lego-me.png"
-                alt="Lego Minifigure waving with hand wearing Indonesian Batik shirt and ID lanyard"
-                width={900}
-                height={599}
-                className="w-full h-auto max-h-[245px] xs:max-h-[285px] sm:max-h-[390px] md:max-h-[440px] xl:max-h-[475px] object-contain select-none pointer-events-none lego-fade-mask"
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-            {/* Ground Contact Shadow */}
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-44 xs:w-52 sm:w-64 md:w-76 h-3.5 bg-black/[0.06] blur-md rounded-full pointer-events-none" />
-          </div>
-        </div>
-      </motion.div>
-
-      {/* =========================================================================
-          BOTTOM OF HERO: CRAFT DISCIPLINES & MINIMALIST SCROLL BUTTON
-          ========================================================================= */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full pt-2.5 pb-1 border-t border-black/[0.06] flex items-center justify-between gap-4 flex-none">
-        <div className="flex items-center gap-3 sm:gap-5">
-          {/* Mobile Compact Status */}
-          <div className="flex sm:hidden items-center gap-2 text-[11px] font-mono text-neutral-500">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span>Purwakarta, ID</span>
-            <span className="text-neutral-300">•</span>
-            <span>Scroll to explore</span>
-          </div>
-
-          {/* Desktop Craft Disciplines */}
-          <div className="hidden sm:flex items-center gap-4 md:gap-6 opacity-55 hover:opacity-90 transition-opacity duration-300">
-            <span className="text-[11px] font-bold tracking-widest text-[#111111] uppercase font-sans">
-              FRONTEND
-            </span>
-            <span className="w-1 h-1 rounded-full bg-neutral-300" />
-            <span className="text-[11px] font-bold tracking-wider text-[#111111] uppercase font-sans">
-              UI/UX DESIGN
-            </span>
-            <span className="w-1 h-1 rounded-full bg-neutral-300" />
-            <span className="text-[11px] font-semibold tracking-widest text-[#111111] uppercase font-mono">
-              LEADERSHIP
-            </span>
-            <span className="w-1 h-1 rounded-full bg-neutral-300" />
-            <span className="text-[11px] font-bold tracking-tight text-[#111111] font-serif italic">
-              Purwakarta, ID
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setIsOrbitPaused((prev) => !prev)}
-            aria-pressed={isOrbitPaused}
-            aria-label={isOrbitPaused ? 'Lanjutkan animasi orbit' : 'Jeda animasi orbit'}
-            title={isOrbitPaused ? 'Lanjutkan animasi' : 'Jeda animasi'}
-            className="flex items-center justify-center w-11 h-11 rounded-full border border-black/15 bg-white/80 text-neutral-700 hover:border-[#111111] hover:text-[#111111] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
-          >
-            {isOrbitPaused ? (
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
-
-          <a
-            href="#about"
-            aria-label="Scroll to About Me"
-            className="group flex items-center justify-center w-11 h-11 rounded-full border border-black/15 bg-white/80 transition-all duration-200 hover:border-[#111111] hover:bg-black/[0.04] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
-          >
-            <ChevronDown className="w-4 h-4 text-neutral-700 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 
-const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz0123456789@#$%&*!?'
-const TARGET_TEXT = 'Come In'
-const WELCOME_TEXT = 'Welcome'
+const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%*+='
+const TARGET_TEXT = 'ENTER'
+const WELCOME_TEXT = 'WELCOME'
 const SESSION_KEY = 'rf_mobile_intro_seen'
 
 function getRandomChar() {
@@ -10,7 +10,6 @@ function getRandomChar() {
 }
 
 export default function MobileIntro() {
-  // Mobile Rule: ONLY show once per session if initial width < 768px and user does not prefer reduced motion.
   const [showIntro, setShowIntro] = useState(() => {
     if (typeof window === 'undefined') return false
     if (window.innerWidth >= 768) return false
@@ -46,7 +45,7 @@ export default function MobileIntro() {
     setIsFadingOut(true)
     const hideId = setTimeout(() => {
       setShowIntro(false)
-    }, 320)
+    }, 280)
     timeoutsRef.current.push(hideId)
   }, [])
 
@@ -68,18 +67,14 @@ export default function MobileIntro() {
       return id
     }
 
-    // Phase 1: "Welcome" Fade In (snappy 40ms -> 380ms)
-    addTimeout(() => {
-      setTextOpacity(1)
-    }, 40)
+    addTimeout(() => setTextOpacity(1), 40)
 
-    // Phase 2: Scramble to "Come In" (starts at 380ms, lasts ~540ms)
     addTimeout(() => {
       let tick = 0
-      const totalTicks = 9 // 9 ticks * 60ms = 540ms (lighter on main thread)
+      const totalTicks = 8
 
       intervalRef.current = setInterval(() => {
-        tick++
+        tick += 1
         const lockedCount = Math.min(
           TARGET_TEXT.length,
           Math.floor((tick / (totalTicks - 2)) * TARGET_TEXT.length)
@@ -87,15 +82,8 @@ export default function MobileIntro() {
 
         let result = ''
         for (let i = 0; i < TARGET_TEXT.length; i++) {
-          if (TARGET_TEXT[i] === ' ') {
-            result += ' '
-          } else if (i < lockedCount) {
-            result += TARGET_TEXT[i]
-          } else {
-            result += getRandomChar()
-          }
+          result += i < lockedCount ? TARGET_TEXT[i] : getRandomChar()
         }
-
         setDisplayText(result)
 
         if (tick >= totalTicks) {
@@ -103,17 +91,10 @@ export default function MobileIntro() {
           setDisplayText(TARGET_TEXT)
         }
       }, 60)
-    }, 380)
+    }, 360)
 
-    // Phase 3: Smooth Fade Out at 1050ms
-    addTimeout(() => {
-      setIsFadingOut(true)
-    }, 1050)
-
-    // Phase 4: Unmount completely at 1400ms
-    addTimeout(() => {
-      setShowIntro(false)
-    }, 1400)
+    addTimeout(() => setIsFadingOut(true), 980)
+    addTimeout(() => setShowIntro(false), 1280)
 
     return () => {
       document.body.style.overflow = originalOverflow
@@ -130,35 +111,26 @@ export default function MobileIntro() {
       role="status"
       aria-live="polite"
       onClick={dismissIntro}
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#F9F9F9] transition-opacity duration-350 ease-out select-none cursor-pointer ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#FAF9F5] transition-opacity duration-300 ease-out select-none cursor-pointer ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
     >
       <div className="flex flex-col items-center justify-center text-center px-6">
-        <div className="flex items-center gap-1.5 mb-5 opacity-45">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#111111] animate-pulse" />
-          <span className="font-mono text-[10px] tracking-widest text-[#111111] uppercase">
-            Initializing
-          </span>
+        <div className="flex items-center gap-2 mb-4">
+          <span className="w-2.5 h-2.5 bg-[#1D4ED8]" aria-hidden="true" />
+          <span className="font-pixel text-[10px] text-neutral-600">LOADING WORLD</span>
         </div>
 
         <div
           style={{ opacity: textOpacity }}
-          className="transition-opacity duration-250 min-w-[180px] flex items-center justify-center"
+          className="transition-opacity duration-200 min-w-[180px] flex items-center justify-center px-5 py-2.5 bg-[#111827] text-white border-2 border-[#111827] shadow-[4px_4px_0px_#1D4ED8]"
         >
-          <span className="font-mono text-2xl sm:text-3xl font-semibold tracking-[0.18em] text-[#111111] uppercase">
-            {displayText}
-          </span>
+          <span className="font-pixel text-xl tracking-widest uppercase">{displayText}</span>
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2">
-          <span className="font-['Inter'] text-[11px] font-medium tracking-wider text-[#111111]/40">
-            Razief F. Afkar
-          </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-widest text-neutral-400">
-            Tap anywhere to enter
-          </span>
-        </div>
+        <span className="font-mono text-[10px] text-neutral-500 mt-5">
+          Razief Afkar Rusli · Ketuk layar untuk masuk
+        </span>
       </div>
     </div>
   )

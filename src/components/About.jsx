@@ -1,29 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
-  MousePointer2,
-  Sparkles,
-  Award,
-  Target,
-  Heart,
-  Compass,
-  Type,
-  Square,
-  StickyNote,
-  PenTool,
-  MessageSquare,
   ChevronLeft,
   ChevronRight,
   Music,
   Play,
   Pause,
-  Flame,
-  ShieldAlert,
-  Layers,
-  Crown,
-  Pin,
   Check,
   X,
+  ShieldAlert,
   AlertCircle,
   CheckCircle2,
   Camera,
@@ -36,7 +21,7 @@ const PHOTOS = [
     fallback: '/profile-batik.jpg',
     width: 800,
     height: 533,
-    alt: 'Razief F. Afkar - Formal Batik Leadership',
+    alt: 'Razief Afkar Rusli dalam balutan batik formal kepemimpinan',
     role: 'Young Leader & Strategic Thinker',
     subtitle: 'Formal Leadership & Character',
     tag: 'Leadership',
@@ -47,10 +32,10 @@ const PHOTOS = [
     fallback: '/profile-party.jpg',
     width: 800,
     height: 854,
-    alt: 'Razief F. Afkar - Playful Birthday & OSIS Spirit',
+    alt: 'Razief Afkar Rusli dalam momen perayaan tim OSIS',
     role: 'Playful by Nature & Team Spirit',
     subtitle: 'Celebrating Milestones & Having Fun',
-    tag: 'Playful Mind',
+    tag: 'Playful',
   },
   {
     id: 'school',
@@ -58,10 +43,10 @@ const PHOTOS = [
     fallback: '/profile-school.jpg',
     width: 575,
     height: 1024,
-    alt: 'Razief F. Afkar - SMKN 2 Purwakarta Campus Life',
+    alt: 'Razief Afkar Rusli di lingkungan SMKN 2 Purwakarta',
     role: 'SMKN 2 Purwakarta Journey',
-    subtitle: 'Exploring Tech & Lifelong Learning',
-    tag: 'Tech Student',
+    subtitle: 'Rekayasa Perangkat Lunak',
+    tag: 'RPL Tech',
   },
   {
     id: 'sporty',
@@ -69,65 +54,126 @@ const PHOTOS = [
     fallback: '/profile-sporty.jpg',
     width: 768,
     height: 1024,
-    alt: 'Razief F. Afkar - Event Management & Action',
+    alt: 'Razief Afkar Rusli saat koordinasi lapangan dan acara',
     role: 'Event Master & Action-Oriented',
     subtitle: 'Field Operations & High Energy',
-    tag: 'Action Drive',
+    tag: 'Field Ops',
   },
 ]
 
-const LOCKED_TOOLS = [
-  { id: 'type', name: 'Text', icon: Type },
-  { id: 'sticky', name: 'Sticky Note', icon: StickyNote },
-  { id: 'square', name: 'Shapes', icon: Square },
-  { id: 'pen', name: 'Pen & Draw', icon: PenTool },
-  { id: 'comment', name: 'Comments', icon: MessageSquare },
+const CORE_STACK = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Flutter',
+  'Laravel',
+  'Python',
+  'Raspberry Pi',
+  'Linux',
 ]
 
+const ORGANIZATIONS = [
+  { name: 'PASUSJA', desc: 'Pasukan Khusus & Koordinator Taruna', color: '#E0532C' },
+  { name: 'OSIS', desc: 'Sekretaris Umum OSIS SMKN 2 Purwakarta', color: '#1D4ED8' },
+  { name: 'X-TIK', desc: 'Komunitas Teknologi & IT', color: '#0284C7' },
+  { name: 'Garuda Penegak', desc: 'Ketua Pramuka Garuda Penegak 2026', color: '#15803D' },
+]
+
+// Original handcrafted pixel-art Raspberry Pi board with blinking status LED
+function PixelRaspberryPiArt() {
+  return (
+    <svg
+      viewBox="0 0 64 42"
+      className="w-full max-w-[210px] h-auto pixelated select-none"
+      aria-hidden="true"
+    >
+      {/* PCB drop shadow */}
+      <rect x="4" y="5" width="54" height="34" fill="#0F172A" />
+      {/* Classic Raspberry Pi green board */}
+      <rect x="2" y="3" width="54" height="34" fill="#15803D" />
+      <rect x="3" y="4" width="52" height="2" fill="#22C55E" />
+      <rect x="3" y="35" width="52" height="1" fill="#14532D" />
+
+      {/* 4 Mounting holes */}
+      <rect x="4" y="5" width="3" height="3" fill="#FACC15" />
+      <rect x="5" y="6" width="1" height="1" fill="#0F172A" />
+      <rect x="40" y="5" width="3" height="3" fill="#FACC15" />
+      <rect x="41" y="6" width="1" height="1" fill="#0F172A" />
+      <rect x="4" y="32" width="3" height="3" fill="#FACC15" />
+      <rect x="5" y="33" width="1" height="1" fill="#0F172A" />
+      <rect x="40" y="32" width="3" height="3" fill="#FACC15" />
+      <rect x="41" y="33" width="1" height="1" fill="#0F172A" />
+
+      {/* 40-Pin Gold GPIO Header */}
+      <rect x="10" y="5" width="28" height="4" fill="#111827" />
+      {Array.from({ length: 13 }).map((_, idx) => (
+        <g key={idx}>
+          <rect x={11 + idx * 2} y="6" width="1" height="1" fill="#FBBF24" />
+          <rect x={11 + idx * 2} y="8" width="1" height="1" fill="#FDE047" />
+        </g>
+      ))}
+
+      {/* Broadcom Silver SoC CPU */}
+      <rect x="17" y="15" width="13" height="13" fill="#94A3B8" />
+      <rect x="18" y="16" width="11" height="11" fill="#CBD5E1" />
+      <rect x="20" y="18" width="7" height="7" fill="#64748B" />
+      <rect x="21" y="19" width="2" height="2" fill="#E2E8F0" />
+
+      {/* RAM chip */}
+      <rect x="33" y="17" width="7" height="9" fill="#1E293B" />
+      <rect x="34" y="18" width="5" height="2" fill="#334155" />
+
+      {/* Ethernet & Dual USB Metallic Ports on Right Edge */}
+      <rect x="48" y="6" width="11" height="9" fill="#CBD5E1" />
+      <rect x="49" y="7" width="9" height="7" fill="#94A3B8" />
+      <rect x="56" y="8" width="2" height="2" fill="#FACC15" />
+      <rect x="56" y="11" width="2" height="2" fill="#4ADE80" />
+
+      <rect x="49" y="17" width="10" height="7" fill="#E2E8F0" />
+      <rect x="50" y="18" width="8" height="5" fill="#1D4ED8" />
+      <rect x="49" y="26" width="10" height="7" fill="#E2E8F0" />
+      <rect x="50" y="27" width="8" height="5" fill="#334155" />
+
+      {/* USB-C Power + Micro HDMI along bottom */}
+      <rect x="10" y="34" width="6" height="4" fill="#94A3B8" />
+      <rect x="20" y="34" width="5" height="4" fill="#CBD5E1" />
+      <rect x="28" y="34" width="5" height="4" fill="#CBD5E1" />
+
+      {/* PCB traces */}
+      <rect x="9" y="14" width="6" height="1" fill="#22C55E" />
+      <rect x="9" y="14" width="1" height="12" fill="#22C55E" />
+      <rect x="10" y="26" width="5" height="1" fill="#22C55E" />
+
+      {/* Status LEDs: Red PWR + Blinking Green ACT */}
+      <rect x="5" y="23" width="2" height="2" fill="#EF4444" />
+      <rect x="5" y="27" width="2" height="2" fill="#4ADE80" className="animate-led-blink" />
+    </svg>
+  )
+}
+
 export default function About() {
-  const aboutRef = useRef(null)
-  const toolTimerRef = useRef(null)
   const noTimerRef = useRef(null)
   const touchStartXRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
-  // STATE 1: Floating Miro Toolbar visibility via IntersectionObserver (zero scroll overhead)
-  const [isAboutVisible, setIsAboutVisible] = useState(false)
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0)
+  const [retroFilter, setRetroFilter] = useState(false)
+  const [isPlayingMusic, setIsPlayingMusic] = useState(false)
+  const [flippedChallenge1, setFlippedChallenge1] = useState(false)
+  const [flippedChallenge2, setFlippedChallenge2] = useState(false)
+  const [hasVotedYes, setHasVotedYes] = useState(false)
+  const [noError, setNoError] = useState(false)
 
-  useEffect(() => {
-    const el = aboutRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
+  const currentPhoto = PHOTOS[activePhotoIndex]
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsAboutVisible(entry.isIntersecting)
-      },
-      { threshold: 0.12, rootMargin: '-80px 0px -80px 0px' }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  // Cleanup active timers on unmount
   useEffect(() => {
     return () => {
-      if (toolTimerRef.current) clearTimeout(toolTimerRef.current)
       if (noTimerRef.current) clearTimeout(noTimerRef.current)
     }
   }, [])
 
-  // STATE 2: 4-Photo Interactive Carousel with Swipe Support
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0)
-  const currentPhoto = PHOTOS[activePhotoIndex]
-
-  const nextPhoto = () => {
-    setActivePhotoIndex((prev) => (prev + 1) % PHOTOS.length)
-  }
-
-  const prevPhoto = () => {
-    setActivePhotoIndex((prev) => (prev - 1 + PHOTOS.length) % PHOTOS.length)
-  }
+  const nextPhoto = () => setActivePhotoIndex((prev) => (prev + 1) % PHOTOS.length)
+  const prevPhoto = () => setActivePhotoIndex((prev) => (prev - 1 + PHOTOS.length) % PHOTOS.length)
 
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches[0].clientX
@@ -143,831 +189,446 @@ export default function About() {
     }
   }
 
-  // STATE 3: Left Toolbar Interactivity & Error Shake
-  const [activeTool, setActiveTool] = useState('cursor')
-  const [errorTool, setErrorTool] = useState(null)
-  const [errorTooltip, setErrorTooltip] = useState('')
-
-  const handleToolClick = (toolId, toolName) => {
-    if (toolTimerRef.current) clearTimeout(toolTimerRef.current)
-
-    if (toolId === 'cursor') {
-      setActiveTool('cursor')
-      setErrorTool(null)
-      setErrorTooltip('')
-      return
-    }
-
-    setErrorTool(toolId)
-    setErrorTooltip(`Tool "${toolName}" is locked, try again!`)
-
-    toolTimerRef.current = setTimeout(() => {
-      setErrorTool(null)
-      setErrorTooltip('')
-    }, 1500)
-  }
-
-  // STATE 4: Music Player Simulation & Flip Cards
-  const [isPlayingMusic, setIsPlayingMusic] = useState(false)
-  const [flippedChallenge1, setFlippedChallenge1] = useState(false)
-  const [flippedChallenge2, setFlippedChallenge2] = useState(false)
-
-  // STATE 5: "Is He Attractive??" Comedy Poll
-  const [yesVotes, setYesVotes] = useState(1428)
-  const [hasVotedYes, setHasVotedYes] = useState(false)
-  const [noError, setNoError] = useState(false)
-
-  const handleVoteYes = () => {
-    if (!hasVotedYes) {
-      setYesVotes((prev) => prev + 1)
-      setHasVotedYes(true)
-    }
-  }
-
   const handleVoteNo = () => {
     if (noTimerRef.current) clearTimeout(noTimerRef.current)
     setNoError(true)
-    noTimerRef.current = setTimeout(() => {
-      setNoError(false)
-    }, 1500)
+    noTimerRef.current = setTimeout(() => setNoError(false), 1600)
   }
 
   return (
     <section
       id="about"
-      ref={aboutRef}
-      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#F9F9F9] text-[#111111] overflow-x-clip"
+      aria-labelledby="about-heading"
+      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full py-16 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-20 bg-[#F3F1E8] text-[#111827] overflow-x-clip border-b-2 border-[#111827]/12"
     >
-      {/* Miro Dot Grid Background Canvas */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.28]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.15) 1.2px, transparent 0)',
-          backgroundSize: '28px 28px',
-        }}
-      />
-
-      {/* FLOATING MIRO TOOLBAR (Left Edge, XL+ Desktop Only) */}
-      <div
-        aria-label="Miro Board Toolbar"
-        className={`hidden 2xl:flex fixed left-5 top-1/2 -translate-y-1/2 flex-col items-center gap-2 p-2 rounded-2xl bg-white/95 backdrop-blur-md border border-black/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.08)] z-30 transition-all duration-500 ease-out ${
-          isAboutVisible
-            ? 'translate-x-0 opacity-100 pointer-events-auto'
-            : '-translate-x-32 opacity-0 pointer-events-none'
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => handleToolClick('cursor', 'Select')}
-          title="Select Tool (Active)"
-          aria-pressed={activeTool === 'cursor'}
-          className={`relative group w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-            activeTool === 'cursor'
-              ? 'bg-[#111111] text-white shadow-sm'
-              : 'hover:bg-neutral-100 text-neutral-600'
-          }`}
-        >
-          <MousePointer2 className="w-4 h-4 fill-current" />
-          <span className="sr-only">Select tool</span>
-        </button>
-
-        {LOCKED_TOOLS.map((tool) => {
-          const Icon = tool.icon
-          const isError = errorTool === tool.id
-
-          return (
-            <div key={tool.id} className="relative">
-              <button
-                type="button"
-                onClick={() => handleToolClick(tool.id, tool.name)}
-                title={tool.name}
-                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                  isError
-                    ? 'bg-rose-500 text-white shadow-md shadow-rose-500/30 animate-shake-error border border-rose-600'
-                    : 'hover:bg-neutral-100 text-neutral-600'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span className="sr-only">{tool.name}</span>
-              </button>
-
-              {isError && (
-                <div
-                  role="alert"
-                  className="absolute left-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap px-3 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-mono font-semibold shadow-lg shadow-rose-600/30 flex items-center gap-1.5 pointer-events-none"
-                >
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>{errorTooltip}</span>
-                  <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-rose-600 rotate-45" />
-                </div>
-              )}
-            </div>
-          )
-        })}
-      </div>
-
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* 1. SECTION HEADER */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 md:mb-18">
-          <div className="relative inline-block mb-3">
-            <span
-              aria-hidden="true"
-              className="absolute -inset-x-3 sm:-inset-x-4 inset-y-1 bg-[#FDE047]/65 -rotate-1 rounded-sm -z-10"
-              style={{
-                clipPath: 'polygon(0% 12%, 100% 2%, 98% 92%, 2% 98%)',
-              }}
-            />
-            <h2 className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-[#111111] px-2">
-              My Persona Map
+        {/* Clean Editorial Header (Zero eyebrow AI-slop pill) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-[#111827]/12 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <h2
+              id="about-heading"
+              className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[#111827] leading-[1.08]"
+            >
+              Studio &amp; Persona
             </h2>
+            <p className="font-['Inter'] text-sm sm:text-base text-neutral-700 mt-2.5 leading-relaxed">
+              Potret singkat keseharian saya di meja kerja: dari membangun aplikasi full-stack dan
+              mengoprek Raspberry Pi hingga memimpin organisasi siswa di Purwakarta.
+            </p>
           </div>
-
-          <p className="font-['Inter'] text-sm sm:text-base md:text-lg text-neutral-600 font-normal leading-relaxed text-balance">
-            A visual breakdown of who I am, what I do, and what drives me.
-          </p>
+          <span className="font-pixel text-[11px] text-[#1D4ED8] bg-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] px-3 py-1.5 self-start md:self-auto">
+            PURWAKARTA · ID
+          </span>
         </div>
 
-        {/* PERSONA BOARD CANVAS */}
+        {/* ASYMMETRIC RETRO PIXEL WORKBENCH */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.85, y: 24 }}
+          initial={prefersReducedMotion ? false : { opacity: 0.85, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-3xl bg-white/85 border border-black/[0.07] p-4 xs:p-5 sm:p-7 lg:p-10 shadow-[0_12px_45px_rgba(0,0,0,0.03)]"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start"
         >
-          {/* Collaborator Cursors with Miro Tags (Desktop Only, safely positioned) */}
-          <div
-            aria-hidden="true"
-            className="hidden md:flex absolute -top-3.5 left-1/4 items-center gap-1.5 pointer-events-none select-none z-30"
-          >
-            <MousePointer2 className="w-4 h-4 fill-[#111111] text-[#111111] drop-shadow-sm -rotate-45" />
-            <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#111111] text-white shadow-md">
-              Razief
-            </span>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="hidden lg:flex absolute -top-3.5 right-1/4 items-center gap-1.5 pointer-events-none select-none z-30"
-          >
-            <MousePointer2 className="w-4 h-4 fill-[#0284C7] text-[#0284C7] drop-shadow-sm -rotate-45" />
-            <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#0284C7] text-white shadow-md">
-              Strategist
-            </span>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="hidden xl:flex absolute bottom-20 right-10 items-center gap-1.5 pointer-events-none select-none z-30"
-          >
-            <MousePointer2 className="w-4 h-4 fill-[#10B981] text-[#10B981] drop-shadow-sm -rotate-45" />
-            <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#10B981] text-white shadow-md">
-              Explorer
-            </span>
-          </div>
-
-          {/* MAIN GRID */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-start">
-            {/* COLUMN LEFT (5 Cols) */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              {/* Photo Frame Card with Swipeable Viewfinder Carousel */}
-              <div className="group relative rounded-3xl bg-white p-3.5 sm:p-5 border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)]">
-                <div className="flex items-center justify-between mb-3 px-1">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-6 h-6 rounded-md bg-neutral-900 text-white flex items-center justify-center shadow-xs flex-none">
-                      <Crown className="w-3.5 h-3.5 text-amber-400" />
-                    </div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-800 truncate">
-                      Razief F. Afkar
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 border border-black/[0.05] flex-none">
-                    {activePhotoIndex + 1} / {PHOTOS.length}
+          {/* LEFT COLUMN (5 Cols): Retro Pixel Camera Viewfinder + Bio */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="pixel-card bg-white p-3.5 sm:p-5">
+              {/* Camera Top HUD */}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 bg-[#E0532C] flex-none" aria-hidden="true" />
+                  <span className="font-pixel text-[10.5px] text-[#111827] truncate">
+                    CAM 0{activePhotoIndex + 1} / 0{PHOTOS.length}
                   </span>
                 </div>
 
-                {/* Main Photo Viewfinder Container (Touch Swipe + Non-nested Buttons) */}
-                <div
-                  className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden bg-neutral-900 shadow-inner select-none"
-                  onTouchStart={handleTouchStart}
-                  onTouchEnd={handleTouchEnd}
+                <button
+                  type="button"
+                  onClick={() => setRetroFilter((prev) => !prev)}
+                  aria-pressed={retroFilter}
+                  className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 border-2 border-[#111827] font-pixel text-[9.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                    retroFilter
+                      ? 'bg-[#1D4ED8] text-white'
+                      : 'bg-[#FAF9F5] text-[#111827] hover:bg-[#FEF08A]'
+                  }`}
                 >
-                  {/* Crossfading Image Stack */}
-                  {PHOTOS.map((p, idx) => (
-                    <div
-                      key={p.id}
-                      className={`absolute inset-0 transition-all duration-500 ease-out ${
-                        idx === activePhotoIndex
-                          ? 'opacity-100 scale-100'
-                          : 'opacity-0 scale-95 pointer-events-none'
-                      }`}
-                    >
-                      <picture>
-                        <source srcSet={p.src} type="image/webp" />
-                        <img
-                          src={p.fallback}
-                          alt={p.alt}
-                          width={p.width}
-                          height={p.height}
-                          className="object-cover w-full h-full rounded-2xl"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </picture>
-                    </div>
-                  ))}
-
-                  {/* Viewfinder Decorative Framing Overlays */}
-                  <div aria-hidden="true" className="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-white/60 pointer-events-none" />
-                  <div aria-hidden="true" className="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-white/60 pointer-events-none" />
-                  <div aria-hidden="true" className="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-white/60 pointer-events-none" />
-                  <div aria-hidden="true" className="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-white/60 pointer-events-none" />
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-3.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-black/50 text-[9.5px] font-mono text-white/95 border border-white/15 flex items-center gap-1.5 pointer-events-none whitespace-nowrap"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-                    <span>REC • FOCUS 4K</span>
-                  </div>
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none rounded-2xl"
-                  />
-
-                  {/* Bottom Role Badge & Interactive Dots */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 flex flex-col items-center text-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/95 text-[#111111] text-[11.5px] sm:text-[13px] font-semibold tracking-tight shadow-[0_8px_20px_rgba(0,0,0,0.25)] border border-white/60 pointer-events-none">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500 flex-none" />
-                      <span>{currentPhoto.role}</span>
-                    </span>
-                    <span className="text-[10.5px] sm:text-[11px] font-mono text-white/95 drop-shadow-md pointer-events-none">
-                      {currentPhoto.subtitle}
-                    </span>
-
-                    <div className="flex items-center gap-1.5 mt-1" role="tablist" aria-label="Pilih foto">
-                      {PHOTOS.map((p, i) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={i === activePhotoIndex}
-                          aria-label={`Lihat foto ${p.tag}`}
-                          onClick={() => setActivePhotoIndex(i)}
-                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                            i === activePhotoIndex
-                              ? 'w-6 bg-white shadow-sm'
-                              : 'w-2 bg-white/45 hover:bg-white/75'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Navigation Arrows */}
-                  <button
-                    type="button"
-                    onClick={prevPhoto}
-                    aria-label="Foto sebelumnya"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-neutral-900 flex items-center justify-center shadow-md transition-transform hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={nextPhoto}
-                    aria-label="Foto berikutnya"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-neutral-900 flex items-center justify-center shadow-md transition-transform hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* 4 Photo Tag Buttons: 2x2 Grid on Mobile (never squished on 320px), 4 cols on sm+ */}
-                <div className="mt-4 pt-3 border-t border-black/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {PHOTOS.map((p, idx) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setActivePhotoIndex(idx)}
-                      aria-pressed={idx === activePhotoIndex}
-                      className={`flex items-center justify-center py-2 px-2 rounded-xl transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                        idx === activePhotoIndex
-                          ? 'bg-neutral-900 text-white shadow-sm font-semibold'
-                          : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-600'
-                      }`}
-                    >
-                      <span className="text-[10px] font-mono uppercase tracking-wider truncate">
-                        {p.tag}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                  <Camera className="w-3 h-3" aria-hidden="true" />
+                  <span>{retroFilter ? 'RETRO ON' : 'FILM MODE'}</span>
+                </button>
               </div>
 
-              {/* CARD A: Brief Description (Yellow Sticky Note) */}
-              <div className="relative group transition-all duration-300 hover:z-30">
-                <div className="relative rounded-2xl p-5 sm:p-6 bg-[#FEF08A] text-[#111111] border border-yellow-300/80 shadow-[0_10px_25px_rgba(234,179,8,0.18)] sm:-rotate-1 transition-all duration-300 ease-out group-hover:rotate-0 group-hover:scale-[1.01] group-hover:shadow-[0_16px_35px_rgba(234,179,8,0.28)]">
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-10 h-3.5 bg-yellow-200/90 border border-yellow-300/60 rounded-sm rotate-2 shadow-sm pointer-events-none"
-                  />
-
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-yellow-900/75">
-                      Brief Description
-                    </span>
-                    <div className="w-5 h-5 rounded-md bg-yellow-400/30 flex items-center justify-center text-yellow-900 border border-yellow-400/40">
-                      <Pin className="w-3 h-3 text-yellow-900" />
-                    </div>
-                  </div>
-
-                  <p className="font-['Inter'] text-sm sm:text-[14.5px] leading-relaxed text-neutral-900 font-normal">
-                    Razief Afkar Rusli, pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 2 Purwakarta
-                    dan Application Developer Intern (PKL) di Diskominfo Purwakarta. Membangun
-                    aplikasi web dan mobile lintas platform.
-                  </p>
-                </div>
-              </div>
-
-              {/* FLOATING POLAROID: Accessible Button */}
-              <button
-                type="button"
-                onClick={nextPhoto}
-                title="Klik untuk ganti foto"
-                className="relative w-full text-left rounded-2xl p-3 bg-white border border-black/10 shadow-[0_10px_25px_rgba(0,0,0,0.06)] sm:rotate-1 transition-all duration-300 hover:rotate-0 hover:scale-[1.02] hover:shadow-xl group/snap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+              {/* Viewfinder Viewport */}
+              <div
+                className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] border-2 border-[#111827] overflow-hidden bg-[#111827] select-none"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-4 bg-amber-200/80 border border-amber-300/60 rounded-sm -rotate-2 shadow-sm pointer-events-none"
-                />
-
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-neutral-100 flex-none shadow-sm">
+                {PHOTOS.map((p, idx) => (
+                  <div
+                    key={p.id}
+                    className={`absolute inset-0 transition-opacity duration-300 ${
+                      idx === activePhotoIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    }`}
+                  >
                     <picture>
-                      <source srcSet="/profile-party.webp" type="image/webp" />
+                      <source srcSet={p.src} type="image/webp" />
                       <img
-                        src="/profile-party.jpg"
-                        alt="Behind the scenes party hat"
-                        width={64}
-                        height={64}
+                        src={p.fallback}
+                        alt={p.alt}
+                        width={p.width}
+                        height={p.height}
+                        className={`object-cover w-full h-full transition-all duration-300 ${
+                          retroFilter ? 'sepia-[0.28] contrast-125 saturate-90' : ''
+                        }`}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover group-hover/snap:scale-110 transition-transform duration-300"
                       />
                     </picture>
                   </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <div className="w-4 h-4 rounded bg-neutral-100 flex items-center justify-center flex-none">
-                        <Camera className="w-2.5 h-2.5 text-neutral-700" />
-                      </div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 font-semibold truncate">
-                        Snapshot • 9-to-5 Fun
-                      </span>
-                    </div>
-                    <p className="font-serif italic text-xs text-neutral-800 leading-snug">
-                      &ldquo;Work hard, lead with passion, and never forget to have fun.&rdquo;
-                    </p>
-                  </div>
+                ))}
+
+                {/* Crisp Pixel Corner Viewfinder Brackets */}
+                <div aria-hidden="true" className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-white/85 pointer-events-none" />
+                <div aria-hidden="true" className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-white/85 pointer-events-none" />
+                <div aria-hidden="true" className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-white/85 pointer-events-none" />
+                <div aria-hidden="true" className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-white/85 pointer-events-none" />
+
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"
+                />
+
+                {/* Caption Strip */}
+                <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-col items-start gap-1">
+                  <span className="inline-block px-2.5 py-1 bg-[#FAF9F5] border-2 border-[#111827] text-[#111827] text-xs font-bold leading-snug">
+                    {currentPhoto.role}
+                  </span>
+                  <span className="font-mono text-[11px] text-white/95 drop-shadow-sm">
+                    {currentPhoto.subtitle}
+                  </span>
                 </div>
-              </button>
+
+                {/* Prev / Next Shutter Buttons (44px tap targets) */}
+                <button
+                  type="button"
+                  onClick={prevPhoto}
+                  aria-label="Foto sebelumnya"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-[#FAF9F5]/95 hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={nextPhoto}
+                  aria-label="Foto berikutnya"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-[#FAF9F5]/95 hover:bg-[#FEF08A] border-2 border-[#111827] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* 4 Photo Selector Tabs */}
+              <div className="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Pilih foto profil">
+                {PHOTOS.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activePhotoIndex}
+                    onClick={() => setActivePhotoIndex(idx)}
+                    className={`min-h-[40px] px-2 py-1.5 border-2 font-pixel text-[9.5px] transition-colors truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      idx === activePhotoIndex
+                        ? 'bg-[#111827] text-white border-[#111827]'
+                        : 'bg-[#FAF9F5] text-neutral-700 border-[#111827]/25 hover:border-[#111827]'
+                    }`}
+                  >
+                    {p.tag}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* COLUMN RIGHT (7 Cols) */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              {/* Top Row: CARD B + CARD E */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-stretch">
-                {/* CARD B: My Main Goal */}
-                <div className="relative group transition-all duration-300 hover:z-30">
-                  <div className="h-full flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-white text-[#111111] border border-black/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.06)] sm:rotate-1 transition-all duration-300 ease-out group-hover:rotate-0 group-hover:scale-[1.01] group-hover:shadow-[0_18px_36px_rgba(0,0,0,0.1)]">
-                    <div
-                      aria-hidden="true"
-                      className="absolute -top-2.5 left-8 w-9 h-3.5 bg-neutral-200/80 border border-neutral-300/60 rounded-sm -rotate-3 shadow-sm pointer-events-none"
-                    />
-
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-md bg-neutral-100 flex items-center justify-center text-neutral-800 border border-black/[0.06]">
-                            <Target className="w-3 h-3 text-neutral-800" />
-                          </div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-500">
-                            My Main Goal
-                          </span>
-                        </div>
-                        <span className="w-2 h-2 rounded-full bg-red-400" />
-                      </div>
-
-                      <p className="font-['Inter'] text-sm sm:text-[14px] leading-relaxed text-neutral-800 font-normal">
-                        Membangun sistem organisasi yang lebih baik dan menciptakan dampak nyata
-                        melalui kepemimpinan yang bertanggung jawab.
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-black/[0.05] flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                      <span>Vision</span>
-                      <span>Impact-Driven</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* CARD E: Current Focus */}
-                <div className="relative group transition-all duration-300 hover:z-30">
-                  <div className="h-full flex flex-col justify-between rounded-2xl p-5 sm:p-6 bg-[#DBEAFE] text-[#111111] border border-blue-300/80 shadow-[0_10px_25px_rgba(59,130,246,0.15)] sm:-rotate-1 transition-all duration-300 ease-out group-hover:rotate-0 group-hover:scale-[1.01] group-hover:shadow-[0_18px_36px_rgba(59,130,246,0.25)]">
-                    <div
-                      aria-hidden="true"
-                      className="absolute -top-2.5 right-8 w-9 h-3.5 bg-blue-200/90 border border-blue-300/70 rounded-sm rotate-2 shadow-sm pointer-events-none"
-                    />
-
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-md bg-blue-200/60 flex items-center justify-center text-blue-800 border border-blue-300/60">
-                            <Compass className="w-3 h-3 text-blue-700" />
-                          </div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-900/75">
-                            Current Focus
-                          </span>
-                        </div>
-                        <div className="w-5 h-5 rounded-md bg-blue-200/50 flex items-center justify-center text-blue-800">
-                          <Sparkles className="w-3 h-3 text-blue-700" />
-                        </div>
-                      </div>
-
-                      <p className="font-['Inter'] text-sm sm:text-[14px] leading-relaxed text-blue-950 font-normal">
-                        Mengasah pemikiran kritis, memperluas wawasan akademik, dan mengembangkan
-                        potensi dalam bidang teknologi.
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-blue-300/50 flex items-center justify-between text-[11px] font-mono text-blue-800/70">
-                      <span>Gains &amp; Growth</span>
-                      <span>Continuous</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Middle Row: CARD C (Personality) + CARD D (Interests) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-stretch">
-                {/* CARD C: Personality */}
-                <div className="relative group transition-all duration-300 hover:z-30">
-                  <div className="h-full rounded-2xl p-5 sm:p-6 bg-[#F3E8FF] border border-purple-300/80 shadow-[0_10px_25px_rgba(168,85,247,0.15)] sm:rotate-1 transition-all duration-300 ease-out group-hover:rotate-0 group-hover:scale-[1.01] group-hover:shadow-[0_18px_36px_rgba(168,85,247,0.25)] flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-md bg-purple-200/60 flex items-center justify-center text-purple-800 border border-purple-300/60">
-                            <Heart className="w-3 h-3 text-purple-700" />
-                          </div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-900/75">
-                            Personality
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/75 text-purple-800 border border-purple-200">
-                          4 Traits
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2.5">
-                        {[
-                          { trait: 'Outgoing', rot: '-rotate-2', bg: 'bg-white text-purple-950 shadow-sm' },
-                          { trait: 'Caring', rot: 'rotate-1', bg: 'bg-white/95 text-purple-900 shadow-sm' },
-                          { trait: 'Strategic', rot: 'rotate-2', bg: 'bg-white text-purple-950 shadow-sm' },
-                          { trait: 'Disciplined', rot: '-rotate-1', bg: 'bg-white/95 text-purple-900 shadow-sm' },
-                        ].map((item) => (
-                          <div
-                            key={item.trait}
-                            className={`p-2.5 rounded-xl border border-purple-200/70 text-center font-['Inter'] text-xs sm:text-sm font-semibold transition-transform duration-200 hover:rotate-0 hover:scale-105 cursor-default ${item.rot} ${item.bg}`}
-                          >
-                            <span>{item.trait}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <p className="mt-4 pt-3 border-t border-purple-200/60 text-[11px] font-mono text-purple-800/75 flex items-center justify-between">
-                      <span>Character Core</span>
-                      <span>Balanced</span>
-                    </p>
-                  </div>
-                </div>
-
-                {/* CARD D: Interests */}
-                <div className="relative group transition-all duration-300 hover:z-30">
-                  <div className="h-full rounded-2xl p-5 sm:p-6 bg-[#DCFCE7] border border-green-300/80 shadow-[0_10px_25px_rgba(34,197,94,0.15)] sm:-rotate-1 transition-all duration-300 ease-out group-hover:rotate-0 group-hover:scale-[1.01] group-hover:shadow-[0_18px_36px_rgba(34,197,94,0.25)] flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-3.5">
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded-md bg-emerald-200/60 flex items-center justify-center text-emerald-800 border border-emerald-300/60">
-                            <Sparkles className="w-3 h-3 text-emerald-700" />
-                          </div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-900/75">
-                            Interests
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/75 text-emerald-800 border border-emerald-200">
-                          Passions
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                        {[
-                          { name: 'Leadership', color: 'bg-white text-emerald-950 border-emerald-200 sm:rotate-1' },
-                          { name: 'Technology', color: 'bg-white text-emerald-950 border-emerald-200 sm:-rotate-1' },
-                          { name: 'Public Speaking', color: 'bg-white text-emerald-950 border-emerald-200 sm:rotate-2' },
-                          { name: 'Event Management', color: 'bg-white text-emerald-950 border-emerald-200 sm:-rotate-2' },
-                          { name: 'Personal Development', color: 'bg-white text-emerald-950 border-emerald-200 sm:rotate-1' },
-                        ].map((interest) => (
-                          <span
-                            key={interest.name}
-                            className={`px-3 py-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold shadow-sm transition-transform duration-200 hover:rotate-0 hover:scale-105 font-['Inter'] cursor-default ${interest.color}`}
-                          >
-                            {interest.name}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <p className="mt-4 pt-3 border-t border-emerald-300/50 text-[11px] font-mono text-emerald-800/75 flex items-center justify-between">
-                      <span>Endless Curiosity</span>
-                      <span>Growth</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* APPS & CHALLENGES ROW */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-stretch">
-                {/* 1. APPS & DAILY STACK */}
-                <div className="rounded-2xl p-5 bg-white border border-black/[0.08] shadow-[0_10px_25px_rgba(0,0,0,0.04)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-3.5">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-5 h-5 rounded-md bg-neutral-100 flex items-center justify-center text-neutral-800 border border-black/[0.06]">
-                          <Layers className="w-3 h-3 text-neutral-800" />
-                        </div>
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-600">
-                          Apps &amp; Daily Stack
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono text-neutral-400">Interactive</span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div className="p-3 rounded-xl bg-[#FEF9C3] border border-yellow-300/80 shadow-sm transition-transform hover:scale-[1.03] -rotate-1">
-                        <span className="text-xs font-bold text-yellow-950 font-mono block mb-1">
-                          VS Code
-                        </span>
-                        <p className="text-[10.5px] text-yellow-900/85 leading-tight">
-                          Clean code, modular React &amp; Tailwind.
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#DCFCE7] border border-green-300/80 shadow-sm transition-transform hover:scale-[1.03] rotate-1">
-                        <span className="text-xs font-bold text-emerald-950 font-mono block mb-1">
-                          Figma
-                        </span>
-                        <p className="text-[10.5px] text-emerald-900/85 leading-tight">
-                          Wireframes, design systems &amp; prototypes.
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#E0E7FF] border border-indigo-200 shadow-sm transition-transform hover:scale-[1.03] rotate-1">
-                        <span className="text-xs font-bold text-indigo-950 font-mono block mb-1">
-                          Notion
-                        </span>
-                        <p className="text-[10.5px] text-indigo-900/85 leading-tight">
-                          Organizing meetings, sprints &amp; timelines.
-                        </p>
-                      </div>
-
-                      {/* Accessible Spotify Toggle Button */}
-                      <button
-                        type="button"
-                        onClick={() => setIsPlayingMusic((prev) => !prev)}
-                        aria-pressed={isPlayingMusic}
-                        title="Klik untuk toggle animasi soundtrack"
-                        className={`p-3 rounded-xl border text-left transition-all hover:scale-[1.03] cursor-pointer -rotate-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                          isPlayingMusic
-                            ? 'bg-neutral-900 text-white border-neutral-800 shadow-md'
-                            : 'bg-neutral-100 text-neutral-900 border-neutral-200 hover:bg-neutral-200/70'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold font-mono">Spotify</span>
-                          {isPlayingMusic ? (
-                            <Pause className="w-3 h-3 text-emerald-400" />
-                          ) : (
-                            <Play className="w-3 h-3 text-neutral-600" />
-                          )}
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          {isPlayingMusic ? (
-                            <div className="flex items-end gap-0.5 h-3 flex-none">
-                              <span className="w-1 h-3 bg-emerald-400 rounded-full animate-pulse" />
-                              <span className="w-1 h-2 bg-emerald-400 rounded-full animate-pulse [animation-delay:0.2s]" />
-                              <span className="w-1 h-3.5 bg-emerald-400 rounded-full animate-pulse [animation-delay:0.4s]" />
-                            </div>
-                          ) : (
-                            <Music className="w-2.5 h-2.5 text-neutral-500 flex-none" />
-                          )}
-                          <div className="min-w-0">
-                            <p className="text-[10px] font-semibold leading-tight truncate">
-                              Am I Bothering You?
-                            </p>
-                            <p className="text-[9px] opacity-75 leading-tight truncate">
-                              {isPlayingMusic
-                                ? 'Now Playing • Reality Club'
-                                : 'Reality Club • Click'}
-                            </p>
-                          </div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 pt-2.5 border-t border-black/[0.05] flex items-center justify-between text-[10px] font-mono text-neutral-400">
-                    <span>Toolkit</span>
-                    <span>4 Daily Essentials</span>
-                  </div>
-                </div>
-
-                {/* 2. TURNING CHALLENGES INTO FUEL (Accessible Flip Buttons) */}
-                <div className="rounded-2xl p-5 bg-[#FFEDD5] border border-orange-300/80 shadow-[0_10px_25px_rgba(249,115,22,0.12)] flex flex-col justify-between sm:-rotate-1 transition-all duration-300 hover:rotate-0">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-5 h-5 rounded-md bg-orange-200/60 flex items-center justify-center text-orange-800 border border-orange-300/60">
-                          <Flame className="w-3 h-3 text-orange-600" />
-                        </div>
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-950">
-                          Challenges → Fuel
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/75 text-orange-900 border border-orange-200">
-                        Tap to flip
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setFlippedChallenge1((prev) => !prev)}
-                      aria-expanded={flippedChallenge1}
-                      className="w-full text-left p-3 mb-2.5 rounded-xl bg-white border border-orange-200/90 shadow-sm cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <div className="flex items-center gap-1.5">
-                          {flippedChallenge1 ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-none" />
-                          ) : (
-                            <AlertCircle className="w-3.5 h-3.5 text-orange-500 flex-none" />
-                          )}
-                          <span className="text-[11.5px] font-bold text-neutral-800">
-                            {flippedChallenge1 ? 'The Strategy:' : 'OSIS vs Code?'}
-                          </span>
-                        </div>
-                        <span className="text-[9.5px] font-mono text-orange-700 font-semibold uppercase">
-                          {flippedChallenge1 ? 'Solved' : 'Flip'}
-                        </span>
-                      </div>
-                      <p className="text-[11.5px] text-neutral-600 leading-snug font-['Inter']">
-                        {flippedChallenge1
-                          ? 'Agile time-blocking! 9-to-5 dedicated to school & leadership, evenings for focused coding sprints.'
-                          : 'Bagaimana menyeimbangkan tanggung jawab Sekretaris OSIS dengan konsistensi belajar coding?'}
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setFlippedChallenge2((prev) => !prev)}
-                      aria-expanded={flippedChallenge2}
-                      className="w-full text-left p-3 rounded-xl bg-white border border-orange-200/90 shadow-sm cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <div className="flex items-center gap-1.5">
-                          {flippedChallenge2 ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-none" />
-                          ) : (
-                            <AlertCircle className="w-3.5 h-3.5 text-orange-500 flex-none" />
-                          )}
-                          <span className="text-[11.5px] font-bold text-neutral-800">
-                            {flippedChallenge2 ? 'The Strategy:' : 'Perfectionism?'}
-                          </span>
-                        </div>
-                        <span className="text-[9.5px] font-mono text-orange-700 font-semibold uppercase">
-                          {flippedChallenge2 ? 'Solved' : 'Flip'}
-                        </span>
-                      </div>
-                      <p className="text-[11.5px] text-neutral-600 leading-snug font-['Inter']">
-                        {flippedChallenge2
-                          ? 'Build fast, test with real humans, and polish interactions with editorial care.'
-                          : 'Takut karya belum sempurna sebelum dipublikasikan ke publik?'}
-                      </p>
-                    </button>
-                  </div>
-
-                  <div className="mt-3 pt-2.5 border-t border-orange-300/50 flex items-center justify-between text-[10px] font-mono text-orange-900/75">
-                    <span>Growth Mindset</span>
-                    <span className="font-bold text-orange-800">100% Impact Driven</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* COMEDY POLL: "Is he attractive??" (Safe centered tooltip on small mobile!) */}
-              <div className="rounded-2xl p-4 sm:p-5 bg-white border border-black/[0.08] shadow-[0_10px_25px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row items-center justify-between gap-4 relative">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-100 border border-black/[0.06] flex items-center justify-center text-neutral-800 flex-none">
-                    <Heart className="w-4 h-4 text-rose-500 fill-rose-500/20" />
-                  </div>
-                  <div>
-                    <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-neutral-900">
-                      Is he attractive??
-                    </h3>
-                    <span className="text-xs font-['Inter'] text-neutral-600 block">
-                      Anonymous community poll
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 sm:gap-3 relative">
-                  <button
-                    type="button"
-                    onClick={handleVoteYes}
-                    className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all duration-200 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                      hasVotedYes
-                        ? 'bg-emerald-600 text-white shadow-emerald-600/20'
-                        : 'bg-[#111111] hover:bg-neutral-800 text-white active:scale-95'
-                    }`}
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                    <span>YES! ({yesVotes.toLocaleString()})</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleVoteNo}
-                    className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 ${
-                      noError
-                        ? 'bg-rose-500 text-white border-rose-600 animate-shake-error shadow-md shadow-rose-500/30'
-                        : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border-black/10'
-                    }`}
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>NO</span>
-                  </button>
-
-                  {/* Safe Centered / Right-aligned Comedy Error Tooltip */}
-                  {noError && (
-                    <div
-                      role="alert"
-                      className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 bottom-full mb-2.5 w-max max-w-[min(265px,calc(100vw-3rem))] px-3 py-1.5 rounded-xl bg-rose-600 text-white text-[10.5px] sm:text-[11px] font-mono font-semibold shadow-lg shadow-rose-600/30 flex items-center gap-1.5 z-50 pointer-events-none"
-                    >
-                      <ShieldAlert className="w-3.5 h-3.5 flex-none" />
-                      <span>System Error: Option &apos;NO&apos; is disabled!</span>
-                      <div className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 -bottom-1 w-2 h-2 bg-rose-600 rotate-45" />
-                    </div>
-                  )}
-                </div>
-              </div>
+            {/* Brief Manifesto Note */}
+            <div className="pixel-card bg-[#FEF9C3] p-5">
+              <span className="font-pixel text-[10px] text-[#78350F] block mb-2">
+                RINGKASAN SINGKAT
+              </span>
+              <p className="font-['Inter'] text-sm text-[#111827] leading-relaxed">
+                Pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 2 Purwakarta dan Application
+                Developer Intern (PKL) di Diskominfo Purwakarta. Fokus membangun sistem web, mobile,
+                dan perangkat IoT yang rapi, aman, serta mudah digunakan manusia.
+              </p>
             </div>
           </div>
 
-          {/* 4. ORGANIZATIONS I'VE LED */}
-          <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-black/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-5 h-5 rounded-md bg-neutral-900 text-white flex items-center justify-center flex-none">
-                <Award className="w-3 h-3 text-neutral-100" />
-              </div>
-              <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-neutral-600">
-                Organizations I&apos;ve led:
-              </span>
-            </div>
+          {/* RIGHT COLUMN (7 Cols): Raspberry Pi Pixel Lab + Boombox + Challenges + Poll */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            {/* 1. Original Pixel Raspberry Pi & Hardware Lab Banner */}
+            <div className="pixel-card bg-[#0F172A] text-white p-5 sm:p-7">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                <div className="sm:col-span-7">
+                  <span className="font-pixel text-[10px] text-emerald-300 block mb-2">
+                    FULL-STACK &amp; IOT HARDWARE LAB
+                  </span>
+                  <h3 className="font-['Playfair_Display'] text-2xl sm:text-[1.75rem] font-bold text-white leading-tight">
+                    Kode di layar, eksperimen di Raspberry Pi.
+                  </h3>
+                  <p className="font-['Inter'] text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+                    Selain aplikasi web dan Flutter, saya gemar mengoprek Raspberry Pi untuk proyek
+                    IoT, otomasi Linux, jaringan lokal, serta menerapkan keamanan aplikasi secara
+                    disiplin.
+                  </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              {[
-                { name: 'PASUSJA', desc: 'Pasukan Khusus' },
-                { name: 'OSIS', desc: 'Organisasi Siswa Intra Sekolah' },
-                { name: 'X-TIK', desc: 'Komunitas Teknologi & IT' },
-                { name: 'Garuda Penegak', desc: 'Kepanduan Tertinggi' },
-              ].map((org) => (
-                <div
-                  key={org.name}
-                  title={org.desc}
-                  className="group/org relative px-3.5 sm:px-4 py-2 rounded-xl bg-white border border-black/10 shadow-sm transition-all duration-200 hover:border-[#111111] hover:bg-neutral-900 hover:text-white hover:-translate-y-0.5 hover:shadow-md cursor-default"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs sm:text-sm font-bold tracking-wider">
-                      {org.name}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 group-hover/org:bg-emerald-400 transition-colors" />
+                  <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Teknologi inti">
+                    {CORE_STACK.map((item) => (
+                      <span
+                        key={item}
+                        className="px-2.5 py-1 bg-white/10 border border-white/20 font-mono text-[11px] text-sky-100"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              ))}
+
+                <div className="sm:col-span-5 flex flex-col items-center justify-center bg-[#1E293B] border-2 border-slate-600 p-4">
+                  <PixelRaspberryPiArt />
+                  <span className="font-pixel text-[9px] text-emerald-300 mt-3 tracking-wide">
+                    ACT LED: ONLINE
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Daily Toolkit + Pixel Boombox + Challenges Split */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
+              {/* Daily Essentials & Interactive Pixel Boombox */}
+              <div className="pixel-card bg-white p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3.5">
+                    <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#111827]">
+                      Meja Kerja Harian
+                    </h3>
+                    <span className="font-pixel text-[9px] text-neutral-600">4 TOOLS</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
+                      <span className="font-pixel text-[10px] text-[#1D4ED8] block mb-1">
+                        VS CODE
+                      </span>
+                      <p className="text-[11px] text-neutral-700 leading-snug">
+                        Modular React, TypeScript &amp; Laravel.
+                      </p>
+                    </div>
+
+                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
+                      <span className="font-pixel text-[10px] text-[#15803D] block mb-1">
+                        FIGMA
+                      </span>
+                      <p className="text-[11px] text-neutral-700 leading-snug">
+                        Sistem desain &amp; prototipe antarmuka.
+                      </p>
+                    </div>
+
+                    <div className="p-3 bg-[#FAF9F5] border-2 border-[#111827]/20">
+                      <span className="font-pixel text-[10px] text-[#B45309] block mb-1">
+                        RASPI OS
+                      </span>
+                      <p className="text-[11px] text-neutral-700 leading-snug">
+                        Terminal SSH, sensor IoT &amp; server kecil.
+                      </p>
+                    </div>
+
+                    {/* Interactive Pixel Spotify Boombox Toggle */}
+                    <button
+                      type="button"
+                      onClick={() => setIsPlayingMusic((prev) => !prev)}
+                      aria-pressed={isPlayingMusic}
+                      className={`p-3 border-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        isPlayingMusic
+                          ? 'bg-[#111827] text-white border-[#111827]'
+                          : 'bg-[#FAF9F5] text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="font-pixel text-[10px]">SPOTIFY</span>
+                        {isPlayingMusic ? (
+                          <Pause className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        ) : (
+                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {isPlayingMusic ? (
+                          <div className="flex items-end gap-0.5 h-3 flex-none" aria-hidden="true">
+                            <span className="w-1 h-3 bg-emerald-400 animate-pulse" />
+                            <span className="w-1 h-2 bg-emerald-400 animate-pulse [animation-delay:0.2s]" />
+                            <span className="w-1 h-3.5 bg-emerald-400 animate-pulse [animation-delay:0.4s]" />
+                          </div>
+                        ) : (
+                          <Music className="w-3 h-3 flex-none" aria-hidden="true" />
+                        )}
+                        <span className="text-[10px] font-medium leading-tight truncate">
+                          {isPlayingMusic ? 'Reality Club · Play' : 'Am I Bothering You?'}
+                        </span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <p className="mt-4 pt-3 border-t border-[#111827]/10 font-mono text-[11px] text-neutral-600">
+                  &ldquo;Kerja profesional, tapi bukan robot.&rdquo;
+                </p>
+              </div>
+
+              {/* Flip Quest Log: Turning Challenges Into Fuel */}
+              <div className="pixel-card bg-[#E0F2FE] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3.5">
+                    <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#111827]">
+                      Tantangan &amp; Strategi
+                    </h3>
+                    <span className="font-pixel text-[9px] text-[#1D4ED8]">KLIK BALIK</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setFlippedChallenge1((prev) => !prev)}
+                    aria-expanded={flippedChallenge1}
+                    className="w-full text-left p-3 mb-2.5 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]">
+                        {flippedChallenge1 ? (
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="w-3.5 h-3.5 text-[#E0532C]" aria-hidden="true" />
+                        )}
+                        <span>{flippedChallenge1 ? 'Strategi:' : 'OSIS vs Coding?'}</span>
+                      </span>
+                      <span className="font-pixel text-[8.5px] text-[#1D4ED8]">
+                        {flippedChallenge1 ? 'SOLVED' : 'FLIP'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-neutral-700 leading-snug">
+                      {flippedChallenge1
+                        ? 'Time-blocking ketat: siang untuk sekolah dan amanah OSIS, malam fokus sprint coding.'
+                        : 'Bagaimana membagi peran Sekretaris Umum OSIS dengan konsistensi membangun proyek?'}
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setFlippedChallenge2((prev) => !prev)}
+                    aria-expanded={flippedChallenge2}
+                    className="w-full text-left p-3 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827]">
+                        {flippedChallenge2 ? (
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="w-3.5 h-3.5 text-[#E0532C]" aria-hidden="true" />
+                        )}
+                        <span>{flippedChallenge2 ? 'Strategi:' : 'Perfeksionisme?'}</span>
+                      </span>
+                      <span className="font-pixel text-[8.5px] text-[#1D4ED8]">
+                        {flippedChallenge2 ? 'SOLVED' : 'FLIP'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-neutral-700 leading-snug">
+                      {flippedChallenge2
+                        ? 'Rilis cepat, uji bersama pengguna nyata, lalu rapikan detail interaksi dan keamanannya.'
+                        : 'Takut karya belum cukup sempurna sebelum dipublikasikan ke orang lain?'}
+                    </p>
+                  </button>
+                </div>
+
+                <div className="mt-3 pt-2.5 border-t border-[#111827]/15 flex items-center justify-between font-pixel text-[9px] text-[#1E3A8A]">
+                  <span>GROWTH LOG</span>
+                  <span>ACTIVE</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Playful Interactive Mini Poll (Honest session state, zero fabricated counts) */}
+            <div className="pixel-card bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 relative">
+              <div>
+                <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-[#111827]">
+                  Is he attractive??
+                </h3>
+                <span className="text-xs text-neutral-600 block">
+                  {hasVotedYes
+                    ? 'Terima kasih, suara kamu sudah dicatat di sesi ini.'
+                    : 'Polling singkat berhadiah senyum.'}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 relative">
+                <button
+                  type="button"
+                  onClick={() => setHasVotedYes(true)}
+                  aria-pressed={hasVotedYes}
+                  className={`pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 font-pixel text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                    hasVotedYes
+                      ? 'bg-[#15803D] text-white'
+                      : 'bg-[#111827] text-white hover:bg-[#1D4ED8]'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{hasVotedYes ? 'YES! (+1)' : 'YES!'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleVoteNo}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 border-2 font-pixel text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 ${
+                    noError
+                      ? 'bg-rose-600 text-white border-[#111827] animate-shake-error'
+                      : 'bg-[#FAF9F5] text-[#111827] border-[#111827] hover:bg-neutral-200'
+                  }`}
+                >
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>NO</span>
+                </button>
+
+                {noError && (
+                  <div
+                    role="alert"
+                    className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-0 bottom-full mb-2.5 w-max max-w-[min(270px,calc(100vw-3rem))] px-3 py-1.5 bg-rose-700 text-white border-2 border-[#111827] text-[11px] font-mono font-semibold shadow-[3px_3px_0px_#111827] flex items-center gap-1.5 z-50 pointer-events-none"
+                  >
+                    <ShieldAlert className="w-3.5 h-3.5 flex-none" aria-hidden="true" />
+                    <span>System Error: Opsi &apos;NO&apos; terkunci!</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* 4. Organizations Led */}
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="font-pixel text-[10.5px] text-neutral-700">
+                ORGANISASI YANG DIPIMPIN:
+              </span>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {ORGANIZATIONS.map((org) => (
+                  <div
+                    key={org.name}
+                    title={org.desc}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827]"
+                  >
+                    <span
+                      className="w-2.5 h-2.5 flex-none"
+                      style={{ backgroundColor: org.color }}
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-xs font-bold text-[#111827]">
+                      {org.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </motion.div>

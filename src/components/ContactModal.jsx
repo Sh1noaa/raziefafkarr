@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import { createPortal } from 'react-dom'
-import { X, ArrowUpRight, Copy, Check, MessageSquare, Mail } from 'lucide-react'
+import { X, ArrowUpRight, Copy, Check, MessageSquare, Mail, Briefcase } from 'lucide-react'
 import { decodeObfuscatedEmail, safeExternalUrl } from '../utils/security'
 
 // Runtime-assembled email parts to deter static HTML/regex email harvesters
@@ -16,10 +16,18 @@ function buildContacts(emailAddress) {
       copyValue: emailAddress,
       description: 'Korespondensi proyek & rekrutmen',
       href: safeExternalUrl(`mailto:${emailAddress}`, { allowMailto: true }),
-      iconContainer:
-        'bg-sky-50 text-sky-700 border border-sky-100 group-hover:bg-sky-600 group-hover:text-white',
-      accentHover: 'hover:border-sky-300 hover:shadow-[0_8px_25px_rgba(2,132,199,0.12)]',
+      iconBg: 'bg-[#DBEAFE] text-[#1D4ED8] group-hover:bg-[#1D4ED8] group-hover:text-white',
       icon: <Mail className="w-5 h-5 flex-none" aria-hidden="true" />,
+    },
+    {
+      id: 'jobstreet',
+      name: 'JobStreet',
+      handle: 'Profil Razief Afkar Rusli',
+      copyValue: 'https://id.jobstreet.com/id/profiles/m00h9ppnlf',
+      description: 'Profil karir & rekrutmen resmi',
+      href: safeExternalUrl('https://id.jobstreet.com/id/profiles/m00h9ppnlf'),
+      iconBg: 'bg-[#E0E7FF] text-[#1E40AF] group-hover:bg-[#1E40AF] group-hover:text-white',
+      icon: <Briefcase className="w-5 h-5 flex-none" aria-hidden="true" />,
     },
     {
       id: 'wa',
@@ -28,9 +36,7 @@ function buildContacts(emailAddress) {
       copyValue: '0895392821553',
       description: 'Pesan langsung & respon cepat',
       href: safeExternalUrl('https://wa.me/62895392821553'),
-      iconContainer:
-        'bg-emerald-50 text-emerald-600 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white',
-      accentHover: 'hover:border-emerald-300 hover:shadow-[0_8px_25px_rgba(16,185,129,0.12)]',
+      iconBg: 'bg-[#DCFCE7] text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white',
       icon: (
         <svg className="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
@@ -44,9 +50,7 @@ function buildContacts(emailAddress) {
       copyValue: 'rzifafkarr',
       description: 'DM sosial & portofolio visual',
       href: safeExternalUrl('https://instagram.com/rzifafkarr'),
-      iconContainer:
-        'bg-rose-50 text-rose-600 border border-rose-100 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-rose-500 group-hover:to-purple-600 group-hover:text-white',
-      accentHover: 'hover:border-rose-300 hover:shadow-[0_8px_25px_rgba(244,63,94,0.12)]',
+      iconBg: 'bg-[#FFE4E6] text-[#BE123C] group-hover:bg-[#BE123C] group-hover:text-white',
       icon: (
         <svg className="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -60,9 +64,7 @@ function buildContacts(emailAddress) {
       copyValue: 'Sh1noaa',
       description: 'Repositories, commits & code',
       href: safeExternalUrl('https://github.com/Sh1noaa'),
-      iconContainer:
-        'bg-neutral-100 text-neutral-800 border border-neutral-200 group-hover:bg-neutral-900 group-hover:text-white',
-      accentHover: 'hover:border-neutral-400 hover:shadow-[0_8px_25px_rgba(0,0,0,0.1)]',
+      iconBg: 'bg-neutral-200 text-[#111827] group-hover:bg-[#111827] group-hover:text-white',
       icon: (
         <svg className="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
@@ -95,9 +97,7 @@ export default function ContactModal({ isOpen, onClose }) {
     }, 30)
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose()
-      }
+      if (e.key === 'Escape') onClose()
     }
 
     const originalOverflow = document.body.style.overflow
@@ -160,131 +160,127 @@ export default function ContactModal({ isOpen, onClose }) {
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Backdrop Overlay */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs cursor-pointer animate-fadeIn"
+        className="fixed inset-0 bg-black/55 cursor-pointer animate-fadeIn"
         aria-hidden="true"
       />
 
-      {/* Modal Container */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="relative w-full max-w-[420px] max-h-[90dvh] overflow-y-auto bg-white rounded-3xl p-5 sm:p-6 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.28)] border border-neutral-200/90 z-10 animate-modal-panel"
+        className="relative w-full max-w-[440px] max-h-[90dvh] overflow-y-auto bg-[#FAF9F5] pixel-card z-10 animate-modal-panel"
       >
-        {/* Top Subtle Background Accent */}
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-44 h-44 bg-gradient-to-br from-neutral-100 to-transparent rounded-full blur-2xl pointer-events-none -z-10" />
-
-        {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div>
-            <h3
-              id="contact-modal-title"
-              className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight"
-            >
-              Let&apos;s Connect &amp; Talk
-            </h3>
-            <p className="font-['Inter'] text-xs sm:text-[12.5px] text-neutral-600 mt-1 leading-relaxed">
-              Pilih platform untuk menghubungi saya secara langsung:
-            </p>
-          </div>
-
+        {/* Retro Pixel Header Bar */}
+        <div className="bg-[#111827] text-white px-5 py-3 flex items-center justify-between">
+          <span className="font-pixel text-[10px] text-sky-200">
+            CONNECT · RAZIEF AFKAR RUSLI
+          </span>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="Tutup pop up"
-            className="flex-none p-2 rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors -mr-1 -mt-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+            aria-label="Tutup dialog kontak"
+            className="w-9 h-9 bg-white/10 hover:bg-[#E0532C] text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Contact Channels List (Semantic: NO nested interactive elements!) */}
-        <div className="space-y-2.5">
-          {contacts.map((item) => {
-            const isCopied = copiedId === item.id
+        <div className="p-5 sm:p-6">
+          <div className="mb-4">
+            <h3
+              id="contact-modal-title"
+              className="font-['Playfair_Display'] text-xl sm:text-2xl font-bold text-[#111827] tracking-tight"
+            >
+              Let&apos;s Connect &amp; Collaborate
+            </h3>
+            <p className="font-['Inter'] text-xs sm:text-[13px] text-neutral-700 mt-1 leading-relaxed">
+              Pilih kanal di bawah untuk diskusi proyek, kolaborasi, atau peluang kerja:
+            </p>
+          </div>
 
-            return (
-              <div
-                key={item.id}
-                className={`group relative flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl bg-neutral-50/70 hover:bg-white border border-neutral-200/80 transition-all duration-200 ${item.accentHover}`}
-              >
-                {/* Primary Link Area */}
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 min-w-0 flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+          <div className="space-y-2.5">
+            {contacts.map((item) => {
+              const isCopied = copiedId === item.id
+
+              return (
+                <div
+                  key={item.id}
+                  className="group relative flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white border-2 border-[#111827]/25 hover:border-[#111827] hover:shadow-[3px_3px_0px_#111827] transition-all"
                 >
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 flex-none ${item.iconContainer}`}
-                  >
-                    {item.icon}
-                  </div>
-
-                  <div className="min-w-0">
-                    <span className="font-['Inter'] text-[13.5px] font-semibold text-neutral-900 group-hover:text-black block leading-tight">
-                      {item.name}
-                    </span>
-                    <p className="font-mono text-xs text-neutral-600 truncate mt-0.5 font-medium">
-                      {item.handle}
-                    </p>
-                    <p className="font-['Inter'] text-[11px] text-neutral-500 truncate mt-0.5">
-                      {item.description}
-                    </p>
-                  </div>
-                </a>
-
-                {/* Sibling Quick Actions (Copy Button + External Link Button) */}
-                <div className="flex items-center gap-1.5 flex-none">
-                  <button
-                    type="button"
-                    onClick={() => copyToClipboard(item.id, item.copyValue)}
-                    aria-label={`Salin ${item.name} (${item.handle})`}
-                    title={`Salin ${item.name}`}
-                    className={`p-2 rounded-lg border text-xs font-mono transition-all duration-200 flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                      isCopied
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                        : 'bg-white hover:bg-neutral-100 text-neutral-600 hover:text-neutral-900 border-neutral-200/90'
-                    }`}
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        <span className="text-[10px] font-medium pr-0.5">Disalin</span>
-                      </>
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Buka ${item.name}`}
-                    className="p-2 rounded-lg bg-white group-hover:bg-[#111111] group-hover:text-white text-neutral-500 border border-neutral-200/90 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+                    className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+                    <div
+                      className={`w-10 h-10 border-2 border-[#111827] flex items-center justify-center transition-colors flex-none ${item.iconBg}`}
+                    >
+                      {item.icon}
+                    </div>
 
-        {/* Footer Prompt */}
-        <div className="mt-4 pt-3.5 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px] font-['Inter'] text-neutral-500">
-          <span className="flex items-center gap-1.5">
-            <MessageSquare className="w-3.5 h-3.5 text-neutral-400 flex-none" />
-            <span>Terbuka untuk kolaborasi &amp; diskusi</span>
-          </span>
-          <span className="font-mono text-[10px] text-neutral-400 flex-none">
-            Purwakarta, ID
-          </span>
+                    <div className="min-w-0">
+                      <span className="font-['Inter'] text-[13.5px] font-bold text-[#111827] block leading-tight">
+                        {item.name}
+                      </span>
+                      <p className="font-mono text-xs text-neutral-700 truncate mt-0.5 font-medium">
+                        {item.handle}
+                      </p>
+                      <p className="font-['Inter'] text-[11px] text-neutral-600 truncate mt-0.5">
+                        {item.description}
+                      </p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-center gap-1.5 flex-none">
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard(item.id, item.copyValue)}
+                      aria-label={`Salin ${item.name} (${item.handle})`}
+                      title={`Salin ${item.name}`}
+                      className={`min-w-[38px] min-h-[38px] px-2 border-2 text-xs font-mono transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        isCopied
+                          ? 'bg-[#15803D] text-white border-[#111827]'
+                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827] border-[#111827]/30'
+                      }`}
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span className="text-[10px] font-bold">OK</span>
+                        </>
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buka ${item.name}`}
+                      className="min-w-[38px] min-h-[38px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827]/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="mt-4 pt-3.5 border-t border-[#111827]/12 flex items-center justify-between gap-2 text-[11px] font-['Inter'] text-neutral-600">
+            <span className="flex items-center gap-1.5">
+              <MessageSquare className="w-3.5 h-3.5 text-[#1D4ED8] flex-none" aria-hidden="true" />
+              <span>Terbuka untuk kolaborasi &amp; diskusi</span>
+            </span>
+            <span className="font-pixel text-[9px] text-neutral-600 flex-none">
+              PURWAKARTA
+            </span>
+          </div>
         </div>
       </div>
     </div>,

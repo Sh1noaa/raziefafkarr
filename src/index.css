@@ -5,13 +5,18 @@
   --breakpoint-xs: 24rem;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-cream: #F9F9F9;
-  --color-ink: #111111;
+  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --color-cream: #FAF9F5;
+  --color-ink: #111827;
+  --color-cobalt: #1D4ED8;
+  --color-meadow: #4D9E3F;
+  --color-sage: #94BFA9;
+  --color-koi: #E0532C;
 }
 
 :root {
-  --bg-color: #F9F9F9;
-  --text-color: #111111;
+  --bg-color: #FAF9F5;
+  --text-color: #111827;
 }
 
 html,
@@ -39,7 +44,7 @@ body {
   box-sizing: border-box;
 }
 
-/* Base layer: interactive affordances & browser surface craft (R-39 & Craft Floor) */
+/* Base layer: interactive affordances & browser surface craft (R-39) */
 @layer base {
   a[href],
   button:not(:disabled),
@@ -58,7 +63,7 @@ body {
 
   input,
   textarea {
-    caret-color: #111111;
+    caret-color: #1D4ED8;
   }
 
   a {
@@ -71,20 +76,104 @@ body {
   }
 
   ::-webkit-scrollbar-track {
-    background: #F9F9F9;
+    background: #FAF9F5;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(17, 17, 17, 0.22);
-    border-radius: 9999px;
+    background: rgba(17, 24, 39, 0.24);
+    border-radius: 2px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(17, 17, 17, 0.42);
+    background: rgba(17, 24, 39, 0.45);
   }
 }
 
-/* Custom Floating & Transition Keyframe Animations */
+/* Crisp nearest-neighbor rendering for pixel-art canvases and sprites */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+/* Tactile pixel-craft card and button shadows (single cohesive elevation language) */
+.pixel-card {
+  border: 2px solid #111827;
+  box-shadow: 4px 4px 0px #111827;
+}
+
+.pixel-card-soft {
+  border: 2px solid rgba(17, 24, 39, 0.16);
+  box-shadow: 4px 4px 0px rgba(17, 24, 39, 0.08);
+}
+
+.pixel-btn {
+  border: 2px solid #111827;
+  box-shadow: 3px 3px 0px #111827;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #111827;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111827;
+}
+
+/* Waving cobalt banner cloth sheen animation (Hero flagship banner) */
+@keyframes flagRipple {
+  0%, 100% {
+    background-position: 0% 50%;
+    transform: skewY(-0.6deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    transform: skewY(0.7deg);
+  }
+}
+
+.animate-flag-ripple {
+  background-image: linear-gradient(
+    102deg,
+    #1E40AF 0%,
+    #2563EB 18%,
+    #1D4ED8 34%,
+    #3B82F6 48%,
+    #1E3A8A 64%,
+    #2563EB 82%,
+    #1D4ED8 100%
+  );
+  background-size: 220% 100%;
+  animation: flagRipple 4.2s ease-in-out infinite;
+}
+
+/* Retro LED blink for Raspberry Pi hardware diorama */
+@keyframes ledBlink {
+  0%, 42%, 100% { opacity: 1; }
+  50%, 82% { opacity: 0.2; }
+}
+
+.animate-led-blink {
+  animation: ledBlink 1.8s steps(2, end) infinite;
+}
+
+/* Step-frame bounce for tiny pixel traveler */
+@keyframes pixelHop {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-pixel-hop {
+  animation: pixelHop 0.7s steps(2, end) infinite;
+}
+
+/* Modal & Toast Transitions */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -97,13 +186,13 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalPanelIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(12px);
+    transform: scale(0.95) translateY(10px);
   }
   to {
     opacity: 1;
@@ -112,225 +201,20 @@ body {
 }
 
 .animate-modal-panel {
-  animation: modalPanelIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPanelIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(0.5deg);
-  }
-}
-
-@keyframes floatReverse {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(12px) rotate(-0.5deg);
-  }
-}
-
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-8px) scale(1.015);
-  }
-}
-
-.animate-floatGentle {
-  animation: floatGentle 4.5s ease-in-out infinite;
-}
-
-@keyframes flowStream {
-  0% {
-    stroke-dashoffset: 40;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* -------------------------------------------------------------
-   RESPONSIVE CONSTANT-SPEED ORBIT KEYFRAMES
-   1. orbitSmallMobile (< 400px): Radius 100px — never clips on 320px-390px screens
-   2. orbitMobile (400px - 639px): Radius 130px — spacious on larger phones
-   3. orbitTablet (640px - 1023px): Radius 200px — scaled for tablets
-   4. orbitDesktop (1024px+): Radius 315px — full desktop majestic orbit
-   ------------------------------------------------------------- */
-@keyframes orbitSmallMobile {
-  0.0% { transform: translate3d(100.0px, 0.0px, 0px) scale(0.86); opacity: 0.88; z-index: 35; }
-  8.3% { transform: translate3d(86.6px, 7.0px, 0px) scale(0.93); opacity: 0.96; z-index: 35; }
-  16.7% { transform: translate3d(50.0px, 12.1px, 0px) scale(0.97); opacity: 0.99; z-index: 35; }
-  25.0% { transform: translate3d(0.0px, 14.0px, 0px) scale(0.98); opacity: 1.0; z-index: 35; }
-  33.3% { transform: translate3d(-50.0px, 12.1px, 0px) scale(0.97); opacity: 0.99; z-index: 35; }
-  41.7% { transform: translate3d(-86.6px, 7.0px, 0px) scale(0.93); opacity: 0.96; z-index: 35; }
-  50.0% { transform: translate3d(-100.0px, 0.0px, 0px) scale(0.86); opacity: 0.80; z-index: 10; }
-  58.3% { transform: translate3d(-86.6px, -7.0px, 0px) scale(0.76); opacity: 0.62; z-index: 10; }
-  66.7% { transform: translate3d(-50.0px, -12.1px, 0px) scale(0.72); opacity: 0.56; z-index: 10; }
-  75.0% { transform: translate3d(0.0px, -14.0px, 0px) scale(0.70); opacity: 0.54; z-index: 10; }
-  83.3% { transform: translate3d(50.0px, -12.1px, 0px) scale(0.72); opacity: 0.56; z-index: 10; }
-  91.7% { transform: translate3d(86.6px, -7.0px, 0px) scale(0.76); opacity: 0.62; z-index: 10; }
-  100.0% { transform: translate3d(100.0px, 0.0px, 0px) scale(0.86); opacity: 0.88; z-index: 10; }
-}
-
-@keyframes orbitMobile {
-  0.0% { transform: translate3d(130.0px, 0.0px, 0px) scale(0.88); opacity: 0.90; z-index: 35; }
-  8.3% { transform: translate3d(112.6px, 8.5px, 0px) scale(0.95); opacity: 0.97; z-index: 35; }
-  16.7% { transform: translate3d(65.0px, 14.7px, 0px) scale(0.98); opacity: 0.99; z-index: 35; }
-  25.0% { transform: translate3d(0.0px, 17.0px, 0px) scale(0.99); opacity: 1.0; z-index: 35; }
-  33.3% { transform: translate3d(-65.0px, 14.7px, 0px) scale(0.98); opacity: 0.99; z-index: 35; }
-  41.7% { transform: translate3d(-112.6px, 8.5px, 0px) scale(0.95); opacity: 0.97; z-index: 35; }
-  50.0% { transform: translate3d(-130.0px, 0.0px, 0px) scale(0.88); opacity: 0.82; z-index: 10; }
-  58.3% { transform: translate3d(-112.6px, -8.5px, 0px) scale(0.77); opacity: 0.64; z-index: 10; }
-  66.7% { transform: translate3d(-65.0px, -14.7px, 0px) scale(0.73); opacity: 0.58; z-index: 10; }
-  75.0% { transform: translate3d(0.0px, -17.0px, 0px) scale(0.72); opacity: 0.56; z-index: 10; }
-  83.3% { transform: translate3d(65.0px, -14.7px, 0px) scale(0.73); opacity: 0.58; z-index: 10; }
-  91.7% { transform: translate3d(112.6px, -8.5px, 0px) scale(0.77); opacity: 0.64; z-index: 10; }
-  100.0% { transform: translate3d(130.0px, 0.0px, 0px) scale(0.88); opacity: 0.90; z-index: 10; }
-}
-
-@keyframes orbitTablet {
-  0.0% { transform: translate3d(200.0px, 0.0px, 0px) scale(0.92); opacity: 0.84; z-index: 35; }
-  8.3% { transform: translate3d(173.2px, 10.0px, 0px) scale(0.98); opacity: 0.94; z-index: 35; }
-  16.7% { transform: translate3d(100.0px, 17.3px, 0px) scale(1.02); opacity: 0.98; z-index: 35; }
-  25.0% { transform: translate3d(0.0px, 20.0px, 0px) scale(1.03); opacity: 1.0; z-index: 35; }
-  33.3% { transform: translate3d(-100.0px, 17.3px, 0px) scale(1.02); opacity: 0.98; z-index: 35; }
-  41.7% { transform: translate3d(-173.2px, 10.0px, 0px) scale(0.98); opacity: 0.94; z-index: 35; }
-  50.0% { transform: translate3d(-200.0px, 0.0px, 0px) scale(0.92); opacity: 0.78; z-index: 10; }
-  58.3% { transform: translate3d(-173.2px, -10.0px, 0px) scale(0.82); opacity: 0.62; z-index: 10; }
-  66.7% { transform: translate3d(-100.0px, -17.3px, 0px) scale(0.79); opacity: 0.56; z-index: 10; }
-  75.0% { transform: translate3d(0.0px, -20.0px, 0px) scale(0.78); opacity: 0.54; z-index: 10; }
-  83.3% { transform: translate3d(100.0px, -17.3px, 0px) scale(0.79); opacity: 0.56; z-index: 10; }
-  91.7% { transform: translate3d(173.2px, -10.0px, 0px) scale(0.82); opacity: 0.62; z-index: 10; }
-  100.0% { transform: translate3d(200.0px, 0.0px, 0px) scale(0.92); opacity: 0.84; z-index: 10; }
-}
-
-@keyframes orbitDesktop {
-  0.0% { transform: translate3d(315.0px, 0.0px, 0px) scale(0.95); opacity: 0.80; z-index: 35; }
-  8.3% { transform: translate3d(272.8px, 12.5px, 0px) scale(1.02); opacity: 0.93; z-index: 35; }
-  16.7% { transform: translate3d(157.5px, 21.6px, 0px) scale(1.05); opacity: 0.97; z-index: 35; }
-  25.0% { transform: translate3d(0.0px, 25.0px, 0px) scale(1.06); opacity: 0.99; z-index: 35; }
-  33.3% { transform: translate3d(-157.5px, 21.6px, 0px) scale(1.05); opacity: 0.97; z-index: 35; }
-  41.7% { transform: translate3d(-272.8px, 12.5px, 0px) scale(1.02); opacity: 0.93; z-index: 35; }
-  50.0% { transform: translate3d(-315.0px, 0.0px, 0px) scale(0.95); opacity: 0.76; z-index: 10; }
-  58.3% { transform: translate3d(-272.8px, -12.5px, 0px) scale(0.87); opacity: 0.61; z-index: 10; }
-  66.7% { transform: translate3d(-157.5px, -21.6px, 0px) scale(0.85); opacity: 0.56; z-index: 10; }
-  75.0% { transform: translate3d(0.0px, -25.0px, 0px) scale(0.84); opacity: 0.54; z-index: 10; }
-  83.3% { transform: translate3d(157.5px, -21.6px, 0px) scale(0.85); opacity: 0.56; z-index: 10; }
-  91.7% { transform: translate3d(272.8px, -12.5px, 0px) scale(0.87); opacity: 0.61; z-index: 10; }
-  100.0% { transform: translate3d(315.0px, 0.0px, 0px) scale(0.95); opacity: 0.80; z-index: 10; }
-}
-
-.animate-orbit-dynamic {
-  animation: orbitSmallMobile 24s linear infinite;
-  will-change: transform, opacity;
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (min-width: 400px) {
-  .animate-orbit-dynamic {
-    animation-name: orbitMobile;
-  }
-}
-
-@media (min-width: 640px) {
-  .animate-orbit-dynamic {
-    animation-name: orbitTablet;
-  }
-}
-
-@media (min-width: 1024px) {
-  .animate-orbit-dynamic {
-    animation-name: orbitDesktop;
-  }
-}
-
-/* Mobile-optimized Frosted Glass for Orbiting Cards:
-   No live backdrop-filter on < 1024px so 5 moving cards stay locked at 60fps on mobile GPUs */
-.orbit-frosted-glass {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.08),
-              0 2px 8px -2px rgba(0, 0, 0, 0.04);
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (min-width: 1024px) {
-  .orbit-frosted-glass {
-    background: rgba(255, 255, 255, 0.68);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.06),
-                0 4px 12px -2px rgba(0, 0, 0, 0.03);
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.15);
-  }
-}
-
-.animate-flow-stream {
-  stroke-dasharray: 6 6;
-  animation: flowStream 2.2s linear infinite;
-}
-
-.animate-flow-stream-reverse {
-  stroke-dasharray: 6 6;
-  animation: flowStream 2.2s linear infinite reverse;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
-
-/* Glassmorphism utility for floating cards */
-.editorial-glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05),
-              0 20px 40px -15px rgba(0, 0, 0, 0.03);
-}
-
-.editorial-glass:hover {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(17, 17, 17, 0.14);
-  box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.08);
-}
-
-/* Lego minifigure bottom gradient fade */
-.lego-fade-mask {
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.82) 76%, rgba(0,0,0,0.28) 91%, rgba(0,0,0,0) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0.82) 76%, rgba(0,0,0,0.28) 91%, rgba(0,0,0,0) 100%);
-}
-
-/* Miro Toolbar Error Shake Animation */
+/* Comedy Poll Error Shake Animation */
 @keyframes shakeTool {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-5px) rotate(-4deg); }
-  40% { transform: translateX(5px) rotate(4deg); }
+  20% { transform: translateX(-5px) rotate(-3deg); }
+  40% { transform: translateX(5px) rotate(3deg); }
   60% { transform: translateX(-4px) rotate(-2deg); }
   80% { transform: translateX(4px) rotate(2deg); }
 }
 
 .animate-shake-error {
-  animation: shakeTool 0.45s ease-in-out;
+  animation: shakeTool 0.42s ease-in-out;
 }
 
 /* Hide scrollbars cleanly where needed */
@@ -342,36 +226,16 @@ body {
   display: none;
 }
 
-/* Scroll reveal utility (lightweight replacement for framer-motion) */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-item.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Respect Reduced Motion Preferences (Accessibility & Low-Power Devices) */
+/* Respect Reduced Motion Preferences (R-39) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
 
-  .animate-orbit-dynamic,
-  .animate-flow-stream,
-  .animate-flow-stream-reverse,
-  .animate-floatGentle,
-  .animate-pulse-glow {
-    animation-play-state: paused !important;
-  }
-
-  .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .animate-flag-ripple,
+  .animate-led-blink,
+  .animate-pixel-hop {
+    animation: none !important;
   }
 
   *, *::before, *::after {
@@ -379,7 +243,7 @@ body {
   }
 }
 
-/* Clean Print Layout (for Resume Modal PDF export) */
+/* Clean Print Layout */
 @media print {
   body * {
     visibility: hidden;

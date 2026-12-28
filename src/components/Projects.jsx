@@ -22,6 +22,60 @@ import { safeExternalUrl } from '../utils/security'
 const SPRING_SNAPPY = { type: 'spring', stiffness: 340, damping: 28, mass: 0.85 }
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 
+// Original pixel-art skyline/studio header strip that adapts tint to active project accent
+function PixelProjectSkyline({ accentHex }) {
+  return (
+    <svg
+      viewBox="0 0 180 18"
+      className="hidden md:block h-4 w-44 pixelated flex-none"
+      aria-hidden="true"
+    >
+      {/* Distant pixel clouds */}
+      <rect x="12" y="3" width="12" height="2" fill="#CBD5E1" />
+      <rect x="15" y="1" width="6" height="2" fill="#E2E8F0" />
+      <rect x="122" y="2" width="14" height="2" fill="#CBD5E1" />
+      <rect x="126" y="0" width="6" height="2" fill="#E2E8F0" />
+
+      {/* Pixel city / studio silhouette blocks */}
+      <rect x="0" y="12" width="14" height="6" fill="#334155" />
+      <rect x="16" y="8" width="12" height="10" fill="#1E293B" />
+      <rect x="19" y="10" width="2" height="2" fill={accentHex} />
+      <rect x="23" y="10" width="2" height="2" fill="#FEF08A" />
+      <rect x="19" y="14" width="2" height="2" fill="#93C5FD" />
+
+      <rect x="32" y="11" width="16" height="7" fill="#334155" />
+      <rect x="35" y="13" width="2" height="2" fill={accentHex} />
+      <rect x="41" y="13" width="2" height="2" fill={accentHex} />
+
+      <rect x="52" y="6" width="14" height="12" fill="#0F172A" />
+      <rect x="57" y="3" width="2" height="3" fill={accentHex} />
+      <rect x="55" y="9" width="2" height="2" fill="#FEF08A" />
+      <rect x="60" y="9" width="2" height="2" fill={accentHex} />
+      <rect x="55" y="13" width="2" height="2" fill={accentHex} />
+
+      <rect x="70" y="10" width="18" height="8" fill="#1E293B" />
+      <rect x="74" y="12" width="3" height="2" fill="#93C5FD" />
+      <rect x="81" y="12" width="3" height="2" fill={accentHex} />
+
+      <rect x="92" y="8" width="12" height="10" fill="#334155" />
+      <rect x="95" y="10" width="2" height="2" fill="#FEF08A" />
+      <rect x="99" y="13" width="2" height="2" fill={accentHex} />
+
+      <rect x="108" y="11" width="18" height="7" fill="#1E293B" />
+      <rect x="112" y="13" width="2" height="2" fill={accentHex} />
+      <rect x="119" y="13" width="2" height="2" fill="#FEF08A" />
+
+      <rect x="132" y="7" width="14" height="11" fill="#0F172A" />
+      <rect x="135" y="10" width="2" height="2" fill={accentHex} />
+      <rect x="140" y="10" width="2" height="2" fill="#93C5FD" />
+
+      <rect x="150" y="12" width="30" height="6" fill="#334155" />
+      <rect x="156" y="14" width="2" height="2" fill="#FEF08A" />
+      <rect x="166" y="14" width="2" height="2" fill={accentHex} />
+    </svg>
+  )
+}
+
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [activeId, setActiveId] = useState(PROJECTS_DATA[0].id)
@@ -36,13 +90,11 @@ export default function Projects() {
     return PROJECTS_DATA.filter((project) => project.category === selectedCategory)
   }, [selectedCategory])
 
-  // Keep active project synced if category filter hides the currently selected item
   const activeProject = useMemo(() => {
     const found = filteredProjects.find((p) => p.id === activeId)
     return found || filteredProjects[0] || null
   }, [filteredProjects, activeId])
 
-  // Which project is visually spotlighted in the fanned preview stage: hovered wins immediately, else selected
   const spotlightProject = useMemo(() => {
     if (hoveredId) {
       const hovered = filteredProjects.find((p) => p.id === hoveredId)
@@ -55,7 +107,6 @@ export default function Projects() {
     ? filteredProjects.findIndex((p) => p.id === activeProject.id)
     : -1
 
-  // Scroll-driven choreography: fanning the tilted preview deck open as the section crosses viewport
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -67,14 +118,14 @@ export default function Projects() {
     mass: 0.4,
   })
 
-  const rawLeftRotate = useTransform(smoothProgress, [0.05, 0.42, 0.85], [-2, -9, -5])
-  const rawRightRotate = useTransform(smoothProgress, [0.05, 0.42, 0.85], [2, 8, 4])
-  const rawLeftX = useTransform(smoothProgress, [0.05, 0.42, 0.85], [14, -18, -6])
-  const rawRightX = useTransform(smoothProgress, [0.05, 0.42, 0.85], [-14, 18, 6])
-  const rawDeckY = useTransform(smoothProgress, [0.05, 0.42, 0.85], [26, 0, -14])
+  const rawLeftRotate = useTransform(smoothProgress, [0.05, 0.42, 0.85], [-2, -7, -4])
+  const rawRightRotate = useTransform(smoothProgress, [0.05, 0.42, 0.85], [2, 6, 3])
+  const rawLeftX = useTransform(smoothProgress, [0.05, 0.42, 0.85], [12, -16, -5])
+  const rawRightX = useTransform(smoothProgress, [0.05, 0.42, 0.85], [-12, 16, 5])
+  const rawDeckY = useTransform(smoothProgress, [0.05, 0.42, 0.85], [22, 0, -12])
 
-  const leftRotate = prefersReducedMotion ? -5 : rawLeftRotate
-  const rightRotate = prefersReducedMotion ? 5 : rawRightRotate
+  const leftRotate = prefersReducedMotion ? -4 : rawLeftRotate
+  const rightRotate = prefersReducedMotion ? 4 : rawRightRotate
   const leftX = prefersReducedMotion ? 0 : rawLeftX
   const rightX = prefersReducedMotion ? 0 : rawRightX
   const deckY = prefersReducedMotion ? 0 : rawDeckY
@@ -124,47 +175,42 @@ export default function Projects() {
       id="projects"
       ref={sectionRef}
       aria-labelledby="projects-heading"
-      className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#F9F9F9] text-[#111111] relative py-16 sm:py-24 lg:py-28 overflow-x-clip selection:bg-[#111111] selection:text-[#F9F9F9]"
+      className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#FAF9F5] text-[#111827] relative py-16 sm:py-24 overflow-x-clip border-b-2 border-[#111827]/12"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 relative z-10 w-full">
-        {/* Section Header (No eyebrow kicker above H2 per Craft Floor) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-black/[0.08]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 relative z-10 w-full">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-[#111827]/12">
           <div className="max-w-2xl">
             <h2
               id="projects-heading"
-              className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-[#111111] leading-[1.06]"
+              className="font-['Playfair_Display'] text-3xl xs:text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[#111827] leading-[1.08]"
             >
-              Selected Projects<span className="text-neutral-400">.</span>
+              Selected Projects<span className="text-[#1D4ED8]">.</span>
             </h2>
-            <p className="font-['Inter'] text-sm sm:text-base text-neutral-600 mt-3 leading-relaxed">
-              Enam proyek web, aplikasi mobile, dan sistem informasi terbaru dari CV saya. Arahkan
-              kursor atau pilih ikon di bawah untuk membuka sorotan antarmuka dan fitur aslinya.
+            <p className="font-['Inter'] text-sm sm:text-base text-neutral-700 mt-3 leading-relaxed">
+              Enam proyek web, aplikasi mobile, dan sistem informasi terbaru dari CV saya. Pilih
+              kartrid proyek di bawah untuk membuka tangkapan layar asli dan rincian fiturnya.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/Sh1noaa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-neutral-300 bg-white hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors duration-200 text-sm font-medium text-neutral-900 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-            >
-              <Code2 className="w-4 h-4" aria-hidden="true" />
-              <span>GitHub Sh1noaa</span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
+          <a
+            href="https://github.com/Sh1noaa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-white text-[#111827] hover:bg-[#111827] hover:text-white text-sm font-semibold self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+          >
+            <Code2 className="w-4 h-4" aria-hidden="true" />
+            <span>GitHub Sh1noaa</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Tabs + Step Arrows */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Saring kategori proyek"
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-wrap items-center gap-2"
           >
             {PROJECT_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id
@@ -175,21 +221,13 @@ export default function Projects() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`relative min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 ${
+                  className={`min-h-[40px] px-3.5 py-2 border-2 text-xs sm:text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                     isSelected
-                      ? 'text-white'
-                      : 'text-neutral-700 hover:text-[#111111] bg-white border border-black/[0.08]'
+                      ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[3px_3px_0px_#111827]'
+                      : 'bg-white text-[#111827] border-[#111827]/25 hover:border-[#111827]'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="projects-category-pill"
-                      transition={prefersReducedMotion ? { duration: 0.01 } : SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-full bg-[#111111] z-0"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{cat.label}</span>
+                  {cat.label}
                 </button>
               )
             })}
@@ -197,7 +235,7 @@ export default function Projects() {
 
           {filteredProjects.length > 1 && (
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs tabular-nums text-neutral-600 pr-1">
+              <span className="font-pixel text-[11px] tabular-nums text-neutral-700 pr-1">
                 {String(activeIndex + 1).padStart(2, '0')} /{' '}
                 {String(filteredProjects.length).padStart(2, '0')}
               </span>
@@ -205,7 +243,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => handleStep(-1)}
                 aria-label="Proyek sebelumnya"
-                className="w-11 h-11 rounded-full bg-white border border-black/10 hover:border-[#111111] text-neutral-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                className="w-11 h-11 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FEF08A] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -213,7 +251,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => handleStep(1)}
                 aria-label="Proyek berikutnya"
-                className="w-11 h-11 rounded-full bg-white border border-black/10 hover:border-[#111111] text-neutral-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                className="w-11 h-11 bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FEF08A] text-[#111827] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -221,33 +259,48 @@ export default function Projects() {
           )}
         </div>
 
-        {/* Empty State Fallback (Antislop R-27) */}
+        {/* Empty State (R-27) */}
         {!spotlightProject ? (
-          <div
-            role="status"
-            className="mt-10 rounded-3xl bg-white border border-black/[0.08] p-10 text-center"
-          >
+          <div role="status" className="mt-10 pixel-card bg-white p-10 text-center">
             <p className="font-['Inter'] text-sm text-neutral-700 mb-4">
               Belum ada proyek pada kategori yang dipilih.
             </p>
             <button
               type="button"
               onClick={() => handleCategoryChange('all')}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-colors"
+              className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#111827] text-white text-xs sm:text-sm font-semibold"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Tampilkan Semua Proyek</span>
             </button>
           </div>
         ) : (
-          <div className="mt-8 sm:mt-10">
-            {/* =================================================================
-                MP4-INSPIRED DEPTH-OF-FIELD SPOTLIGHT STAGE & SCROLL FAN-OUT DECK
-               ================================================================= */}
-            <div className="rounded-[28px] bg-white border border-black/[0.08] shadow-[0_14px_40px_-16px_rgba(17,17,17,0.08)] overflow-hidden">
-              {/* Top Interactive Dock + Floating Fanned Preview Stage */}
-              <div className="relative px-4 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-8 bg-gradient-to-b from-[#FAF9F6] to-white border-b border-black/[0.06]">
-                {/* Scroll-Linked Fanned Preview Deck */}
+          <div className="mt-8">
+            {/* RETRO PIXEL BROWSER + CARTRIDGE DECK */}
+            <div className="pixel-card bg-white overflow-hidden">
+              {/* Retro Pixel Window Title Bar with Dynamic Accent Mini-Skyline */}
+              <div className="bg-[#111827] text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-3 border-b-2 border-[#111827]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-1.5 flex-none" aria-hidden="true">
+                    <span className="w-3 h-3 bg-[#E0532C] border border-white/25" />
+                    <span className="w-3 h-3 bg-[#FBBF24] border border-white/25" />
+                    <span className="w-3 h-3 bg-[#4ADE80] border border-white/25" />
+                  </div>
+                  <div className="px-2.5 py-1 bg-[#1E293B] border border-slate-600 font-mono text-[11px] text-sky-200 truncate">
+                    {spotlightProject.displayDomain}
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <PixelProjectSkyline accentHex={spotlightProject.accentHex} />
+                  <span className="font-pixel text-[10px] text-amber-300 flex-none">
+                    {spotlightProject.year}
+                  </span>
+                </div>
+              </div>
+
+              {/* Top Interactive Stage: Fanned Screenshots + 6-Cartridge Dock */}
+              <div className="relative px-4 sm:px-8 lg:px-12 pt-8 sm:pt-11 pb-8 bg-[#F4F2EA] border-b-2 border-[#111827]">
                 <motion.div
                   style={{ y: deckY }}
                   className="relative max-w-3xl mx-auto min-h-[210px] xs:min-h-[240px] sm:min-h-[300px] flex items-center justify-center mb-7 sm:mb-10"
@@ -258,7 +311,7 @@ export default function Projects() {
                       initial={
                         prefersReducedMotion
                           ? { opacity: 0 }
-                          : { opacity: 0, y: 18, scale: 0.96 }
+                          : { opacity: 0, y: 16, scale: 0.96 }
                       }
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={
@@ -273,10 +326,10 @@ export default function Projects() {
                       }
                       className="relative w-full max-w-[600px] h-[200px] xs:h-[230px] sm:h-[285px] flex items-center justify-center"
                     >
-                      {/* Back Left Tilted Preview Card */}
+                      {/* Back Left Tilted Pixel-Framed Preview */}
                       <motion.div
                         style={{ rotate: leftRotate, x: leftX }}
-                        className="absolute left-1 xs:left-4 sm:left-6 top-4 sm:top-5 w-[58%] sm:w-[54%] aspect-[16/10.5] rounded-2xl overflow-hidden bg-white border border-black/10 shadow-[0_18px_36px_-14px_rgba(17,17,17,0.18)] origin-bottom-right"
+                        className="absolute left-1 xs:left-4 sm:left-6 top-4 sm:top-5 w-[58%] sm:w-[54%] aspect-[16/10.5] overflow-hidden bg-white border-2 border-[#111827] shadow-[5px_5px_0px_#111827] origin-bottom-right"
                       >
                         <img
                           src={spotlightProject.previews[0].src}
@@ -287,17 +340,17 @@ export default function Projects() {
                           decoding="async"
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
+                        <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#111827]/90">
                           <span className="text-[10.5px] sm:text-xs font-medium text-white truncate block">
                             {spotlightProject.previews[0].caption}
                           </span>
                         </div>
                       </motion.div>
 
-                      {/* Front Right Tilted Preview Card */}
+                      {/* Front Right Tilted Pixel-Framed Preview */}
                       <motion.div
                         style={{ rotate: rightRotate, x: rightX }}
-                        className="absolute right-1 xs:right-4 sm:right-6 top-8 sm:top-9 w-[58%] sm:w-[54%] aspect-[16/10.5] rounded-2xl overflow-hidden bg-white border border-black/10 shadow-[0_22px_44px_-14px_rgba(17,17,17,0.22)] z-10 origin-bottom-left"
+                        className="absolute right-1 xs:right-4 sm:right-6 top-8 sm:top-9 w-[58%] sm:w-[54%] aspect-[16/10.5] overflow-hidden bg-white border-2 border-[#111827] shadow-[6px_6px_0px_#111827] z-10 origin-bottom-left"
                       >
                         <img
                           src={spotlightProject.previews[1].src}
@@ -308,32 +361,32 @@ export default function Projects() {
                           decoding="async"
                           className="w-full h-full object-cover object-top"
                         />
-                        <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
+                        <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#111827]/90">
                           <span className="text-[10.5px] sm:text-xs font-medium text-white truncate block">
                             {spotlightProject.previews[1].caption}
                           </span>
                         </div>
                       </motion.div>
 
-                      {/* Floating Contextual Feature Chips (Orbital MP4 Detail) */}
+                      {/* Floating Pixel Tag Chips */}
                       <motion.span
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={
-                          prefersReducedMotion ? { duration: 0.01 } : { ...SPRING_SNAPPY, delay: 0.06 }
+                          prefersReducedMotion ? { duration: 0.01 } : { ...SPRING_SNAPPY, delay: 0.05 }
                         }
-                        className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-white text-[#111111] border border-black/10 shadow-[0_10px_24px_-8px_rgba(17,17,17,0.16)] text-xs font-medium absolute -top-1 left-12 z-20"
+                        className="hidden sm:inline-flex items-center px-3 py-1 bg-[#FEF08A] text-[#111827] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] font-mono text-xs font-bold absolute -top-2 left-10 z-20"
                       >
                         {spotlightProject.floatingTags[0]}
                       </motion.span>
 
                       <motion.span
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={
-                          prefersReducedMotion ? { duration: 0.01 } : { ...SPRING_SNAPPY, delay: 0.1 }
+                          prefersReducedMotion ? { duration: 0.01 } : { ...SPRING_SNAPPY, delay: 0.09 }
                         }
-                        className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl bg-[#111111] text-white shadow-[0_10px_24px_-8px_rgba(17,17,17,0.28)] text-xs font-medium absolute top-1 right-6 z-20"
+                        className="hidden sm:inline-flex items-center px-3 py-1 bg-[#1D4ED8] text-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] font-mono text-xs font-bold absolute top-1 right-6 z-20"
                       >
                         {spotlightProject.floatingTags[1]}
                       </motion.span>
@@ -341,13 +394,13 @@ export default function Projects() {
                   </AnimatePresence>
                 </motion.div>
 
-                {/* Iconic 6-Project Spotlight Dock (Siblings Blur on Focus/Hover like MP4!) */}
+                {/* 6-Project Cartridge Dock with Depth-of-Field Blur on Siblings */}
                 <div
                   ref={dockRef}
                   role="tablist"
                   aria-label="Pilih proyek untuk melihat detail"
                   onMouseLeave={() => setHoveredId(null)}
-                  className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 max-w-4xl mx-auto"
+                  className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 max-w-4xl mx-auto"
                 >
                   {filteredProjects.map((project, idx) => {
                     const isFocused = spotlightProject.id === project.id
@@ -368,69 +421,60 @@ export default function Projects() {
                         onMouseEnter={() => setHoveredId(project.id)}
                         onFocus={() => setActiveId(project.id)}
                         onKeyDown={(e) => handleDockKeyDown(e, idx)}
-                        className="group relative flex flex-col items-center text-center p-2 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                        className={`group relative flex flex-col items-center text-center p-2 border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                          isSelected
+                            ? 'bg-white border-[#111827] shadow-[3px_3px_0px_#111827]'
+                            : 'bg-transparent border-transparent hover:border-[#111827]/30'
+                        }`}
                       >
-                        {/* Active background pill behind selected item */}
-                        {isSelected && (
-                          <motion.span
-                            layoutId="project-dock-active-bg"
-                            transition={
-                              prefersReducedMotion ? { duration: 0.01 } : SPRING_SNAPPY
-                            }
-                            className="absolute inset-0 rounded-2xl bg-black/[0.045] border border-black/[0.08]"
-                            aria-hidden="true"
-                          />
-                        )}
-
-                        {/* Inner animated tile (hover motion lives on child so pointer target never flickers!) */}
                         <motion.div
                           animate={
                             prefersReducedMotion
                               ? { opacity: isDimmedByHover ? 0.5 : 1 }
                               : {
-                                  scale: isFocused ? 1.07 : isDimmedByHover ? 0.93 : 1,
-                                  y: isFocused ? -4 : 0,
-                                  opacity: isDimmedByHover ? 0.42 : isFocused ? 1 : 0.85,
-                                  filter: isDimmedByHover ? 'blur(4px)' : 'blur(0px)',
+                                  scale: isFocused ? 1.05 : isDimmedByHover ? 0.94 : 1,
+                                  y: isFocused ? -3 : 0,
+                                  opacity: isDimmedByHover ? 0.42 : isFocused ? 1 : 0.88,
+                                  filter: isDimmedByHover ? 'blur(3.5px)' : 'blur(0px)',
                                 }
                           }
                           transition={
                             prefersReducedMotion
                               ? { duration: 0.12 }
-                              : { duration: 0.28, ease: EASE_OUT_EXPO }
+                              : { duration: 0.24, ease: EASE_OUT_EXPO }
                           }
                           className="relative z-10 flex flex-col items-center w-full"
                         >
                           <div
-                            className={`w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-[20px] ${project.iconBg} border overflow-hidden flex items-center justify-center shadow-[0_8px_20px_-8px_rgba(17,17,17,0.16)] transition-shadow duration-200 ${
+                            className={`w-14 h-14 sm:w-16 sm:h-16 ${project.iconBg} border-2 overflow-hidden flex items-center justify-center ${
                               isFocused
-                                ? 'border-[#111111]/30 shadow-[0_14px_28px_-10px_rgba(17,17,17,0.26)]'
-                                : 'border-black/10'
+                                ? 'border-[#111827] shadow-[3px_3px_0px_#111827]'
+                                : 'border-[#111827]/30'
                             }`}
                           >
                             <img
                               src={project.icon}
                               alt={`Ikon ${project.name}`}
-                              width={68}
-                              height={68}
+                              width={64}
+                              height={64}
                               loading="lazy"
                               decoding="async"
                               className={`w-full h-full ${
                                 project.id === 'franz-kafka' || project.id === 'modul-ajar'
                                   ? 'object-cover'
-                                  : 'object-contain p-2'
+                                  : 'object-contain p-1.5'
                               }`}
                             />
                           </div>
 
                           <span
-                            className={`mt-2.5 text-[11px] sm:text-xs font-semibold tracking-tight leading-tight line-clamp-1 ${
-                              isFocused ? 'text-[#111111]' : 'text-neutral-700'
+                            className={`mt-2 text-[11px] sm:text-xs font-bold tracking-tight leading-tight line-clamp-1 ${
+                              isFocused ? 'text-[#111827]' : 'text-neutral-700'
                             }`}
                           >
                             {project.shortName}
                           </span>
-                          <span className="mt-0.5 font-mono text-[10px] text-neutral-500">
+                          <span className="mt-0.5 font-pixel text-[9px] text-neutral-600">
                             {project.year}
                           </span>
                         </motion.div>
@@ -440,50 +484,48 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Bottom Editorial Dossier for Active Project */}
-              <div className="p-5 xs:p-6 sm:p-8 lg:p-11">
+              {/* Bottom Editorial Dossier */}
+              <div className="p-5 xs:p-6 sm:p-8 lg:p-10 bg-white">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={spotlightProject.id}
-                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={
                       prefersReducedMotion
                         ? { opacity: 0, transition: { duration: 0.08 } }
-                        : { opacity: 0, y: -6, transition: { duration: 0.11 } }
+                        : { opacity: 0, y: -6, transition: { duration: 0.1 } }
                     }
                     transition={
                       prefersReducedMotion
                         ? { duration: 0.1 }
-                        : { duration: 0.24, ease: EASE_OUT_EXPO }
+                        : { duration: 0.22, ease: EASE_OUT_EXPO }
                     }
                     className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start"
                   >
-                    {/* Left: Identity, Description, Tech Stack, Actions */}
                     <div className="lg:col-span-6 flex flex-col justify-between">
                       <div>
-                        <h3 className="font-['Playfair_Display'] text-2xl xs:text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#111111] leading-tight">
+                        <h3 className="font-['Playfair_Display'] text-2xl xs:text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#111827] leading-tight">
                           {spotlightProject.name}
                         </h3>
 
-                        <p className="font-mono text-xs text-neutral-600 mt-1.5">
+                        <p className="font-mono text-xs text-[#1D4ED8] font-semibold mt-1.5">
                           {spotlightProject.typeLabel} · {spotlightProject.displayDomain}
                         </p>
 
-                        <p className="font-['Inter'] text-sm sm:text-base font-medium text-neutral-800 mt-3 leading-relaxed">
+                        <p className="font-['Inter'] text-sm sm:text-base font-semibold text-neutral-900 mt-3 leading-relaxed">
                           {spotlightProject.tagline}
                         </p>
 
-                        <p className="font-['Inter'] text-sm text-neutral-600 mt-3 leading-relaxed">
+                        <p className="font-['Inter'] text-sm text-neutral-700 mt-2.5 leading-relaxed">
                           {spotlightProject.summary}
                         </p>
 
-                        {/* Tech Stack */}
-                        <div className="mt-5 flex flex-wrap gap-1.5" aria-label="Teknologi yang digunakan">
+                        <div className="mt-5 flex flex-wrap gap-1.5" aria-label="Teknologi proyek">
                           {spotlightProject.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-1 rounded-lg bg-[#F9F9F9] border border-black/[0.08] font-mono text-[11px] font-medium text-neutral-800"
+                              className="px-2.5 py-1 bg-[#FAF9F5] border border-[#111827]/25 font-mono text-[11px] font-semibold text-[#111827]"
                             >
                               {tech}
                             </span>
@@ -491,14 +533,13 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      {/* Real Working Actions */}
-                      <div className="mt-7 pt-5 border-t border-black/[0.07] flex flex-wrap items-center gap-3">
+                      <div className="mt-7 pt-5 border-t-2 border-[#111827]/10 flex flex-wrap items-center gap-3">
                         {spotlightProject.liveUrl && (
                           <a
                             href={safeExternalUrl(spotlightProject.liveUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                            className="pixel-btn inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] focus-visible:ring-offset-2"
                           >
                             <Globe className="w-4 h-4" aria-hidden="true" />
                             <span>Buka Website</span>
@@ -510,10 +551,10 @@ export default function Projects() {
                           href={safeExternalUrl(spotlightProject.repoUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 ${
+                          className={`pixel-btn inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-xs sm:text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 ${
                             spotlightProject.liveUrl
-                              ? 'border border-neutral-300 bg-white text-neutral-900 hover:bg-[#111111] hover:text-white hover:border-[#111111]'
-                              : 'bg-[#111111] text-white hover:bg-neutral-800'
+                              ? 'bg-[#FAF9F5] text-[#111827] hover:bg-[#FEF08A]'
+                              : 'bg-[#111827] text-white hover:bg-[#1D4ED8]'
                           }`}
                         >
                           <Code2 className="w-4 h-4" aria-hidden="true" />
@@ -527,10 +568,9 @@ export default function Projects() {
                       </div>
                     </div>
 
-                    {/* Right: Verified Live Features Breakdown */}
-                    <div className="lg:col-span-6 rounded-2xl bg-[#FAF9F6] border border-black/[0.07] p-5 sm:p-6">
-                      <h4 className="font-['Inter'] text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-4">
-                        Fitur Utama yang Terpasang di Proyek
+                    <div className="lg:col-span-6 bg-[#FAF9F5] border-2 border-[#111827] shadow-[4px_4px_0px_rgba(17,24,39,0.12)] p-5 sm:p-6">
+                      <h4 className="font-pixel text-[11px] text-[#111827] mb-4">
+                        FITUR UTAMA TERPASANG
                       </h4>
 
                       <ul className="space-y-3">
@@ -538,11 +578,11 @@ export default function Projects() {
                           <li key={idx} className="flex items-start gap-3">
                             <span
                               aria-hidden="true"
-                              className="mt-0.5 w-5 h-5 rounded-full bg-white border border-black/10 flex items-center justify-center flex-none text-[#111111]"
+                              className="mt-0.5 w-5 h-5 bg-[#15803D] text-white border border-[#111827] flex items-center justify-center flex-none"
                             >
                               <Check className="w-3 h-3" />
                             </span>
-                            <span className="font-['Inter'] text-xs sm:text-[13.5px] text-neutral-700 leading-relaxed">
+                            <span className="font-['Inter'] text-xs sm:text-[13.5px] text-neutral-800 leading-relaxed">
                               {point}
                             </span>
                           </li>
