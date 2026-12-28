@@ -447,7 +447,7 @@ export default function KoiPond({ onOpenContact }) {
         pointerRef.current.active = false
       }}
       onClick={handlePondClick}
-      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[520px] sm:min-h-[560px] py-16 sm:py-20 px-4 sm:px-6 flex items-center justify-center overflow-hidden border-b-2 border-[#111827]/12 bg-[#FAF9F5]"
+      className="scroll-mt-16 md:scroll-mt-20 relative w-full max-w-full min-h-[520px] sm:min-h-[560px] pt-16 pb-24 sm:py-20 px-4 sm:px-6 flex items-center justify-center overflow-hidden border-b-2 border-[#111827]/12 bg-[#FAF9F5]"
     >
       {/* Full-bleed ASCII/Pixel-Mosaic Koi Pond Canvas */}
       <canvas
@@ -459,7 +459,7 @@ export default function KoiPond({ onOpenContact }) {
       {/* Central Floating Prompt Card (Koi gracefully part around this box on focus/type!) */}
       <div
         ref={cardRef}
-        className="relative z-10 w-full max-w-xl bg-white/95 pixel-card p-5 sm:p-7"
+        className="relative z-10 w-full max-w-xl bg-white pixel-card p-5 sm:p-7"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <h2

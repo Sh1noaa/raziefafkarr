@@ -197,7 +197,7 @@ export default function Projects() {
             href="https://github.com/Sh1noaa"
             target="_blank"
             rel="noopener noreferrer"
-            className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-white text-[#111827] hover:bg-[#111827] hover:text-white text-sm font-semibold self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-white text-[#111827] hover:bg-[#111827] hover:text-white text-sm font-semibold self-start md:self-auto lg:mr-32 2xl:mr-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
           >
             <Code2 className="w-4 h-4" aria-hidden="true" />
             <span>GitHub Sh1noaa</span>

@@ -3,13 +3,13 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 // Calm weighted Verlet rope physics: zero detachment, horizontal illustrated/pixel-sticker badge (Ref Image 1)
 const NODE_COUNT = 7
-const SEG_LEN = 16
+const SEG_LEN = 14
 const TOTAL_LEN = (NODE_COUNT - 1) * SEG_LEN
 const MAX_STRETCH_LEN = TOTAL_LEN * 1.18
-const CARD_W = 166
-const CARD_H = 122
+const CARD_W = 148
+const CARD_H = 110
 const CLASP_PIN_Y = 14
-const ANCHOR_RIGHT_OFFSET = 94
+const ANCHOR_RIGHT_OFFSET = 84
 
 const FLIP_SPRING = {
   type: 'spring',

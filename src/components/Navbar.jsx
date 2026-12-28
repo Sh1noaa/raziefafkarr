@@ -125,7 +125,7 @@ export default function Navbar({ onOpenContact }) {
   }
 
   return (
-    <header className="sticky top-0 w-full max-w-full py-2.5 md:py-3 px-4 sm:px-6 md:px-10 lg:pl-14 lg:pr-48 2xl:px-20 z-40 bg-[#FAF9F5]/95 border-b-2 border-[#111827]/12 transition-colors flex-none">
+    <header className="sticky top-0 w-full max-w-full py-2.5 md:py-3 px-4 sm:px-6 md:px-10 lg:pl-14 lg:pr-44 2xl:px-20 z-40 bg-[#FAF9F5] border-b-2 border-[#111827]/12 transition-colors flex-none">
       <nav
         aria-label="Navigasi Utama"
         className="max-w-7xl mx-auto flex items-center justify-between gap-2 w-full"
