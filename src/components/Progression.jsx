@@ -2,8 +2,9 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, Download, ExternalLink, RotateCw, Folder, Search } from 'lucide-react'
 import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
+import AstroLeadership from './AstroLeadership'
 
-// Retro Pixel Browser Journey & Education Profile Window (Zero Photos: Pure Emblem & Speech Bubbles)
+// Retro Pixel Browser Education Window (Official School Logos + Pixel "?" Mystery Block for University)
 const EDUCATION_STAGES = [
   {
     id: 'smk',
@@ -14,7 +15,8 @@ const EDUCATION_STAGES = [
     period: '2024 - Sekarang',
     city: 'Purwakarta',
     stars: 5,
-    emblemBg: '#1D4ED8',
+    logoSrc: '/schools/smkn2-purwakarta.webp',
+    logoAlt: 'Logo resmi SMK Negeri 2 Purwakarta',
     desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, pengembangan aplikasi web full-stack, mobile Flutter, eksperimen Raspberry Pi IoT, serta PKL resmi di Diskominfo Purwakarta.',
     bubbles: [
       { label: 'JURUSAN', value: 'RPL FULL-STACK', bg: '#E2F93B' },
@@ -31,7 +33,8 @@ const EDUCATION_STAGES = [
     period: '2021 - 2024',
     city: 'Purwakarta',
     stars: 4,
-    emblemBg: '#0369A1',
+    logoSrc: '/schools/smpn1-purwakarta.webp',
+    logoAlt: 'Logo resmi SMP Negeri 1 Purwakarta',
     desc: 'Mulai aktif dalam dinamika organisasi kesiswaan, public speaking, manajemen kegiatan sekolah, serta fondasi kuat kerja sama tim dan logika.',
     bubbles: [
       { label: 'FOKUS', value: 'PUBLIC SPEAKING', bg: '#E2F93B' },
@@ -48,7 +51,8 @@ const EDUCATION_STAGES = [
     period: '2015 - 2021',
     city: 'Purwakarta',
     stars: 4,
-    emblemBg: '#15803D',
+    logoSrc: '/schools/sdit-almanar.webp',
+    logoAlt: 'Logo resmi SDIT Al-Manar Purwakarta',
     desc: 'Fondasi awal karakter, kedisiplinan belajar, kemandirian, dan pembentukan nilai budi pekerti yang kokoh sejak sekolah dasar.',
     bubbles: [
       { label: 'DASAR', value: 'KARAKTER & ADAB', bg: '#E2F93B' },
@@ -58,68 +62,21 @@ const EDUCATION_STAGES = [
   },
   {
     id: 'next',
-    tabLabel: 'NEXT',
+    tabLabel: 'NEXT ?',
     code: 'STAGE 04',
-    school: 'Target Perguruan Tinggi & Karir',
+    school: 'Target Perguruan Tinggi',
     major: 'Software Engineering & CyberSec',
     period: '2027+',
-    city: 'Nasional / Global',
+    city: 'Coming Soon',
     stars: 5,
-    emblemBg: '#C2410C',
+    logoSrc: null,
+    logoAlt: 'Misteri target perguruan tinggi berikutnya',
     desc: 'Mempersiapkan gerbang perguruan tinggi dan proyek rekayasa perangkat lunak berskala lebih luas dengan pondasi keamanan siber dan arsitektur bersih.',
     bubbles: [
       { label: 'TARGET', value: 'PTN / KEDINASAN', bg: '#E2F93B' },
       { label: 'BIDANG', value: 'SOFTWARE & IOT', bg: '#4ADE80' },
-      { label: 'STATUS', value: 'SIAP BERKARYA', bg: '#7DD3FC' },
+      { label: 'STATUS', value: 'LOCKED IN', bg: '#7DD3FC' },
     ],
-  },
-]
-
-const LEADERSHIP_MANDATES = [
-  {
-    id: 'pasusja',
-    code: 'CADET-01',
-    title: 'Leadership Coordinator',
-    sub: 'School Cadet Program (~1.600 siswa)',
-    period: '2026',
-    tag: 'SYSTEMS',
-    accent: '#C2410C',
-  },
-  {
-    id: 'osis',
-    code: 'OSIS-02',
-    title: 'Sekretaris Umum OSIS',
-    sub: 'SMKN 2 Purwakarta',
-    period: '2025 - 2026',
-    tag: 'GOVERN',
-    accent: '#1D4ED8',
-  },
-  {
-    id: 'gpw',
-    code: 'GPW-03',
-    title: 'Battalion Leader',
-    sub: 'Gapura Panca Waluya (~200 peserta)',
-    period: '2025',
-    tag: 'COMMAND',
-    accent: '#B45309',
-  },
-  {
-    id: 'scout',
-    code: 'SCOUT-04',
-    title: 'Scout Secretary & Pradana',
-    sub: 'Admin Records & Correspondence',
-    period: '2025 - 2026',
-    tag: 'FIELD OPS',
-    accent: '#0369A1',
-  },
-  {
-    id: 'garuda',
-    code: 'GARUDA-05',
-    title: 'Ketua Garuda Penegak',
-    sub: 'Highest Scout Rank 2026',
-    period: '2026',
-    tag: 'HONOR RANK',
-    accent: '#15803D',
   },
 ]
 
@@ -189,62 +146,43 @@ const TOEFL_SECTIONS = [
   { label: 'Reading Comprehension', score: 59, max: 67 },
 ]
 
-// Pure Pixel School Stage Emblem (Zero Photos in Education Browser!)
-function PixelEducationEmblem({ stageId }) {
-  if (stageId === 'smk') {
-    return (
-      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
-        {/* Retro Dev Computer Monitor */}
-        <rect x="2" y="3" width="20" height="14" fill="#0F172A" />
-        <rect x="4" y="5" width="16" height="10" fill="#1D4ED8" />
-        <rect x="6" y="7" width="6" height="2" fill="#FDE047" />
-        <rect x="6" y="10" width="10" height="2" fill="#4ADE80" />
-        <rect x="6" y="13" width="5" height="1" fill="#93C5FD" />
-        <rect x="9" y="17" width="6" height="2" fill="#475569" />
-        <rect x="6" y="19" width="12" height="2" fill="#0F172A" />
-      </svg>
-    )
-  }
-  if (stageId === 'smp') {
-    return (
-      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
-        {/* Open Study Book & Sparkle */}
-        <rect x="2" y="6" width="20" height="13" fill="#0F172A" />
-        <rect x="3" y="7" width="8" height="11" fill="#FEF9C3" />
-        <rect x="13" y="7" width="8" height="11" fill="#FFFFFF" />
-        <rect x="11" y="7" width="2" height="11" fill="#0369A1" />
-        <rect x="5" y="9" width="4" height="1" fill="#0F172A" />
-        <rect x="5" y="12" width="5" height="1" fill="#0369A1" />
-        <rect x="15" y="9" width="4" height="1" fill="#0F172A" />
-        <rect x="15" y="12" width="4" height="1" fill="#0369A1" />
-        <rect x="11" y="2" width="2" height="3" fill="#FDE047" />
-        <rect x="10" y="3" width="4" height="1" fill="#FDE047" />
-      </svg>
-    )
-  }
-  if (stageId === 'sd') {
-    return (
-      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
-        {/* Cozy Pixel Schoolhouse & Sprout */}
-        <polygon points="12,3 3,11 21,11" fill="#E0532C" stroke="#0F172A" strokeWidth="1.5" />
-        <rect x="5" y="11" width="14" height="9" fill="#FFFDF7" stroke="#0F172A" strokeWidth="1.5" />
-        <rect x="10" y="14" width="4" height="6" fill="#78350F" />
-        <rect x="7" y="13" width="2" height="2" fill="#38BDF8" />
-        <rect x="15" y="13" width="2" height="2" fill="#38BDF8" />
-      </svg>
-    )
-  }
+// Retro Pixel "?" Mystery Block for Target Perguruan Tinggi
+function PixelMysteryQuestionMark() {
   return (
-    <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
-      {/* Pixel Rocket Launching to Next Chapter */}
-      <rect x="10" y="3" width="4" height="2" fill="#E0532C" />
-      <rect x="9" y="5" width="6" height="10" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.5" />
-      <rect x="11" y="8" width="2" height="2" fill="#38BDF8" />
-      <rect x="6" y="12" width="3" height="4" fill="#1D4ED8" />
-      <rect x="15" y="12" width="3" height="4" fill="#1D4ED8" />
-      <rect x="10" y="16" width="4" height="3" fill="#F59E0B" />
-      <rect x="11" y="19" width="2" height="2" fill="#FDE047" />
-    </svg>
+    <div className="relative w-32 h-32 bg-[#0F172A] border-[4px] border-[#0F172A] shadow-[4px_4px_0px_#1D4ED8] flex items-center justify-center overflow-hidden">
+      {/* Corner Pixel Rivets */}
+      <span aria-hidden="true" className="w-2 h-2 bg-[#38BDF8] absolute top-2 left-2" />
+      <span aria-hidden="true" className="w-2 h-2 bg-[#38BDF8] absolute top-2 right-2" />
+      <span aria-hidden="true" className="w-2 h-2 bg-[#38BDF8] absolute bottom-2 left-2" />
+      <span aria-hidden="true" className="w-2 h-2 bg-[#38BDF8] absolute bottom-2 right-2" />
+
+      {/* Crisp Chunky 8-Bit Pixel "?" */}
+      <svg
+        width="76"
+        height="76"
+        viewBox="0 0 16 16"
+        className="pixelated animate-pixel-bob select-none"
+        role="img"
+        aria-label="Tanda tanya pixel target perguruan tinggi"
+      >
+        {/* Drop shadow */}
+        <rect x="6" y="3" width="6" height="2" fill="#92400E" />
+        <rect x="10" y="5" width="3" height="3" fill="#92400E" />
+        <rect x="8" y="8" width="3" height="2" fill="#92400E" />
+        <rect x="7" y="10" width="3" height="2" fill="#92400E" />
+        <rect x="7" y="13" width="3" height="2" fill="#92400E" />
+        {/* Bright sunlit gold "?" */}
+        <rect x="5" y="2" width="6" height="2" fill="#FDE047" />
+        <rect x="4" y="3" width="2" height="2" fill="#FDE047" />
+        <rect x="9" y="4" width="3" height="3" fill="#FDE047" />
+        <rect x="7" y="7" width="3" height="2" fill="#FDE047" />
+        <rect x="6" y="9" width="3" height="2" fill="#FDE047" />
+        <rect x="6" y="12" width="3" height="2" fill="#FDE047" />
+        {/* Shine highlight */}
+        <rect x="5" y="2" width="4" height="1" fill="#FFFBEB" />
+        <rect x="6" y="12" width="2" height="1" fill="#FFFBEB" />
+      </svg>
+    </div>
   )
 }
 
@@ -431,14 +369,25 @@ function RetroJourneyBrowser() {
                   </span>
                 </div>
 
-                {/* Pure Pixel Emblem Display (Zero Photos Here!) */}
+                {/* Official School Logo OR Pixel "?" Mystery Block for University */}
                 <div className="relative aspect-[4/3.6] pixel-checker-bg border-2 border-[#0F172A] flex flex-col items-center justify-center p-5 text-center">
-                  <div
-                    className="w-28 h-28 border-[3px] border-[#0F172A] shadow-[4px_4px_0px_#0F172A] flex items-center justify-center mb-3"
-                    style={{ backgroundColor: activeStage.emblemBg }}
-                  >
-                    <PixelEducationEmblem stageId={activeStage.id} />
-                  </div>
+                  {activeStage.logoSrc ? (
+                    <div className="w-36 h-36 bg-white border-[3px] border-[#0F172A] shadow-[4px_4px_0px_#0F172A] flex items-center justify-center p-3 mb-3">
+                      <img
+                        src={activeStage.logoSrc}
+                        alt={activeStage.logoAlt}
+                        width={128}
+                        height={128}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="mb-3">
+                      <PixelMysteryQuestionMark />
+                    </div>
+                  )}
                   <span className="px-3 py-1 bg-[#FAF9F5] border-2 border-[#0F172A] font-pixel text-sm text-[#0F172A]">
                     {activeStage.period}
                   </span>
@@ -566,53 +515,8 @@ export default function Progression() {
           </PixelReveal>
         </div>
 
-        {/* CHAPTER: GUILD LEADERSHIP (Clean 3-Col Grid, zero unnecessary search bar!) */}
-        <div>
-          <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 mb-8">
-            <div>
-              <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
-                LEADERSHIP MANDATES
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-700 mt-2">
-                Lima mandat kepemimpinan lintas organisasi siswa, taruna, dan pramuka.
-              </p>
-            </div>
-            <span className="font-pixel text-sm text-[#1D4ED8]">
-              5 ACTIVE &amp; PAST ROLES
-            </span>
-          </PixelReveal>
-
-          <StaggerGroup stagger={0.075} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LEADERSHIP_MANDATES.map((card, idx) => (
-              <StaggerItem key={card.id} variant={idx % 2 === 0 ? 'left' : 'right'}>
-                <div className="h-full pixel-window bg-white p-5 sm:p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span
-                        className="w-4 h-4 flex-none border-2 border-[#111827]"
-                        style={{ backgroundColor: card.accent }}
-                        aria-hidden="true"
-                      />
-                      <span className="font-pixel text-sm text-neutral-700">{card.code}</span>
-                    </div>
-
-                    <h4 className="font-arcade text-xl text-[#111827] leading-snug">
-                      {card.title}
-                    </h4>
-                    <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
-                      {card.sub}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t-2 border-[#111827]/12 flex items-center justify-between font-pixel text-sm">
-                    <span className="text-[#1D4ED8]">{card.tag}</span>
-                    <span className="text-neutral-700">{card.period}</span>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
+        {/* CHAPTER: ASTRO SPACE-SHOOTER LEADERSHIP ARCADE CABINET (Replaces 3-Col Card Grid!) */}
+        <AstroLeadership />
 
         {/* CHAPTER: TROPHY CABINET (WCAG AA/AAA Contrast Fixed!) */}
         <div id="prestasi" aria-label="Prestasi dan Penghargaan Razief Afkar Rusli" className="scroll-mt-20">

@@ -93,6 +93,30 @@ export function playSwipeSfx() {
   }
 }
 
+// 1986 Arcade Starfighter Twin Laser Pew SFX
+export function playLaserSfx() {
+  const ctx = getAudioContext()
+  if (!ctx) return
+  try {
+    const now = ctx.currentTime
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'sawtooth'
+    osc.frequency.setValueAtTime(1180, now)
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.12)
+
+    gain.gain.setValueAtTime(0.05, now)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.14)
+  } catch {
+    // Ignore audio context errors
+  }
+}
+
 // Cozy 8-bit chiptune loop for Studio Boombox
 const MELODY_NOTES = [
   523.25, 659.25, 783.99, 659.25,

@@ -286,6 +286,15 @@ body {
   animation: brickBump 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* SEGA 1986 Astro Warrior Red-Orange 3D Extruded Arcade Title */
+.astro-title-shadow {
+  color: #FFFFFF;
+  text-shadow:
+    2px 2px 0px #F59E0B,
+    4px 4px 0px #DC2626,
+    6px 6px 0px #7F1D1D;
+}
+
 /* Crisp Sunlit Gold Outlined Arcade Title (Reference Character Select) */
 .pixel-gold-title {
   color: #FDE047;
