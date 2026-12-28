@@ -80,10 +80,12 @@ function buildContacts(emailAddress) {
 
 export default function ContactModal({ isOpen, onClose }) {
   const [copiedId, setCopiedId] = useState(null)
+  const [copyStatusMsg, setCopyStatusMsg] = useState('')
   const contacts = useMemo(
     () => buildContacts(decodeObfuscatedEmail(EMAIL_USER_CODES, EMAIL_DOMAIN_CODES)),
     []
   )
+  const dialogRef = useRef(null)
   const closeBtnRef = useRef(null)
   const copyTimerRef = useRef(null)
   const previousFocusRef = useRef(null)
@@ -92,10 +94,33 @@ export default function ContactModal({ isOpen, onClose }) {
     if (!isOpen) return
 
     previousFocusRef.current = document.activeElement
+    const rootEl = document.getElementById('root')
+    if (rootEl) rootEl.setAttribute('inert', '')
+
     const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 30)
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = [
+          ...dialogRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          ),
+        ]
+        if (focusables.length === 0) return
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
 
     const originalOverflow = document.body.style.overflow
@@ -104,6 +129,7 @@ export default function ContactModal({ isOpen, onClose }) {
 
     return () => {
       clearTimeout(focusTimer)
+      if (rootEl) rootEl.removeAttribute('inert')
       document.body.style.overflow = originalOverflow
       window.removeEventListener('keydown', handleKeyDown)
       if (previousFocusRef.current instanceof HTMLElement) {
@@ -147,10 +173,14 @@ export default function ContactModal({ isOpen, onClose }) {
 
     if (success) {
       setCopiedId(id)
+      setCopyStatusMsg(`Tersalin: ${text}`)
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
       copyTimerRef.current = setTimeout(() => {
         setCopiedId((prev) => (prev === id ? null : prev))
-      }, 2000)
+        setCopyStatusMsg('')
+      }, 2200)
+    } else {
+      setCopyStatusMsg('Gagal menyalin otomatis. Pilih teks secara manual.')
     }
   }
 
@@ -165,6 +195,7 @@ export default function ContactModal({ isOpen, onClose }) {
       />
 
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
@@ -201,6 +232,7 @@ export default function ContactModal({ isOpen, onClose }) {
           <div className="space-y-2.5">
             {contacts.map((item) => {
               const isCopied = copiedId === item.id
+              const isMailto = item.id === 'email'
 
               return (
                 <div
@@ -209,8 +241,8 @@ export default function ContactModal({ isOpen, onClose }) {
                 >
                   <a
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isMailto ? undefined : '_blank'}
+                    rel={isMailto ? undefined : 'noopener noreferrer'}
                     className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                   >
                     <div
@@ -219,9 +251,10 @@ export default function ContactModal({ isOpen, onClose }) {
                       {item.icon}
                     </div>
 
-                    <div className="min-w-0">
-                      <span className="font-pixel text-base text-[#111827] block leading-tight">
-                        {item.name}
+                    <div className="min-w-0 flex-1">
+                      <span className="font-pixel text-base text-[#111827] flex items-center gap-1 leading-tight">
+                        <span>{item.name}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#1D4ED8]" aria-hidden="true" />
                       </span>
                       <p className="text-sm text-neutral-800 truncate mt-0.5">
                         {item.handle}
@@ -232,41 +265,33 @@ export default function ContactModal({ isOpen, onClose }) {
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-1.5 flex-none">
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(item.id, item.copyValue)}
-                      aria-label={`Salin ${item.name} (${item.handle})`}
-                      title={`Salin ${item.name}`}
-                      className={`min-w-[44px] min-h-[44px] px-2 border-2 border-[#111827] font-pixel text-xs transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                        isCopied
-                          ? 'bg-[#15803D] text-white'
-                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
-                      }`}
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="w-4 h-4" aria-hidden="true" />
-                          <span>OK</span>
-                        </>
-                      ) : (
-                        <Copy className="w-4 h-4" aria-hidden="true" />
-                      )}
-                    </button>
-
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Buka ${item.name}`}
-                      className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                    >
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(item.id, item.copyValue)}
+                    aria-label={`Salin ${item.name} (${item.handle})`}
+                    title={`Salin ${item.name}`}
+                    className={`min-w-[44px] min-h-[44px] px-2.5 border-2 border-[#111827] font-pixel text-xs transition-colors flex items-center justify-center gap-1 flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      isCopied
+                        ? 'bg-[#15803D] text-white'
+                        : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
+                    }`}
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-4 h-4" aria-hidden="true" />
+                        <span>OK</span>
+                      </>
+                    ) : (
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
                 </div>
               )
             })}
+          </div>
+
+          <div role="status" aria-live="polite" className="sr-only">
+            {copyStatusMsg}
           </div>
 
           <div className="mt-4 pt-3.5 border-t-2 border-[#111827]/15 flex items-center justify-between gap-2 text-xs text-neutral-700">
@@ -274,7 +299,7 @@ export default function ContactModal({ isOpen, onClose }) {
               <MessageSquare className="w-3.5 h-3.5 text-[#1D4ED8] flex-none" aria-hidden="true" />
               <span>Terbuka untuk kolaborasi &amp; diskusi</span>
             </span>
-            <span className="font-pixel text-[9px] text-neutral-700 flex-none">
+            <span className="font-pixel text-xs text-neutral-700 flex-none">
               PURWAKARTA
             </span>
           </div>

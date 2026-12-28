@@ -7,6 +7,7 @@ import KoiPond from './components/KoiPond'
 import ContactModal from './components/ContactModal'
 import QuickDock from './components/QuickDock'
 import LanyardBadge from './components/LanyardBadge'
+import ScrollCompanion from './components/ScrollCompanion'
 import { PixelBlend, PixelReveal } from './components/PixelMotion'
 
 const About = lazy(() => import('./components/About'))
@@ -136,6 +137,8 @@ export default function App() {
 
       <LanyardBadge />
 
+      <ScrollCompanion />
+
       <main id="main-content" className="flex-1 flex flex-col w-full max-w-full">
         {/* WORLD 01: SUNLIT PIXEL MEADOW (Bottom of canvas dithers directly into #FAF9F5!) */}
         <div id="home" className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full">
@@ -155,18 +158,18 @@ export default function App() {
           </Suspense>
         </SectionErrorBoundary>
 
-        {/* Seamless Pixel Dither Transition: Studio (#F2EFE4) -> Character-Select Sky (#CFEBFF) */}
-        <PixelBlend stops={['#F2EFE4', '#CFEBFF']} heightClass="h-14 sm:h-20" />
+        {/* Seamless Pixel Dither Transition: Studio (#F2EFE4) -> Mario Arcade Meadow (#4FA845) */}
+        <PixelBlend stops={['#F2EFE4', '#72C45B', '#4FA845']} heightClass="h-14 sm:h-20" />
 
-        {/* WORLD 04: CHARACTER-SELECT PIXEL PROJECTS STAGE + MARIO VICTORY JUMP */}
+        {/* WORLD 04: FULL 3D INTERACTIVE CHARACTER-SELECT PROJECTS CAROUSEL */}
         <SectionErrorBoundary label="Projects">
           <Suspense fallback={<SectionFallback label="Projects" />}>
             <Projects />
           </Suspense>
         </SectionErrorBoundary>
 
-        {/* Seamless Pixel Dither Transition: Stage Soil (#8B5A2B) -> Warm Quest Parchment (#F7F2E6) */}
-        <PixelBlend stops={['#8B5A2B', '#C9A87C', '#F7F2E6']} heightClass="h-14 sm:h-20" />
+        {/* Seamless Pixel Dither Transition: Underground Blue Brick (#1E3A8A) -> Journey Parchment (#F7F2E6) */}
+        <PixelBlend stops={['#1E3A8A', '#60A5FA', '#F7F2E6']} heightClass="h-14 sm:h-20" />
 
         {/* WORLD 05: OVERWORLD QUEST MAP, GUILD LEADERSHIP, TROPHIES, PKL & TOEFL 557 (#F7F2E6) */}
         <SectionErrorBoundary label="Progression">

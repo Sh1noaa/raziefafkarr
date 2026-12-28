@@ -198,11 +198,57 @@ body {
     1px 1px 0px #111827;
 }
 
-/* 3D Extruded Arcade Title Text Shadow */
+/* 4-Way Dark Outlined Arcade Title Text Shadow (High contrast over bright clouds) */
 .pixel-title-shadow {
   text-shadow:
-    3px 3px 0px #0F172A,
-    5px 5px 0px rgba(15, 23, 42, 0.42);
+    -2px -2px 0px #0F172A,
+     2px -2px 0px #0F172A,
+    -2px  2px 0px #0F172A,
+     2px  2px 0px #0F172A,
+     4px  4px 0px #0F172A;
+}
+
+/* True 3D Character-Select Carousel Stage Utilities */
+.stage-3d-scene {
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+}
+
+.stage-3d-preserve {
+  transform-style: preserve-3d;
+}
+
+/* Retro Transparent Checkered Backdrop (Inspired by Retro Pixel Browser Profile Ref) */
+.pixel-checker-bg {
+  background-color: #FFFFFF;
+  background-image: conic-gradient(
+    #CBD5E1 90deg,
+    #FFFFFF 90deg 180deg,
+    #CBD5E1 180deg 270deg,
+    #FFFFFF 270deg
+  );
+  background-size: 16px 16px;
+}
+
+/* Mario World Subtle Grass Grid Pattern */
+.pixel-mario-meadow {
+  background-color: #4FA845;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 2px, transparent 2px),
+    radial-gradient(rgba(15, 23, 42, 0.08) 2px, transparent 2px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+@keyframes brickBump {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-10px); }
+  70% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-brick-bump {
+  animation: brickBump 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Crisp Sunlit Gold Outlined Arcade Title (Reference Character Select) */
@@ -399,21 +445,30 @@ body {
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  header,
+  canvas,
+  .print\:hidden {
+    display: none !important;
   }
-  #printable-resume,
-  #printable-resume * {
-    visibility: visible;
-  }
-  #printable-resume {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: auto;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    border: none !important;
+
+  html,
+  body,
+  #root,
+  section {
+    background: #FFFFFF !important;
+    color: #111827 !important;
     overflow: visible !important;
+    min-height: auto !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .pixel-window,
+  .pixel-window-dark,
+  .pixel-cobalt-panel {
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #CBD5E1 !important;
   }
 }

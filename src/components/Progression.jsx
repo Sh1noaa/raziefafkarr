@@ -1,56 +1,81 @@
 import React, { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { Search, Check, X, Download, ExternalLink, RotateCcw } from 'lucide-react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { Check, Download, ExternalLink, RotateCw, Folder, Search } from 'lucide-react'
 import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
-const ACADEMIC_NODES = [
+// Retro Pixel Browser Journey & Education Profile Window (Ref Image 1)
+const EDUCATION_STAGES = [
   {
-    id: 1,
-    stage: 'STAGE 01',
-    school: 'SDIT Al-Manar',
-    level: 'Early Education',
-    period: '2015 - 2021',
-    desc: 'Fondasi dasar karakter, kedisiplinan belajar, dan pembentukan nilai budi pekerti yang kokoh.',
-    isPlaceholder: false,
-    mapX: 120,
-    mapY: 112,
-    accent: '#4D9E3F',
-  },
-  {
-    id: 2,
-    stage: 'STAGE 02',
-    school: 'SMP Negeri 1 Purwakarta',
-    level: 'Middle School',
-    period: '2021 - 2024',
-    desc: 'Mulai aktif dalam dinamika organisasi kesiswaan, public speaking, dan kerja sama tim.',
-    isPlaceholder: false,
-    mapX: 335,
-    mapY: 78,
-    accent: '#0284C7',
-  },
-  {
-    id: 3,
-    stage: 'STAGE 03',
+    id: 'smk',
+    tabLabel: 'SMKN 2',
     school: 'SMK Negeri 2 Purwakarta',
-    level: 'Software Engineering (RPL)',
-    period: '2024 - Present',
-    desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, pengembangan full-stack web, mobile, IoT Raspberry Pi, serta PKL di Diskominfo Purwakarta.',
-    isPlaceholder: false,
-    mapX: 565,
-    mapY: 108,
-    accent: '#1D4ED8',
+    major: 'Rekayasa Perangkat Lunak (RPL)',
+    period: '2024 - Sekarang',
+    city: 'Purwakarta',
+    stars: 5,
+    photoWebp: '/profile-school.webp',
+    photoFallback: '/profile-school.jpg',
+    photoAlt: 'Razief Afkar Rusli di SMK Negeri 2 Purwakarta',
+    desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, pengembangan aplikasi web full-stack, mobile Flutter, eksperimen Raspberry Pi IoT, serta PKL resmi di Diskominfo Purwakarta.',
+    bubbles: [
+      { label: 'JURUSAN', value: 'RPL FULL-STACK', bg: '#E2F93B' },
+      { label: 'MAGANG', value: 'PKL DISKOMINFO', bg: '#4ADE80' },
+      { label: 'SKOR', value: 'TOEFL 557', bg: '#7DD3FC' },
+    ],
   },
   {
-    id: 4,
-    stage: 'NEXT WARP',
-    school: '???',
-    level: 'Next Chapter',
-    period: 'Future Horizon',
-    desc: 'Gerbang perguruan tinggi dan eksplorasi teknologi berskala nasional maupun internasional yang sedang dipersiapkan.',
-    isPlaceholder: true,
-    mapX: 780,
-    mapY: 74,
-    accent: '#E0532C',
+    id: 'smp',
+    tabLabel: 'SMPN 1',
+    school: 'SMP Negeri 1 Purwakarta',
+    major: 'Pendidikan Menengah & Organisasi',
+    period: '2021 - 2024',
+    city: 'Purwakarta',
+    stars: 4,
+    photoWebp: '/profile-batik.webp',
+    photoFallback: '/profile-batik.jpg',
+    photoAlt: 'Razief Afkar Rusli saat masa kepemimpinan siswa',
+    desc: 'Mulai aktif dalam dinamika organisasi kesiswaan, public speaking, manajemen kegiatan sekolah, serta fondasi kuat kerja sama tim dan logika.',
+    bubbles: [
+      { label: 'FOKUS', value: 'PUBLIC SPEAKING', bg: '#E2F93B' },
+      { label: 'AKTIF', value: 'ORGANISASI SISWA', bg: '#4ADE80' },
+      { label: 'KOTA', value: 'PURWAKARTA', bg: '#7DD3FC' },
+    ],
+  },
+  {
+    id: 'sd',
+    tabLabel: 'SDIT',
+    school: 'SDIT Al-Manar Purwakarta',
+    major: 'Pendidikan Dasar & Karakter',
+    period: '2015 - 2021',
+    city: 'Purwakarta',
+    stars: 4,
+    photoWebp: '/profile-party.webp',
+    photoFallback: '/profile-party.jpg',
+    photoAlt: 'Momen kebersamaan Razief Afkar Rusli',
+    desc: 'Fondasi awal karakter, kedisiplinan belajar, kemandirian, dan pembentukan nilai budi pekerti yang kokoh sejak sekolah dasar.',
+    bubbles: [
+      { label: 'DASAR', value: 'KARAKTER & ADAB', bg: '#E2F93B' },
+      { label: 'DISIPLIN', value: 'BELAJAR MANDIRI', bg: '#4ADE80' },
+      { label: 'KOTA', value: 'PURWAKARTA', bg: '#7DD3FC' },
+    ],
+  },
+  {
+    id: 'next',
+    tabLabel: 'NEXT',
+    school: 'Target Perguruan Tinggi & Karir',
+    major: 'Software Engineering & CyberSec',
+    period: '2027+',
+    city: 'Nasional / Global',
+    stars: 5,
+    photoWebp: '/profile-sporty.webp',
+    photoFallback: '/profile-sporty.jpg',
+    photoAlt: 'Razief Afkar Rusli bersiap menuju tahap pendidikan tinggi',
+    desc: 'Mempersiapkan gerbang perguruan tinggi dan proyek rekayasa perangkat lunak berskala lebih luas dengan pondasi keamanan siber dan arsitektur bersih.',
+    bubbles: [
+      { label: 'TARGET', value: 'PTN / KEDINASAN', bg: '#E2F93B' },
+      { label: 'BIDANG', value: 'SOFTWARE & IOT', bg: '#4ADE80' },
+      { label: 'STATUS', value: 'SIAP BERKARYA', bg: '#7DD3FC' },
+    ],
   },
 ]
 
@@ -62,8 +87,7 @@ const LEADERSHIP_MANDATES = [
     sub: 'School Cadet Program (~1.600 siswa)',
     period: '2026',
     tag: 'SYSTEMS',
-    accent: '#E0532C',
-    keywords: 'pasusja ketua umum cadet leadership coordinator 1600 organisasi 2026',
+    accent: '#C2410C',
   },
   {
     id: 'osis',
@@ -73,7 +97,6 @@ const LEADERSHIP_MANDATES = [
     period: '2025 - 2026',
     tag: 'GOVERN',
     accent: '#1D4ED8',
-    keywords: 'osis sekretaris umum administration governance smkn 2 purwakarta 2025 2026',
   },
   {
     id: 'gpw',
@@ -82,8 +105,7 @@ const LEADERSHIP_MANDATES = [
     sub: 'Gapura Panca Waluya (~200 peserta)',
     period: '2025',
     tag: 'COMMAND',
-    accent: '#D97706',
-    keywords: 'battalion leader gapura panca waluya jawa barat 200 xtik tech 2025',
+    accent: '#B45309',
   },
   {
     id: 'scout',
@@ -92,8 +114,7 @@ const LEADERSHIP_MANDATES = [
     sub: 'Admin Records & Correspondence',
     period: '2025 - 2026',
     tag: 'FIELD OPS',
-    accent: '#0284C7',
-    keywords: 'pramuka scout secretary pradana krani gajah mada field ops 2025 2026',
+    accent: '#0369A1',
   },
   {
     id: 'garuda',
@@ -103,10 +124,10 @@ const LEADERSHIP_MANDATES = [
     period: '2026',
     tag: 'HONOR RANK',
     accent: '#15803D',
-    keywords: 'garuda penegak pramuka scout honor rank ketua 2026',
   },
 ]
 
+// Accessible WCAG AA/AAA badge colors (Fixed F34!)
 const HONORS = [
   {
     id: 'arjuna',
@@ -114,6 +135,7 @@ const HONORS = [
     title: 'Juara Umum Arjuna',
     subtitle: 'Olimpiade Prestasi Pelajar Nasional',
     accent: '#F59E0B',
+    badgeText: '#0F172A',
     badge: '3 GOLD',
     bullets: [
       'Medali Emas: Bidang Informatika & Logika',
@@ -127,6 +149,7 @@ const HONORS = [
     title: 'Juara Umum LOGICFEST',
     subtitle: 'Kompetisi Teknologi Informasi & AI',
     accent: '#1D4ED8',
+    badgeText: '#FFFFFF',
     badge: 'WINNER',
     bullets: [
       'Medali Perak: AI Implementation & Solution',
@@ -139,7 +162,8 @@ const HONORS = [
     num: '03',
     title: 'Juara Harapan 2 Quick Math Vol 2',
     subtitle: 'Speed Arithmetic & Problem Solving',
-    accent: '#0284C7',
+    accent: '#0369A1',
+    badgeText: '#FFFFFF',
     badge: '96% ACC',
     bullets: [
       'Menyelesaikan 100 soal dalam 10 menit',
@@ -153,6 +177,7 @@ const HONORS = [
     title: 'Purna Gapura Pancawaluya VII',
     subtitle: 'Ksatrian Marinir Cilandak, Korps Marinir TNI AL',
     accent: '#15803D',
+    badgeText: '#FFFFFF',
     badge: 'CADET',
     bullets: [
       'Latihan dasar kepemimpinan & ketahanan fisik',
@@ -181,190 +206,276 @@ function PixelTrophyIcon({ accent }) {
   )
 }
 
-function PixelOverworldMap({ activeNodeId, onSelectNode }) {
-  const activeNode = ACADEMIC_NODES.find((n) => n.id === activeNodeId) || ACADEMIC_NODES[2]
+// Retro Pixel Sunflower sprouting on bottom-left of Retro Browser Portrait (Ref Image 1!)
+function PixelSunflower() {
+  return (
+    <svg width="32" height="44" viewBox="0 0 12 16" className="pixelated select-none" aria-hidden="true">
+      <rect x="5" y="9" width="2" height="7" fill="#15803D" />
+      <rect x="3" y="12" width="2" height="2" fill="#22C55E" />
+      <rect x="7" y="11" width="2" height="2" fill="#22C55E" />
+      {/* Petals */}
+      <rect x="4" y="1" width="4" height="2" fill="#FACC15" />
+      <rect x="4" y="7" width="4" height="2" fill="#FACC15" />
+      <rect x="2" y="3" width="2" height="4" fill="#FACC15" />
+      <rect x="8" y="3" width="2" height="4" fill="#FACC15" />
+      <rect x="3" y="2" width="6" height="6" fill="#FDE047" />
+      {/* Brown center */}
+      <rect x="4" y="3" width="4" height="4" fill="#78350F" />
+      <rect x="5" y="4" width="2" height="2" fill="#92400E" />
+    </svg>
+  )
+}
+
+// Retro Pixel Clouds & Glowing Moon Tucked Bottom-Right of Browser Window (Ref Image 1!)
+function PixelBrowserCloudsMoon() {
+  return (
+    <svg
+      width="220"
+      height="78"
+      viewBox="0 0 110 39"
+      className="pixelated select-none pointer-events-none"
+      aria-hidden="true"
+    >
+      {/* Glowing Golden Pixel Moon */}
+      <rect x="76" y="4" width="16" height="20" fill="#FDE047" />
+      <rect x="72" y="8" width="24" height="12" fill="#FDE047" />
+      <rect x="78" y="7" width="10" height="8" fill="#FEF9C3" />
+      <rect x="84" y="14" width="4" height="4" fill="#FACC15" />
+
+      {/* Fluffy Layered Sky-Blue & White Pixel Clouds */}
+      <rect x="14" y="22" width="90" height="17" fill="#BFDBFE" />
+      <rect x="6" y="28" width="102" height="11" fill="#DBEAFE" />
+      <rect x="22" y="16" width="28" height="12" fill="#FFFFFF" />
+      <rect x="28" y="12" width="16" height="6" fill="#FFFFFF" />
+      <rect x="56" y="20" width="24" height="10" fill="#FFFFFF" />
+      <rect x="82" y="22" width="20" height="10" fill="#FFFFFF" />
+      <rect x="14" y="28" width="38" height="7" fill="#EFF6FF" />
+      <rect x="64" y="30" width="36" height="6" fill="#EFF6FF" />
+    </svg>
+  )
+}
+
+// Retro Pixel Speech Bubble with Pointer Tail (Ref Image 1: TAURUS / 169 CM / PURPLE)
+function PixelSpeechBubble({ bg, children }) {
+  return (
+    <span className="relative inline-block">
+      <span
+        style={{ backgroundColor: bg }}
+        className="inline-block px-3.5 py-1 border-[3px] border-[#0F172A] shadow-[3px_3px_0px_#0F172A] font-pixel text-sm sm:text-base text-[#0F172A] leading-tight"
+      >
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        style={{ backgroundColor: bg }}
+        className="absolute -bottom-1.5 right-4 w-2.5 h-2.5 border-r-[3px] border-b-[3px] border-[#0F172A] rotate-45"
+      />
+    </span>
+  )
+}
+
+function RetroJourneyBrowser() {
+  const [activeId, setActiveId] = useState(EDUCATION_STAGES[0].id)
+  const prefersReducedMotion = useReducedMotion()
+  const activeStage =
+    EDUCATION_STAGES.find((s) => s.id === activeId) || EDUCATION_STAGES[0]
 
   return (
-    <div className="pixel-window bg-[#DDF2FD] overflow-hidden mb-8">
-      <div className="bg-[#111827] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#111827]">
-        <span className="font-pixel text-sm text-sky-200">
-          OVERWORLD MAP · PURWAKARTA QUEST
-        </span>
-        <span className="font-pixel text-sm text-[#FEF08A]">
-          {activeNode.stage}: {activeNode.school}
-        </span>
+    <div className="pixel-window bg-[#5874F4] overflow-hidden">
+      {/* 1. Retro Browser Top Tab Chrome (Ref Image 1) */}
+      <div className="bg-[#435EE0] px-4 pt-3 flex flex-wrap items-end justify-between gap-3 border-b-[3px] border-[#0F172A]">
+        <div className="flex items-end gap-3">
+          {/* 3 Traffic Light Dots */}
+          <div className="flex items-center gap-1.5 pb-2.5" aria-hidden="true">
+            <span className="w-3.5 h-3.5 rounded-full bg-[#EF4444] border-2 border-[#0F172A]" />
+            <span className="w-3.5 h-3.5 rounded-full bg-[#FDE047] border-2 border-[#0F172A]" />
+            <span className="w-3.5 h-3.5 rounded-full bg-[#4ADE80] border-2 border-[#0F172A]" />
+          </div>
+
+          {/* Stepped Active Browser Tab */}
+          <div className="bg-[#FAF9F5] border-t-[3px] border-x-[3px] border-[#0F172A] px-5 py-1.5 -mb-[3px] relative z-10">
+            <span className="font-pixel text-sm sm:text-base text-[#0F172A]">
+              EDUCATION.LOG
+            </span>
+          </div>
+        </div>
+
+        {/* Fake Retro Search Bar & Window Controls */}
+        <div className="hidden sm:flex items-center gap-2 pb-2">
+          <div className="flex items-center gap-1.5 px-3 py-0.5 bg-[#FEF3C7] border-2 border-[#0F172A] text-xs font-pixel text-[#0F172A]">
+            <Search className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>purwakarta.dev</span>
+          </div>
+          <span className="w-6 h-6 bg-[#FEF08A] border-2 border-[#0F172A] text-[#0F172A] font-pixel text-xs flex items-center justify-center" aria-hidden="true">
+            -
+          </span>
+          <span className="w-6 h-6 bg-[#EF4444] border-2 border-[#0F172A] text-white font-pixel text-xs flex items-center justify-center" aria-hidden="true">
+            x
+          </span>
+        </div>
       </div>
 
-      <div className="w-full overflow-x-auto scrollbar-none">
-        <svg
-          viewBox="0 0 900 176"
-          className="w-full min-w-[640px] h-auto block pixelated select-none"
-          role="img"
-          aria-label="Peta perjalanan akademik pixel dari SDIT Al-Manar sampai SMK Negeri 2 Purwakarta dan gerbang berikutnya"
+      {/* 2. Classic URL Address Bar Row */}
+      <div className="bg-[#FAF9F5] px-4 py-2.5 border-b-[3px] border-[#0F172A] flex items-center gap-3">
+        <RotateCw className="w-4 h-4 text-[#0F172A] flex-none" aria-hidden="true" />
+        <div className="flex-1 bg-[#2C241E] text-[#FEF9C3] border-2 border-[#0F172A] px-3.5 py-1 text-xs sm:text-sm truncate">
+          https://www.raziefafkar.my.id/journey/{activeStage.id}
+        </div>
+        <div className="w-8 h-7 bg-[#FEF08A] border-2 border-[#0F172A] flex items-center justify-center flex-none" aria-hidden="true">
+          <Folder className="w-4 h-4 text-[#0F172A]" />
+        </div>
+      </div>
+
+      {/* 3. Main Interactive Retro Browser Canvas (Ref Image 1 Layout + High Contrast) */}
+      <div className="relative p-5 sm:p-8 lg:p-10">
+        {/* Stage Selector Pills Inside Browser */}
+        <div
+          role="tablist"
+          aria-label="Pilih riwayat pendidikan"
+          className="flex flex-wrap items-center gap-2.5 mb-7"
         >
-          <rect x="0" y="0" width="900" height="176" fill="#BAE6FD" />
-          <rect x="0" y="0" width="900" height="46" fill="#7DD3FC" />
-          <g fill="#FFFDF7">
-            <rect x="48" y="18" width="44" height="10" />
-            <rect x="58" y="10" width="24" height="8" />
-            <rect x="260" y="14" width="54" height="10" />
-            <rect x="274" y="6" width="26" height="8" />
-            <rect x="615" y="20" width="48" height="10" />
-            <rect x="628" y="12" width="22" height="8" />
-          </g>
-
-          <rect x="0" y="114" width="900" height="62" fill="#64AD37" />
-          <rect x="0" y="110" width="900" height="6" fill="#8BC93F" />
-          <rect x="0" y="148" width="900" height="28" fill="#4B8E2C" />
-
-          {[42, 224, 448, 672, 856].map((tx, idx) => {
-            const ty = idx % 2 === 0 ? 104 : 96
+          {EDUCATION_STAGES.map((stage) => {
+            const selected = stage.id === activeStage.id
             return (
-              <g key={tx}>
-                <rect x={tx + 4} y={ty + 14} width="4" height="8" fill="#78350F" />
-                <rect x={tx} y={ty + 8} width="12" height="6" fill="#166534" />
-                <rect x={tx + 2} y={ty + 2} width="8" height="6" fill="#15803D" />
-                <rect x={tx + 4} y={ty - 2} width="4" height="4" fill="#22C55E" />
-              </g>
-            )
-          })}
-
-          <path
-            d="M 120 124 L 220 124 L 220 92 L 335 92 L 455 92 L 455 120 L 565 120 L 680 120 L 680 86 L 780 86"
-            fill="none"
-            stroke="#92400E"
-            strokeWidth="12"
-            strokeLinecap="square"
-            strokeLinejoin="miter"
-          />
-          <path
-            d="M 120 124 L 220 124 L 220 92 L 335 92 L 455 92 L 455 120 L 565 120 L 680 120 L 680 86 L 780 86"
-            fill="none"
-            stroke="#FDE68A"
-            strokeWidth="6"
-            strokeDasharray="8 6"
-            strokeLinecap="square"
-          />
-
-          {ACADEMIC_NODES.map((node) => {
-            const isSelected = node.id === activeNodeId
-            return (
-              <g
-                key={node.id}
-                onClick={() => onSelectNode(node.id)}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                aria-label={`Pilih ${node.school} (${node.period})`}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    onSelectNode(node.id)
-                  }
-                }}
+              <button
+                key={stage.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveId(stage.id)}
+                className={`min-h-[44px] px-4 py-1.5 border-[3px] border-[#0F172A] font-pixel text-sm sm:text-base transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  selected
+                    ? 'bg-[#FDE047] text-[#0F172A] shadow-[4px_4px_0px_#0F172A] -translate-y-0.5'
+                    : 'bg-[#FAF9F5] text-[#0F172A] shadow-[2px_2px_0px_#0F172A] hover:bg-[#FEF9C3]'
+                }`}
               >
-                <rect
-                  x={node.mapX - 24}
-                  y={node.mapY + 2}
-                  width="48"
-                  height="14"
-                  fill={isSelected ? '#FEF08A' : '#E2E8F0'}
-                  stroke="#111827"
-                  strokeWidth="2"
-                />
-
-                {node.id === 1 && (
-                  <g>
-                    <rect x={node.mapX - 14} y={node.mapY - 22} width="28" height="22" fill="#FFFDF7" stroke="#111827" strokeWidth="2" />
-                    <polygon points={`${node.mapX - 18},${node.mapY - 20} ${node.mapX},${node.mapY - 36} ${node.mapX + 18},${node.mapY - 20}`} fill="#E0532C" stroke="#111827" strokeWidth="2" />
-                    <rect x={node.mapX - 4} y={node.mapY - 12} width="8" height="12" fill="#78350F" />
-                    <rect x={node.mapX - 11} y={node.mapY - 16} width="5" height="5" fill="#7DD3FC" />
-                    <rect x={node.mapX + 6} y={node.mapY - 16} width="5" height="5" fill="#7DD3FC" />
-                  </g>
-                )}
-
-                {node.id === 2 && (
-                  <g>
-                    <rect x={node.mapX - 18} y={node.mapY - 24} width="36" height="24" fill="#EFF6FF" stroke="#111827" strokeWidth="2" />
-                    <rect x={node.mapX - 20} y={node.mapY - 30} width="40" height="8" fill="#0284C7" stroke="#111827" strokeWidth="2" />
-                    <rect x={node.mapX - 12} y={node.mapY - 18} width="6" height="6" fill="#38BDF8" />
-                    <rect x={node.mapX + 6} y={node.mapY - 18} width="6" height="6" fill="#38BDF8" />
-                    <rect x={node.mapX - 4} y={node.mapY - 12} width="8" height="12" fill="#1E3A8A" />
-                  </g>
-                )}
-
-                {node.id === 3 && (
-                  <g>
-                    <rect x={node.mapX - 18} y={node.mapY - 32} width="36" height="32" fill="#1E293B" stroke="#111827" strokeWidth="2" />
-                    <rect x={node.mapX - 2} y={node.mapY - 44} width="4" height="12" fill="#111827" />
-                    <rect x={node.mapX - 3} y={node.mapY - 48} width="6" height="4" fill="#4ADE80" />
-                    <rect x={node.mapX - 12} y={node.mapY - 26} width="24" height="12" fill="#1D4ED8" />
-                    <rect x={node.mapX - 8} y={node.mapY - 22} width="6" height="2" fill="#FEF08A" />
-                    <rect x={node.mapX - 8} y={node.mapY - 18} width="12" height="2" fill="#93C5FD" />
-                    <rect x={node.mapX - 5} y={node.mapY - 10} width="10" height="10" fill="#94A3B8" />
-                  </g>
-                )}
-
-                {node.id === 4 && (
-                  <g>
-                    <rect x={node.mapX - 16} y={node.mapY - 36} width="32" height="36" fill="#111827" />
-                    <rect x={node.mapX - 12} y={node.mapY - 32} width="24" height="30" fill="#1D4ED8" />
-                    <rect x={node.mapX - 8} y={node.mapY - 28} width="16" height="22" fill="#38BDF8" />
-                    <rect x={node.mapX - 4} y={node.mapY - 24} width="8" height="14" fill="#FEF08A" />
-                  </g>
-                )}
-
-                <text
-                  x={node.mapX}
-                  y={node.mapY + 12}
-                  textAnchor="middle"
-                  fill="#111827"
-                  fontSize="8.5"
-                  fontFamily="Silkscreen, monospace"
-                  fontWeight="bold"
-                >
-                  {node.isPlaceholder ? 'NEXT ?' : `0${node.id}`}
-                </text>
-              </g>
+                {stage.tabLabel} · {stage.period}
+              </button>
             )
           })}
+        </div>
 
-          <g
-            transform={`translate(${activeNode.mapX - 34}, ${activeNode.mapY - 18})`}
-            className="transition-all duration-300"
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.id}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start relative z-10"
           >
-            <g className="animate-pixel-hop">
-              <rect x="3" y="0" width="8" height="3" fill="#1E293B" />
-              <rect x="3" y="3" width="8" height="6" fill="#FDE4C8" />
-              <rect x="5" y="5" width="1.5" height="1.5" fill="#111827" />
-              <rect x="8.5" y="5" width="1.5" height="1.5" fill="#111827" />
-              <rect x="2" y="9" width="10" height="7" fill="#E0532C" />
-              <rect x="3" y="16" width="3" height="5" fill="#1E3A8A" />
-              <rect x="8" y="16" width="3" height="5" fill="#1E3A8A" />
-            </g>
-          </g>
-        </svg>
+            {/* LEFT (4 Cols): Warm Peach-Cream Frame with Checkered Backdrop & Pixel Sunflower */}
+            <div className="lg:col-span-4 relative">
+              <div className="bg-[#FFEAD7] border-[3px] border-[#0F172A] shadow-[5px_5px_0px_#0F172A] p-3.5">
+                <div className="bg-[#FAF9F5] border-2 border-[#0F172A] px-3 py-1.5 text-center mb-3">
+                  <span className="font-pixel text-sm text-[#0F172A]">
+                    {activeStage.tabLabel} PROFILE
+                  </span>
+                </div>
+
+                {/* Checkered Pixel Transparency Backdrop Around Portrait (Ref Image 1!) */}
+                <div className="relative aspect-[4/4.3] pixel-checker-bg border-2 border-[#0F172A] overflow-hidden">
+                  <picture>
+                    <source srcSet={activeStage.photoWebp} type="image/webp" />
+                    <img
+                      src={activeStage.photoFallback}
+                      alt={activeStage.photoAlt}
+                      width={420}
+                      height={460}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </picture>
+
+                  {/* Tiny Golden Sparkle Accent on Portrait Frame */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2 right-2 px-2 py-0.5 bg-[#FDE047] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A]"
+                  >
+                    ★ {activeStage.stars}/5
+                  </span>
+                </div>
+              </div>
+
+              {/* Cute Sprouting Pixel Sunflower Bottom-Left */}
+              <div className="hidden sm:block absolute -bottom-3 -left-3 z-20">
+                <PixelSunflower />
+              </div>
+            </div>
+
+            {/* RIGHT (8 Cols): Tactile Identity Rows + Selection Marquee with Pixel Speech-Bubble Pills */}
+            <div className="lg:col-span-8 flex flex-col gap-6 pb-8 sm:pb-12">
+              {/* Top Profile Info Card */}
+              <div className="bg-[#FAF9F5] border-[3px] border-[#0F172A] shadow-[5px_5px_0px_#0F172A] p-5 sm:p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-4 mb-4 border-b-2 border-[#0F172A]/15">
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 bg-[#E0E7FF] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A] mb-1">
+                      INSTITUSI
+                    </span>
+                    <h4 className="font-arcade text-xl sm:text-2xl text-[#0F172A] leading-tight">
+                      {activeStage.school}
+                    </h4>
+                  </div>
+
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 bg-[#FEF08A] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A] mb-1">
+                      FOKUS
+                    </span>
+                    <p className="text-sm text-[#1D4ED8] leading-snug mt-0.5">
+                      {activeStage.major}
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="inline-block px-2.5 py-0.5 bg-[#DCFCE7] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A] mb-1">
+                      PERIODE &amp; KOTA
+                    </span>
+                    <p className="text-sm text-[#0F172A] leading-snug mt-0.5">
+                      {activeStage.period} · {activeStage.city}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#0F172A] leading-relaxed">
+                  {activeStage.desc}
+                </p>
+              </div>
+
+              {/* Selection Marquee Box with 4 White Resize Handles + Speech-Bubble Pills (Ref Image 1!) */}
+              <div className="relative border-2 border-dashed border-white/85 bg-[#1E3A8A]/45 p-5 sm:p-6">
+                {/* 4 White Pixel Resize Handles on Corners */}
+                <span aria-hidden="true" className="w-2.5 h-2.5 bg-white border border-[#0F172A] absolute -top-1.5 -left-1.5" />
+                <span aria-hidden="true" className="w-2.5 h-2.5 bg-white border border-[#0F172A] absolute -top-1.5 -right-1.5" />
+                <span aria-hidden="true" className="w-2.5 h-2.5 bg-white border border-[#0F172A] absolute -bottom-1.5 -left-1.5" />
+                <span aria-hidden="true" className="w-2.5 h-2.5 bg-white border border-[#0F172A] absolute -bottom-1.5 -right-1.5" />
+
+                <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                  {activeStage.bubbles.map((b) => (
+                    <div key={b.label} className="flex items-center gap-2.5">
+                      <span className="font-pixel text-sm text-white tracking-wide">
+                        {b.label}
+                      </span>
+                      <PixelSpeechBubble bg={b.bg}>{b.value}</PixelSpeechBubble>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Bottom-Right Pixel Clouds & Golden Pixel Moon Decoration (Ref Image 1!) */}
+        <div className="hidden sm:block absolute bottom-0 right-2 z-0 opacity-95">
+          <PixelBrowserCloudsMoon />
+        </div>
       </div>
     </div>
   )
 }
 
 export default function Progression() {
-  const [activeStageId, setActiveStageId] = useState(3)
-  const [searchQuery, setSearchQuery] = useState('')
   const prefersReducedMotion = useReducedMotion()
-
-  const normalizedQuery = searchQuery.trim().toLowerCase()
-  const filteredMandates = LEADERSHIP_MANDATES.filter((card) => {
-    if (!normalizedQuery) return true
-    return (
-      card.title.toLowerCase().includes(normalizedQuery) ||
-      card.sub.toLowerCase().includes(normalizedQuery) ||
-      card.code.toLowerCase().includes(normalizedQuery) ||
-      card.period.toLowerCase().includes(normalizedQuery) ||
-      card.keywords.includes(normalizedQuery)
-    )
-  })
 
   return (
     <section
@@ -373,168 +484,90 @@ export default function Progression() {
       className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#F7F2E6] text-[#111827] relative py-24 sm:py-32 lg:py-36 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 relative z-10 w-full space-y-24 sm:space-y-32">
-        {/* Global Centered Header (Zero Eyebrow Kicker) */}
+        {/* Global Centered Header */}
         <div className="text-center max-w-2xl mx-auto">
           <PixelReveal variant="pop">
             <h2
               id="progression-heading"
               className="font-arcade text-4xl xs:text-5xl sm:text-6xl text-[#111827] leading-none"
             >
-              QUEST &amp; CREDENTIALS
+              JOURNEY &amp; CREDENTIALS
             </h2>
           </PixelReveal>
 
           <PixelReveal variant="up" delay={0.08}>
             <p className="text-sm sm:text-base text-neutral-800 mt-4 leading-relaxed">
-              Peta perjalanan akademik, amanah kepemimpinan organisasi, lemari trofi prestasi
-              nasional, pengalaman PKL Diskominfo Purwakarta, dan sertifikasi TOEFL 557.
+              Riwayat pendidikan, amanah kepemimpinan organisasi, prestasi nasional, pengalaman PKL
+              Diskominfo Purwakarta, serta sertifikasi TOEFL 557.
             </p>
           </PixelReveal>
         </div>
 
-        {/* CHAPTER: ACADEMIC OVERWORLD */}
+        {/* CHAPTER: RETRO BROWSER EDUCATION & PROFILE WINDOW */}
         <div>
           <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-8">
             <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
-              ACADEMIC OVERWORLD
+              EDUCATION &amp; PROFILE BROWSER
             </h3>
             <span className="font-pixel text-sm text-[#1D4ED8]">
-              KLIK LOKASI DI PETA
+              PILIH TAB PENDIDIKAN
             </span>
           </PixelReveal>
 
           <PixelReveal variant="pop">
-            <PixelOverworldMap activeNodeId={activeStageId} onSelectNode={setActiveStageId} />
+            <RetroJourneyBrowser />
           </PixelReveal>
-
-          <StaggerGroup stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {ACADEMIC_NODES.map((node) => {
-              const isSelected = node.id === activeStageId
-              return (
-                <StaggerItem key={node.id} variant="up">
-                  <button
-                    type="button"
-                    onClick={() => setActiveStageId(node.id)}
-                    aria-pressed={isSelected}
-                    className={`w-full h-full text-left p-5 sm:p-6 border-[3px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                      isSelected
-                        ? 'bg-[#FEF08A] border-[#111827] shadow-[5px_5px_0px_#111827] -translate-y-1'
-                        : 'bg-white border-[#111827]/35 hover:border-[#111827]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span
-                        className="font-pixel text-sm px-2.5 py-0.5 text-white border border-[#111827]"
-                        style={{ backgroundColor: node.accent }}
-                      >
-                        {node.stage}
-                      </span>
-                      <span className="font-pixel text-sm text-neutral-700">{node.period}</span>
-                    </div>
-
-                    <h4 className="font-arcade text-xl sm:text-2xl text-[#111827] leading-snug">
-                      {node.school}
-                    </h4>
-                    <p className="text-sm text-[#1D4ED8] mt-1 mb-2.5">
-                      {node.level}
-                    </p>
-                    <p className="text-sm text-neutral-800 leading-relaxed">
-                      {node.desc}
-                    </p>
-                  </button>
-                </StaggerItem>
-              )
-            })}
-          </StaggerGroup>
         </div>
 
-        {/* CHAPTER: GUILD LEADERSHIP */}
+        {/* CHAPTER: GUILD LEADERSHIP (Clean 3-Col Grid, zero unnecessary search bar!) */}
         <div>
-          <PixelReveal variant="up" className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-8">
+          <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 mb-8">
             <div>
               <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
-                GUILD LEADERSHIP
+                LEADERSHIP MANDATES
               </h3>
               <p className="text-sm sm:text-base text-neutral-700 mt-2">
                 Lima mandat kepemimpinan lintas organisasi siswa, taruna, dan pramuka.
               </p>
             </div>
-
-            <div className="w-full md:w-80 flex items-center bg-white border-[3px] border-[#111827] shadow-[4px_4px_0px_#111827] px-3">
-              <Search className="w-4 h-4 text-neutral-600 flex-none" aria-hidden="true" />
-              <label htmlFor="leadership-search" className="sr-only">
-                Cari mandat kepemimpinan
-              </label>
-              <input
-                id="leadership-search"
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari OSIS, Garuda, 2026..."
-                className="flex-1 min-h-[44px] px-2.5 bg-transparent text-xs sm:text-sm text-[#111827] placeholder:text-neutral-500 focus:outline-none min-w-0"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Hapus pencarian kepemimpinan"
-                  className="p-1.5 text-neutral-600 hover:text-[#111827]"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
+            <span className="font-pixel text-sm text-[#1D4ED8]">
+              5 ACTIVE &amp; PAST ROLES
+            </span>
           </PixelReveal>
 
-          {filteredMandates.length === 0 ? (
-            <div role="status" className="pixel-window bg-white p-10 text-center">
-              <p className="text-sm text-neutral-700 mb-4">
-                Tidak ada mandat kepemimpinan untuk kata kunci &ldquo;{searchQuery}&rdquo;.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="pixel-btn inline-flex items-center gap-1.5 min-h-[42px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-[10px]"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>TAMPILKAN SEMUA</span>
-              </button>
-            </div>
-          ) : (
-            <StaggerGroup stagger={0.075} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredMandates.map((card, idx) => (
-                <StaggerItem key={card.id} variant={idx % 2 === 0 ? 'left' : 'right'}>
-                  <div className="h-full pixel-window bg-white p-5 sm:p-6 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <span
-                          className="w-4 h-4 flex-none border-2 border-[#111827]"
-                          style={{ backgroundColor: card.accent }}
-                          aria-hidden="true"
-                        />
-                        <span className="font-pixel text-sm text-neutral-700">{card.code}</span>
-                      </div>
-
-                      <h4 className="font-arcade text-xl text-[#111827] leading-snug">
-                        {card.title}
-                      </h4>
-                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
-                        {card.sub}
-                      </p>
+          <StaggerGroup stagger={0.075} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LEADERSHIP_MANDATES.map((card, idx) => (
+              <StaggerItem key={card.id} variant={idx % 2 === 0 ? 'left' : 'right'}>
+                <div className="h-full pixel-window bg-white p-5 sm:p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span
+                        className="w-4 h-4 flex-none border-2 border-[#111827]"
+                        style={{ backgroundColor: card.accent }}
+                        aria-hidden="true"
+                      />
+                      <span className="font-pixel text-sm text-neutral-700">{card.code}</span>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t-2 border-[#111827]/12 flex items-center justify-between font-pixel text-sm">
-                      <span className="text-[#1D4ED8]">{card.tag}</span>
-                      <span className="text-neutral-700">{card.period}</span>
-                    </div>
+                    <h4 className="font-arcade text-xl text-[#111827] leading-snug">
+                      {card.title}
+                    </h4>
+                    <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
+                      {card.sub}
+                    </p>
                   </div>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-          )}
+
+                  <div className="mt-5 pt-3 border-t-2 border-[#111827]/12 flex items-center justify-between font-pixel text-sm">
+                    <span className="text-[#1D4ED8]">{card.tag}</span>
+                    <span className="text-neutral-700">{card.period}</span>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
         </div>
 
-        {/* CHAPTER: TROPHY CABINET */}
+        {/* CHAPTER: TROPHY CABINET (WCAG AA/AAA Contrast Fixed!) */}
         <div id="prestasi" aria-label="Prestasi dan Penghargaan Razief Afkar Rusli" className="scroll-mt-20">
           <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-8">
             <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
@@ -553,8 +586,8 @@ export default function Progression() {
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <PixelTrophyIcon accent={item.accent} />
                       <span
-                        className="font-pixel text-sm px-2.5 py-0.5 text-white border-2 border-[#111827]"
-                        style={{ backgroundColor: item.accent }}
+                        className="font-pixel text-sm px-2.5 py-0.5 border-2 border-[#111827]"
+                        style={{ backgroundColor: item.accent, color: item.badgeText }}
                       >
                         {item.badge}
                       </span>
@@ -609,7 +642,7 @@ export default function Progression() {
           </PixelReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left (5 cols): Diskominfo PKL sliding smoothly from left */}
+            {/* Left (5 cols): Diskominfo PKL */}
             <PixelReveal variant="left" className="lg:col-span-5 pixel-window bg-white p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-start gap-4 mb-6 pb-5 border-b-2 border-[#111827]/12">
@@ -640,7 +673,7 @@ export default function Progression() {
                   digital, dan platform literasi publik DigiSafe Purwakarta.
                 </p>
 
-                <ul className="mt-6 pt-5 border-t-2 border-[#111827]/10 space-y-3 text-xs sm:text-sm text-neutral-800">
+                <ul className="mt-6 pt-5 border-t-2 border-[#111827]/10 space-y-3 text-sm text-neutral-800">
                   <li className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#15803D] mt-0.5 flex-none" aria-hidden="true" />
                     <span>Pengelolaan dan pemeliharaan aplikasi internal instansi pemerintah.</span>
@@ -656,13 +689,13 @@ export default function Progression() {
                 </ul>
               </div>
 
-              <div className="mt-7 pt-4 border-t-2 border-[#111827]/10 flex items-center justify-between text-xs text-neutral-700">
-                <span className="font-semibold">Purwakarta, Jawa Barat</span>
-                <span className="font-pixel text-[9.5px] text-[#15803D]">VERIFIED PKL</span>
+              <div className="mt-7 pt-4 border-t-2 border-[#111827]/10 flex items-center justify-between text-sm text-neutral-700">
+                <span>Purwakarta, Jawa Barat</span>
+                <span className="font-pixel text-xs text-[#15803D]">VERIFIED PKL</span>
               </div>
             </PixelReveal>
 
-            {/* Right (7 cols): TOEFL 557 Certificate sliding smoothly from right */}
+            {/* Right (7 cols): TOEFL 557 Certificate */}
             <PixelReveal variant="right" delay={0.08} className="lg:col-span-7 relative pixel-window bg-[#FFFDF7] p-6 sm:p-9 flex flex-col justify-between overflow-hidden">
               <div
                 aria-hidden="true"
@@ -680,7 +713,7 @@ export default function Progression() {
                     </p>
                   </div>
 
-                  <div className="px-4 py-3 bg-[#111827] text-white border-[3px] border-[#111827] shadow-[4px_4px_0px_#1D4ED8] text-right">
+                  <div className="px-4 py-3 bg-[#111827] text-white border-[3px] border-[#111827] text-right">
                     <span className="block font-pixel text-xs text-sky-300">
                       TOTAL SCORE
                     </span>
@@ -697,10 +730,10 @@ export default function Progression() {
                     return (
                       <div key={sec.label}>
                         <div className="flex items-baseline justify-between gap-2 mb-2">
-                          <span className="text-xs sm:text-sm font-bold text-[#111827]">
+                          <span className="text-sm text-[#111827]">
                             {sec.label}
                           </span>
-                          <span className="font-pixel text-xs sm:text-sm text-[#1D4ED8] tabular-nums">
+                          <span className="font-pixel text-base text-[#1D4ED8] tabular-nums">
                             {sec.score}
                           </span>
                         </div>

@@ -575,21 +575,13 @@ export default function Hero({ onOpenContact }) {
             transition={{ duration: 0.5, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-5 w-full max-w-xl pointer-events-auto"
           >
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center w-full">
               <PixelHeroMiniSprite />
-              <div className="mt-1 flex items-center gap-3 w-full">
-                <span className="hidden sm:inline font-pixel text-xs text-[#111827] bg-white/90 px-2 py-1 border-2 border-[#111827]" aria-hidden="true">
-                  ◁
-                </span>
-                <p className="flex-1 bg-[#FAF9F5] border-[3px] border-[#111827] shadow-[4px_4px_0px_#111827] px-5 py-3 text-xs sm:text-sm font-medium text-[#111827] leading-relaxed">
-                  Pelajar RPL <strong>SMKN 2 Purwakarta</strong> &amp; Intern{' '}
-                  <strong>Diskominfo Purwakarta</strong>. Membangun web full-stack, mobile Flutter,
-                  dan eksperimen Raspberry Pi IoT.
-                </p>
-                <span className="hidden sm:inline font-pixel text-xs text-[#111827] bg-white/90 px-2 py-1 border-2 border-[#111827]" aria-hidden="true">
-                  ▷
-                </span>
-              </div>
+              <p className="mt-1 w-full bg-[#FAF9F5] border-[3px] border-[#111827] shadow-[4px_4px_0px_#111827] px-5 py-3 text-xs sm:text-sm text-[#111827] leading-relaxed">
+                Pelajar RPL <strong>SMKN 2 Purwakarta</strong> &amp; Intern{' '}
+                <strong>Diskominfo Purwakarta</strong>. Membangun web full-stack, mobile Flutter,
+                dan eksperimen Raspberry Pi IoT.
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -632,7 +624,7 @@ export default function Hero({ onOpenContact }) {
                         type="button"
                         onClick={() => setSkyMode(m.id)}
                         aria-pressed={active}
-                        className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1 font-pixel text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1 font-pixel text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                           active
                             ? 'bg-[#1D4ED8] text-white'
                             : 'text-[#111827] hover:bg-[#FEF08A]'
@@ -652,7 +644,7 @@ export default function Hero({ onOpenContact }) {
                   onClick={() => setIsPaused((prev) => !prev)}
                   aria-pressed={isPaused}
                   aria-label={isPaused ? 'Lanjutkan animasi pixel' : 'Jeda animasi pixel'}
-                  className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                 >
                   {isPaused ? (
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />

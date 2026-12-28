@@ -49,7 +49,7 @@ const KNOWLEDGE_ENTRIES = [
     keywords: ['osis', 'organisasi', 'leader', 'kepemimpinan', 'pramuka', 'garuda', 'pasusja', 'xtik', 'sekolah', 'smk', 'smkn'],
     title: 'SEKRETARIS UMUM OSIS & 5 MANDAT',
     body: 'Pelajar RPL SMKN 2 Purwakarta yang memegang amanah Sekretaris Umum OSIS, Koordinator Taruna (~1.600 siswa), Komandan Batalyon Gapura Panca Waluya (~200 peserta), Scout Secretary & Pradana, serta Ketua Pramuka Garuda Penegak 2026.',
-    ctaLabel: 'BUKA OVERWORLD MAP',
+    ctaLabel: 'BUKA PROFIL PENDIDIKAN',
     ctaHref: '#progression',
   },
   {

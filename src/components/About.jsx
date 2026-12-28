@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, Camera, Music, Play, Pause, ShieldCheck } from 'lucide-react'
 import { CORE_TECH_STACK } from '../data/techLogos'
+import { startBoomboxLoop, stopBoomboxLoop } from '../utils/retroSfx'
 import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
 const PHOTOS = [
@@ -115,7 +116,7 @@ const INVENTORY_ITEMS = [
     slot: 'AUDIO',
     color: '#7C2D12',
     icon: Music,
-    desc: 'Soundtrack sprint coding favorit: Am I Bothering You? oleh Reality Club. Klik tombol PLAY di inspektor untuk menyalakan equalizer.',
+    desc: 'Soundtrack 8-bit chiptune untuk sprint coding. Klik tombol PLAY di inspektor untuk menyalakan melodi 8-bit Web Audio.',
   },
 ]
 
@@ -255,6 +256,19 @@ export default function About() {
   const [retroFilter, setRetroFilter] = useState(false)
   const [selectedItemId, setSelectedItemId] = useState(INVENTORY_ITEMS[0].id)
   const [isPlayingMusic, setIsPlayingMusic] = useState(false)
+
+  useEffect(() => {
+    return () => stopBoomboxLoop()
+  }, [])
+
+  const toggleBoombox = () => {
+    setIsPlayingMusic((prev) => {
+      const next = !prev
+      if (next) startBoomboxLoop()
+      else stopBoomboxLoop()
+      return next
+    })
+  }
 
   const currentPhoto = PHOTOS[activePhotoIndex]
   const selectedItem =
@@ -585,13 +599,13 @@ export default function About() {
                           <Music className="w-4 h-4 text-slate-300" aria-hidden="true" />
                         )}
                         <span className="font-pixel text-sm text-slate-100">
-                          {isPlayingMusic ? 'NOW PLAYING · REALITY CLUB' : 'AM I BOTHERING YOU?'}
+                          {isPlayingMusic ? 'NOW PLAYING · 8-BIT CHIPTUNE' : '8-BIT SYNTH LOOP'}
                         </span>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => setIsPlayingMusic((v) => !v)}
+                        onClick={toggleBoombox}
                         aria-pressed={isPlayingMusic}
                         className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 bg-[#4ADE80] text-[#111827] font-pixel text-sm"
                       >
@@ -654,8 +668,8 @@ export default function About() {
           >
             {CORE_TECH_STACK.map((tech) => (
               <StaggerItem key={tech.id} variant="pop">
-                <div className="h-full bg-[#FAF9F5] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] p-3.5 flex flex-col items-center justify-center text-center transition-transform duration-150 hover:-translate-y-1 hover:bg-[#FEF9C3]">
-                  <div className="w-12 h-12 bg-white border-2 border-[#111827]/15 flex items-center justify-center p-2 mb-2.5">
+                <div className="h-full bg-[#FAF9F5] border-2 border-[#111827]/25 p-3.5 flex flex-col items-center justify-center text-center transition-transform duration-150 hover:-translate-y-1 hover:border-[#111827] hover:bg-[#FEF9C3]">
+                  <div className="w-12 h-12 bg-white border border-[#111827]/15 flex items-center justify-center p-2 mb-2.5">
                     <img
                       src={tech.src}
                       alt={`Logo resmi ${tech.name}`}
