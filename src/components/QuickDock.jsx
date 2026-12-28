@@ -36,7 +36,7 @@ export default function QuickDock({ onOpenContact }) {
   return (
     <div
       ref={dockRef}
-      className="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 print:hidden"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 print:hidden"
     >
       {!isOpen ? (
         <motion.button

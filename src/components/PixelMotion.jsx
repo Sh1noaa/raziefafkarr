@@ -125,11 +125,10 @@ export function StaggerItem({ children, className = '', variant = 'pop' }) {
   )
 }
 
-// Authentic 8-Bit Ordered Pixel-Dither Seamless Band Transition (Zero hard cut lines!)
-// Renders progressive pixel checkerboard density bands from `from` color -> `to` color (or multi-stop sky).
+// Authentic 8-Bit Ordered Square-Pixel Bayer Dither Seamless Band Transition (Zero hard cut lines!)
 export function PixelBlend({ stops, heightClass = 'h-16 sm:h-20' }) {
-  // Build deterministic 64-col pixel dither SVG across each consecutive stop pair
-  const cols = 64
+  // True 1:1 square-proportioned pixel grid using xMidYMid slice so pixels stay crisp squares on every viewport
+  const cols = 220
   const rowsPerPair = 6
   const pairCount = Math.max(1, stops.length - 1)
   const totalRows = pairCount * rowsPerPair
@@ -140,19 +139,10 @@ export function PixelBlend({ stops, heightClass = 'h-16 sm:h-20' }) {
     const botCol = stops[p + 1]
     const yBase = p * rowsPerPair
 
-    // Background band fill for this transition slice
     rects.push(
-      <rect
-        key={`bg-${p}`}
-        x="0"
-        y={yBase}
-        width={cols}
-        height={rowsPerPair}
-        fill={topCol}
-      />
+      <rect key={`bg-${p}`} x="0" y={yBase} width={cols} height={rowsPerPair} fill={topCol} />
     )
 
-    // Progressive ordered Bayer-style pixel rows blending topCol -> botCol
     for (let r = 0; r < rowsPerPair; r++) {
       const y = yBase + r
       for (let x = 0; x < cols; x++) {
@@ -172,10 +162,13 @@ export function PixelBlend({ stops, heightClass = 'h-16 sm:h-20' }) {
   }
 
   return (
-    <div className={`w-full overflow-hidden leading-none select-none pointer-events-none ${heightClass}`} aria-hidden="true">
+    <div
+      className={`w-full overflow-hidden leading-none select-none pointer-events-none ${heightClass}`}
+      aria-hidden="true"
+    >
       <svg
         viewBox={`0 0 ${cols} ${totalRows}`}
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid slice"
         className="w-full h-full block pixelated"
       >
         {rects}

@@ -414,12 +414,12 @@ export default function KoiPond({ onOpenContact }) {
       {/* Spacious Centered Koi Oracle Block with Per-Element Pop & Staggered Topic Chips */}
       <div className="relative z-10 w-full max-w-2xl flex flex-col items-center text-center">
         <PixelReveal variant="down" className="mb-4">
-          <span className="font-pixel text-[11px] text-[#1D4ED8] tracking-widest">
+          <span className="inline-block bg-[#FAF9F5]/95 px-3 py-1 font-pixel text-[11px] text-[#1D4ED8] tracking-widest">
             WORLD 02 · KOI ORACLE
           </span>
         </PixelReveal>
 
-        <PixelReveal variant="pop" delay={0.06} className="mb-8">
+        <PixelReveal variant="pop" delay={0.06} className="mb-8 bg-[#FAF9F5]/92 px-5 py-3">
           <h2
             id="pond-heading"
             className="font-arcade text-xl xs:text-2xl sm:text-3xl text-[#111827] leading-snug"
@@ -548,8 +548,8 @@ export default function KoiPond({ onOpenContact }) {
         </PixelReveal>
       </div>
 
-      {/* Bottom-right Koi Pause Control */}
-      <div className="absolute bottom-5 right-4 sm:bottom-8 sm:right-8 z-10 flex items-center gap-2">
+      {/* Bottom-left Koi Pause Control (keeps bottom-right completely clear for QuickDock!) */}
+      <div className="absolute bottom-5 left-4 sm:bottom-8 sm:left-8 z-10 flex items-center gap-2">
         <span className="hidden sm:inline font-pixel text-[10px] text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-2.5 py-1.5">
           5 ASCII KOI · KLIK AIR
         </span>

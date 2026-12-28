@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion'
 import { Download, Sun, Sunset, Moon, Pause, Play, ChevronDown } from 'lucide-react'
+import { PixelBlend } from './PixelMotion'
 
 const SKY_MODES = [
   { id: 'day', label: 'PAGI', icon: Sun },
@@ -432,28 +433,6 @@ export default function Hero({ onOpenContact }) {
         }
       }
       petalsRef.current = nextPetals
-
-      // 11. BUILT-IN SEAMLESS PIXEL-DITHER BLEND AT BOTTOM EDGE INTO WORLD 02 (#FAF9F5)!
-      const blendRows = 8
-      const startBlendY = rows - blendRows
-      for (let r = 0; r < blendRows; r++) {
-        const y = startBlendY + r
-        for (let x = 0; x < cols; x++) {
-          let paintCream = false
-          if (r === 0) paintCream = x % 8 === 0
-          else if (r === 1) paintCream = x % 4 === 0
-          else if (r === 2) paintCream = (x + 2) % 4 === 0 || x % 6 === 1
-          else if (r === 3) paintCream = (x + r) % 2 === 0
-          else if (r === 4) paintCream = (x + r) % 2 === 0 || x % 4 === 1
-          else if (r === 5) paintCream = x % 4 !== 2
-          else if (r === 6) paintCream = x % 8 !== 3
-          else paintCream = true
-          if (paintCream) {
-            ctx.fillStyle = '#FAF9F5'
-            ctx.fillRect(x, y, 1, 1)
-          }
-        }
-      }
     }
 
     resize()
@@ -701,6 +680,10 @@ export default function Hero({ onOpenContact }) {
               </a>
             </div>
           </motion.div>
+        </div>
+        {/* Stationary Bottom Pixel-Dither Dissolve Overlay: never clips on scroll parallax! */}
+        <div className="absolute inset-x-0 bottom-0 z-20 pointer-events-none" aria-hidden="true">
+          <PixelBlend stops={['transparent', '#FAF9F5']} heightClass="h-12 sm:h-16" />
         </div>
       </div>
     </section>
