@@ -411,22 +411,16 @@ export default function KoiPond({ onOpenContact }) {
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none block" />
 
-      {/* Spacious Centered Koi Oracle Block with Per-Element Pop & Staggered Topic Chips */}
+      {/* Spacious Centered Koi Oracle Block (Zero Eyebrow Kicker) */}
       <div className="relative z-10 w-full max-w-2xl flex flex-col items-center text-center">
-        <PixelReveal variant="down" className="mb-4">
-          <span className="inline-block bg-[#FAF9F5]/95 px-3 py-1 font-pixel text-[11px] text-[#1D4ED8] tracking-widest">
-            WORLD 02 · KOI ORACLE
-          </span>
-        </PixelReveal>
-
-        <PixelReveal variant="pop" delay={0.06} className="mb-8 bg-[#FAF9F5]/92 px-5 py-3">
+        <PixelReveal variant="pop" className="mb-8 bg-[#FAF9F5]/92 px-5 py-3">
           <h2
             id="pond-heading"
-            className="font-arcade text-xl xs:text-2xl sm:text-3xl text-[#111827] leading-snug"
+            className="font-arcade text-4xl xs:text-5xl sm:text-6xl text-[#111827] leading-none"
           >
             TANYA KOLAM RAZIEF.
           </h2>
-          <p className="text-sm sm:text-base text-neutral-700 mt-3 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-neutral-800 mt-3 max-w-lg mx-auto leading-relaxed">
             Ketik topik apa saja tentang portofolio saya. Ikan koi pixel otomatis menepi saat kamu
             mulai mengetik.
           </p>
@@ -459,10 +453,10 @@ export default function KoiPond({ onOpenContact }) {
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
-                  className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#1D4ED8] text-white font-pixel text-xs hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                  className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#1D4ED8] text-white font-pixel text-base hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                 >
                   <span>TANYA</span>
-                  <CornerDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <CornerDownLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
 
                 {(query || result) && (
@@ -489,7 +483,7 @@ export default function KoiPond({ onOpenContact }) {
                   <button
                     type="button"
                     onClick={() => handleChipClick(topic)}
-                    className="min-h-[40px] px-3.5 py-1.5 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-[10px] text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    className="min-h-[44px] px-3.5 py-1.5 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-sm text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                   >
                     {topic.label}
                   </button>
@@ -505,10 +499,10 @@ export default function KoiPond({ onOpenContact }) {
               >
                 {result.matched ? (
                   <div>
-                    <h3 className="font-pixel text-xs sm:text-sm text-[#1D4ED8]">
+                    <h3 className="font-arcade text-xl sm:text-2xl text-[#1D4ED8] leading-snug">
                       {result.entry.title}
                     </h3>
-                    <p className="text-sm sm:text-[15px] text-neutral-800 mt-2.5 leading-relaxed">
+                    <p className="text-sm sm:text-base text-neutral-800 mt-2.5 leading-relaxed">
                       {result.entry.body}
                     </p>
 
@@ -517,18 +511,18 @@ export default function KoiPond({ onOpenContact }) {
                         <button
                           type="button"
                           onClick={onOpenContact}
-                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
                         >
                           <span>{result.entry.ctaLabel}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                       ) : (
                         <a
                           href={result.entry.ctaHref}
-                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-[10.5px] hover:bg-[#1D4ED8]"
+                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
                         >
                           <span>{result.entry.ctaLabel}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </a>
                       )}
                     </div>
@@ -550,7 +544,7 @@ export default function KoiPond({ onOpenContact }) {
 
       {/* Bottom-left Koi Pause Control (keeps bottom-right completely clear for QuickDock!) */}
       <div className="absolute bottom-5 left-4 sm:bottom-8 sm:left-8 z-10 flex items-center gap-2">
-        <span className="hidden sm:inline font-pixel text-[10px] text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-2.5 py-1.5">
+        <span className="hidden sm:inline font-pixel text-sm text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-3 py-1.5">
           5 ASCII KOI · KLIK AIR
         </span>
         <button

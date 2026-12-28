@@ -171,7 +171,7 @@ export default function ContactModal({ isOpen, onClose }) {
         className="relative w-full max-w-[450px] max-h-[90dvh] overflow-y-auto bg-[#FAF9F5] pixel-window z-10 animate-modal-panel"
       >
         <div className="bg-[#111827] text-white px-5 py-3 flex items-center justify-between border-b-[3px] border-[#111827]">
-          <span className="font-pixel text-[10.5px] text-[#FEF08A]">
+          <span className="font-pixel text-sm text-[#FEF08A]">
             COMMS · RAZIEF AFKAR RUSLI
           </span>
           <button
@@ -179,7 +179,7 @@ export default function ContactModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog kontak"
-            className="w-9 h-9 bg-white/10 hover:bg-[#E0532C] text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="w-11 h-11 bg-white/10 hover:bg-[#E0532C] text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -189,7 +189,7 @@ export default function ContactModal({ isOpen, onClose }) {
           <div className="mb-4">
             <h3
               id="contact-modal-title"
-              className="font-arcade text-sm sm:text-base text-[#111827] leading-snug"
+              className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none"
             >
               HUBUNGI &amp; KOLABORASI
             </h3>
@@ -220,13 +220,13 @@ export default function ContactModal({ isOpen, onClose }) {
                     </div>
 
                     <div className="min-w-0">
-                      <span className="font-pixel text-xs text-[#111827] block leading-tight">
+                      <span className="font-pixel text-base text-[#111827] block leading-tight">
                         {item.name}
                       </span>
-                      <p className="text-xs sm:text-[13px] font-semibold text-neutral-800 truncate mt-0.5">
+                      <p className="text-sm text-neutral-800 truncate mt-0.5">
                         {item.handle}
                       </p>
-                      <p className="text-[11px] text-neutral-600 truncate">
+                      <p className="text-xs text-neutral-600 truncate">
                         {item.description}
                       </p>
                     </div>
@@ -238,7 +238,7 @@ export default function ContactModal({ isOpen, onClose }) {
                       onClick={() => copyToClipboard(item.id, item.copyValue)}
                       aria-label={`Salin ${item.name} (${item.handle})`}
                       title={`Salin ${item.name}`}
-                      className={`min-w-[38px] min-h-[38px] px-2 border-2 border-[#111827] font-pixel text-[9px] transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                      className={`min-w-[44px] min-h-[44px] px-2 border-2 border-[#111827] font-pixel text-xs transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                         isCopied
                           ? 'bg-[#15803D] text-white'
                           : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
@@ -246,11 +246,11 @@ export default function ContactModal({ isOpen, onClose }) {
                     >
                       {isCopied ? (
                         <>
-                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Check className="w-4 h-4" aria-hidden="true" />
                           <span>OK</span>
                         </>
                       ) : (
-                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <Copy className="w-4 h-4" aria-hidden="true" />
                       )}
                     </button>
 
@@ -259,9 +259,9 @@ export default function ContactModal({ isOpen, onClose }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buka ${item.name}`}
-                      className="min-w-[38px] min-h-[38px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FAF9F5] group-hover:bg-[#111827] group-hover:text-white text-[#111827] border-2 border-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                     >
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

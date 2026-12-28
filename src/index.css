@@ -3,11 +3,11 @@
 
 @theme {
   --breakpoint-xs: 24rem;
-  --font-sans: 'Pixelify Sans', 'Silkscreen', monospace;
-  --font-serif: 'Press Start 2P', 'Silkscreen', monospace;
-  --font-mono: 'Silkscreen', 'Pixelify Sans', monospace;
-  --font-pixel: 'Silkscreen', 'Press Start 2P', monospace;
-  --font-arcade: 'Press Start 2P', 'Silkscreen', monospace;
+  --font-sans: 'DotGothic16', monospace;
+  --font-serif: 'Jersey 25', 'Jersey 15', monospace;
+  --font-mono: 'DotGothic16', monospace;
+  --font-pixel: 'Jersey 15', 'Silkscreen', monospace;
+  --font-arcade: 'Jersey 25', 'Jersey 15', monospace;
   --color-cream: #FAF9F5;
   --color-ink: #111827;
   --color-cobalt: #1D4ED8;
@@ -30,6 +30,8 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: var(--font-sans);
+  line-height: 1.65;
+  letter-spacing: 0.012em;
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
@@ -103,10 +105,12 @@ body {
 
 .font-pixel {
   font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 
 .font-arcade {
   font-family: var(--font-arcade);
+  letter-spacing: 0.025em;
 }
 
 /* Authentic 8-Bit Double-Bevel RPG Window Box */
@@ -124,6 +128,44 @@ body {
     inset -3px -3px 0px rgba(0, 0, 0, 0.45),
     inset 3px 3px 0px rgba(148, 163, 184, 0.22),
     6px 6px 0px #020617;
+}
+
+/* Character-Select Cobalt Briefing Frame (Reference Render & Wear) */
+.pixel-cobalt-panel {
+  border: 4px solid #0F172A;
+  background-color: #1E44B8;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+  background-size: 6px 6px;
+  box-shadow:
+    inset 4px 4px 0px rgba(147, 197, 253, 0.42),
+    inset -4px -4px 0px rgba(15, 23, 42, 0.45),
+    6px 6px 0px #0F172A;
+}
+
+/* Stepped Pixel-Notched Character-Select Card Frame */
+.pixel-char-slot {
+  position: relative;
+  border: 4px solid #0F172A;
+  box-shadow:
+    inset 3px 3px 0px rgba(255, 255, 255, 0.28),
+    inset -3px -3px 0px rgba(15, 23, 42, 0.35),
+    5px 5px 0px #0F172A;
+}
+
+.pixel-char-slot-active {
+  background-color: #1E46C8;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 5px 5px;
+  box-shadow:
+    inset 3px 3px 0px rgba(191, 219, 254, 0.55),
+    inset -3px -3px 0px rgba(15, 23, 42, 0.4),
+    6px 6px 0px #0F172A;
+}
+
+.pixel-char-slot-locked {
+  background-color: #3E5066;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 5px 5px;
 }
 
 .pixel-card {
@@ -161,6 +203,82 @@ body {
   text-shadow:
     3px 3px 0px #0F172A,
     5px 5px 0px rgba(15, 23, 42, 0.42);
+}
+
+/* Crisp Sunlit Gold Outlined Arcade Title (Reference Character Select) */
+.pixel-gold-title {
+  color: #FDE047;
+  text-shadow:
+    -2px -2px 0px #1E293B,
+     2px -2px 0px #1E293B,
+    -2px  2px 0px #1E293B,
+     2px  2px 0px #1E293B,
+     0px  4px 0px #0F172A;
+}
+
+/* Joyful Mario Victory Jump (Squash, Launch, Double-Hop, Cushion Landing) */
+@keyframes marioVictoryJump {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  12% {
+    transform: translateY(3px) scaleX(1.13) scaleY(0.86);
+  }
+  36% {
+    transform: translateY(-28px) scaleX(0.92) scaleY(1.1);
+  }
+  54% {
+    transform: translateY(2px) scaleX(1.09) scaleY(0.91);
+  }
+  72% {
+    transform: translateY(-13px) scaleX(0.96) scaleY(1.05);
+  }
+  88% {
+    transform: translateY(1px) scaleX(1.04) scaleY(0.96);
+  }
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+}
+
+.animate-mario-jump {
+  animation: marioVictoryJump 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Celebratory Pixel Coin Popping Above Card on Selection */
+@keyframes marioCoinPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1.15);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-50%, -44px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.8);
+  }
+}
+
+.animate-mario-coin {
+  animation: marioCoinPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* HUD Coin Spin Bounce on Project Unlock */
+@keyframes hudCoinPop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.22); }
+  68% { transform: translateY(1px) scale(0.94); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.animate-hud-coin {
+  animation: hudCoinPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Pixel Animation Primitives */
@@ -268,7 +386,10 @@ body {
   .animate-pixel-hop,
   .animate-led-blink,
   .animate-cursor-blink,
-  .animate-steam {
+  .animate-steam,
+  .animate-mario-jump,
+  .animate-mario-coin,
+  .animate-hud-coin {
     animation: none !important;
   }
 

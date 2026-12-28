@@ -155,18 +155,18 @@ export default function App() {
           </Suspense>
         </SectionErrorBoundary>
 
-        {/* Seamless Pixel Dither Transition: Studio (#F2EFE4) -> Sky-Lit Arcade (#EDF5FD) */}
-        <PixelBlend stops={['#F2EFE4', '#EDF5FD']} heightClass="h-14 sm:h-20" />
+        {/* Seamless Pixel Dither Transition: Studio (#F2EFE4) -> Character-Select Sky (#CFEBFF) */}
+        <PixelBlend stops={['#F2EFE4', '#CFEBFF']} heightClass="h-14 sm:h-20" />
 
-        {/* WORLD 04: SPACIOUS COLLECTIBLE CARTRIDGE SHELF & RETRO CONSOLE (#EDF5FD) */}
+        {/* WORLD 04: CHARACTER-SELECT PIXEL PROJECTS STAGE + MARIO VICTORY JUMP */}
         <SectionErrorBoundary label="Projects">
           <Suspense fallback={<SectionFallback label="Projects" />}>
             <Projects />
           </Suspense>
         </SectionErrorBoundary>
 
-        {/* Seamless Pixel Dither Transition: Arcade (#EDF5FD) -> Warm Quest Parchment (#F7F2E6) */}
-        <PixelBlend stops={['#EDF5FD', '#F7F2E6']} heightClass="h-14 sm:h-20" />
+        {/* Seamless Pixel Dither Transition: Stage Soil (#8B5A2B) -> Warm Quest Parchment (#F7F2E6) */}
+        <PixelBlend stops={['#8B5A2B', '#C9A87C', '#F7F2E6']} heightClass="h-14 sm:h-20" />
 
         {/* WORLD 05: OVERWORLD QUEST MAP, GUILD LEADERSHIP, TROPHIES, PKL & TOEFL 557 (#F7F2E6) */}
         <SectionErrorBoundary label="Progression">
@@ -187,11 +187,11 @@ export default function App() {
       <footer className="w-full max-w-full bg-[#0F172A] text-white pt-10 pb-24 px-4 sm:px-8 md:px-12 lg:px-20">
         <PixelReveal variant="up" className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <div className="flex items-center justify-center sm:justify-start gap-2 font-pixel text-sm text-white">
+            <div className="flex items-center justify-center sm:justify-start gap-2 font-arcade text-2xl text-white leading-none">
               <span>RAZIEF AFKAR RUSLI</span>
               <span className="w-2.5 h-2.5 bg-[#4ADE80]" aria-hidden="true" />
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1.5">
+            <p className="text-sm text-slate-300 mt-1.5">
               Purwakarta, Indonesia · Software Developer (Web, Mobile &amp; Raspberry Pi IoT).
             </p>
           </div>
@@ -200,18 +200,18 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsContactModalOpen(true)}
-              className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-[#1D4ED8] text-white font-pixel text-[10.5px] hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-[#1D4ED8] text-white font-pixel text-base hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
               <span>LET&apos;S TALK!</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
             <a
               href="#home"
               aria-label="Kembali ke atas"
-              className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-slate-800 text-slate-100 font-pixel text-[10.5px] hover:bg-[#FEF08A] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-slate-800 text-slate-100 font-pixel text-base hover:bg-[#FEF08A] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
-              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUp className="w-4 h-4" aria-hidden="true" />
               <span>TOP</span>
             </a>
           </div>

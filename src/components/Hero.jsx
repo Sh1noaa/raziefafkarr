@@ -511,45 +511,36 @@ export default function Hero({ onOpenContact }) {
 
         {/* CENTERED, GENEROUS, BREATHABLE MONUMENTAL PROPORTIONS (Inspired by WorkOS Launch Week scale) */}
         <div className="relative z-20 max-w-5xl mx-auto w-full flex-1 px-4 sm:px-8 pt-14 sm:pt-20 pb-24 sm:pb-20 flex flex-col items-center justify-between text-center pointer-events-none">
-          {/* Top Sky Focal Block: Emblem + Monumental Extruded Title + Role Ticker */}
+          {/* Top Sky Focal Block: Monumental Extruded Title + Role Ticker (Zero Eyebrow Kicker) */}
           <motion.div
             style={prefersReducedMotion ? undefined : { y: titleY, opacity: heroOpacity }}
             className="flex flex-col items-center pointer-events-auto"
           >
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="font-pixel text-xs sm:text-sm text-white pixel-title-shadow tracking-widest mb-4"
-            >
-              RAZIEF.DEV · PURWAKARTA
-            </motion.span>
-
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.08 }}
-              className="font-arcade text-[1.75rem] xs:text-[2.3rem] sm:text-[3.2rem] md:text-[3.85rem] text-white leading-[1.28] pixel-title-shadow tracking-tight"
+              transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.06 }}
+              className="font-arcade text-5xl xs:text-6xl sm:text-7xl md:text-[5rem] text-white leading-[0.98] pixel-title-shadow tracking-tight"
             >
               RAZIEF AFKAR
-              <span className="block text-[#FEF08A] mt-2">DEVELOPER</span>
+              <span className="block text-[#FEF08A] mt-1">DEVELOPER</span>
             </motion.h1>
 
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-[#111827]/85 border-2 border-white/30 text-white font-pixel text-[10.5px] sm:text-xs"
+              transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-[#111827]/88 border-2 border-white/30 text-white font-pixel text-sm sm:text-base"
             >
               <span className="text-[#4ADE80] animate-cursor-blink" aria-hidden="true">▶</span>
               <span>{ROLE_LINES[roleIdx]}</span>
             </motion.div>
           </motion.div>
 
-          {/* Middle Spacious Big-Numeral Stat Row (WorkOS-style wide airy numerals, ZERO cluttered cards!) */}
+          {/* Middle Spacious Big-Numeral Stat Row */}
           <motion.div
             style={prefersReducedMotion ? undefined : { y: statsY, opacity: heroOpacity }}
-            className="my-10 sm:my-12 w-full max-w-2xl pointer-events-auto"
+            className="my-8 sm:my-10 w-full max-w-2xl pointer-events-auto"
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10">
               {HERO_STATS.map((stat, idx) => (
@@ -561,14 +552,14 @@ export default function Hero({ onOpenContact }) {
                     type: 'spring',
                     stiffness: 280,
                     damping: 20,
-                    delay: 0.24 + idx * 0.08,
+                    delay: 0.22 + idx * 0.08,
                   }}
                   className="flex flex-col items-center"
                 >
-                  <span className="font-arcade text-2xl xs:text-3xl sm:text-4xl text-white pixel-title-shadow tabular-nums">
+                  <span className="font-arcade text-4xl xs:text-5xl sm:text-6xl text-white pixel-title-shadow tabular-nums leading-none">
                     {stat.value}
                   </span>
-                  <span className="mt-2 font-pixel text-[10px] sm:text-[11px] text-[#FEF08A] pixel-title-shadow tracking-wider">
+                  <span className="mt-1.5 font-pixel text-sm sm:text-base text-[#FEF08A] pixel-title-shadow tracking-wider">
                     {stat.label}
                   </span>
                 </motion.div>
@@ -604,7 +595,7 @@ export default function Hero({ onOpenContact }) {
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
                 href="#projects"
-                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#1D4ED8] text-white font-pixel text-xs hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#1D4ED8] text-white font-pixel text-base hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 <span className="animate-cursor-blink" aria-hidden="true">▶</span>
                 <span>LIHAT PROYEK</span>
@@ -613,7 +604,7 @@ export default function Hero({ onOpenContact }) {
               <a
                 href="/CV-Razief-Afkar-Rusli.pdf"
                 download="CV-Razief-Afkar-Rusli.pdf"
-                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#FEF08A] text-[#111827] font-pixel text-xs hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#FEF08A] text-[#111827] font-pixel text-base hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>UNDUH CV</span>
@@ -622,7 +613,7 @@ export default function Hero({ onOpenContact }) {
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#111827] text-white font-pixel text-xs hover:bg-[#E0532C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="pixel-btn inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 bg-[#111827] text-white font-pixel text-base hover:bg-[#E0532C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>HUBUNGI</span>
               </button>
@@ -641,7 +632,7 @@ export default function Hero({ onOpenContact }) {
                         type="button"
                         onClick={() => setSkyMode(m.id)}
                         aria-pressed={active}
-                        className={`inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 font-pixel text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1 font-pixel text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                           active
                             ? 'bg-[#1D4ED8] text-white'
                             : 'text-[#111827] hover:bg-[#FEF08A]'
@@ -661,7 +652,7 @@ export default function Hero({ onOpenContact }) {
                   onClick={() => setIsPaused((prev) => !prev)}
                   aria-pressed={isPaused}
                   aria-label={isPaused ? 'Lanjutkan animasi pixel' : 'Jeda animasi pixel'}
-                  className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#111827] hover:bg-[#FEF08A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                 >
                   {isPaused ? (
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />

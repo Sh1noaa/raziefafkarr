@@ -116,7 +116,7 @@ export default function Navbar({ onOpenContact }) {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, NAV_LINKS[0])}
-          className="group flex items-center gap-2 font-pixel text-xs sm:text-sm font-bold text-[#111827] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] py-1"
+          className="group flex items-center gap-2 font-arcade text-xl sm:text-2xl text-[#111827] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] py-1 leading-none"
         >
           <span className="inline-flex items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5">
             <PixelAvatarMark />
@@ -133,9 +133,9 @@ export default function Navbar({ onOpenContact }) {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-2.5 lg:px-3 py-2 font-pixel text-[11px] lg:text-xs transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                className={`relative px-3 lg:px-3.5 py-2 font-pixel text-base lg:text-lg transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                   isActive
-                    ? 'text-[#1D4ED8] font-bold'
+                    ? 'text-[#1D4ED8]'
                     : 'text-neutral-700 hover:text-[#111827]'
                 }`}
               >
@@ -156,10 +156,10 @@ export default function Navbar({ onOpenContact }) {
             type="button"
             id="lets-talk-btn"
             onClick={onOpenContact}
-            className="pixel-btn inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 sm:px-4 py-1.5 bg-[#111827] text-white font-pixel text-[11px] hover:bg-[#1D4ED8] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="pixel-btn inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-1.5 bg-[#111827] text-white font-pixel text-base hover:bg-[#1D4ED8] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
           >
             <span>TALK!</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
           <button
@@ -191,7 +191,7 @@ export default function Navbar({ onOpenContact }) {
             className="md:hidden absolute left-0 right-0 top-full bg-[#FAF9F5] border-b-[3px] border-[#111827] shadow-[0_12px_28px_rgba(17,24,39,0.2)] px-4 py-4 z-40 animate-fadeIn"
           >
             <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
-              {NAV_LINKS.map((link, idx) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = activeTab === link.name
                 return (
                   <a
@@ -199,16 +199,14 @@ export default function Navbar({ onOpenContact }) {
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center justify-between min-h-[44px] px-3 py-2 border-[3px] font-pixel text-[11px] transition-colors ${
+                    className={`flex items-center justify-between min-h-[44px] px-3.5 py-2 border-[3px] font-pixel text-base transition-colors ${
                       isActive
                         ? 'bg-[#1D4ED8] text-white border-[#111827] shadow-[3px_3px_0px_#111827]'
                         : 'bg-white text-[#111827] border-[#111827] hover:bg-[#FEF08A]'
                     }`}
                   >
                     <span>{link.name}</span>
-                    <span className={isActive ? 'text-[#FEF08A]' : 'text-neutral-500'}>
-                      0{idx + 1}
-                    </span>
+                    {isActive && <span className="text-[#FEF08A]" aria-hidden="true">◀</span>}
                   </a>
                 )
               })}

@@ -187,10 +187,10 @@ function PixelOverworldMap({ activeNodeId, onSelectNode }) {
   return (
     <div className="pixel-window bg-[#DDF2FD] overflow-hidden mb-8">
       <div className="bg-[#111827] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#111827]">
-        <span className="font-pixel text-[10px] text-sky-200">
+        <span className="font-pixel text-sm text-sky-200">
           OVERWORLD MAP · PURWAKARTA QUEST
         </span>
-        <span className="font-pixel text-[10px] text-[#FEF08A]">
+        <span className="font-pixel text-sm text-[#FEF08A]">
           {activeNode.stage}: {activeNode.school}
         </span>
       </div>
@@ -373,41 +373,33 @@ export default function Progression() {
       className="scroll-mt-16 md:scroll-mt-20 w-full max-w-full bg-[#F7F2E6] text-[#111827] relative py-24 sm:py-32 lg:py-36 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 relative z-10 w-full space-y-24 sm:space-y-32">
-        {/* Global Centered Header */}
+        {/* Global Centered Header (Zero Eyebrow Kicker) */}
         <div className="text-center max-w-2xl mx-auto">
-          <PixelReveal variant="down">
-            <span className="font-pixel text-[11px] text-[#1D4ED8] tracking-widest block mb-3">
-              WORLD 05 · ADVENTURE LOG
-            </span>
-          </PixelReveal>
-
-          <PixelReveal variant="pop" delay={0.06}>
+          <PixelReveal variant="pop">
             <h2
               id="progression-heading"
-              className="font-arcade text-xl xs:text-2xl sm:text-3xl md:text-4xl text-[#111827] leading-snug"
+              className="font-arcade text-4xl xs:text-5xl sm:text-6xl text-[#111827] leading-none"
             >
               QUEST &amp; CREDENTIALS
             </h2>
           </PixelReveal>
 
-          <PixelReveal variant="up" delay={0.12}>
-            <p className="text-sm sm:text-base text-neutral-700 mt-4 leading-relaxed">
+          <PixelReveal variant="up" delay={0.08}>
+            <p className="text-sm sm:text-base text-neutral-800 mt-4 leading-relaxed">
               Peta perjalanan akademik, amanah kepemimpinan organisasi, lemari trofi prestasi
               nasional, pengalaman PKL Diskominfo Purwakarta, dan sertifikasi TOEFL 557.
             </p>
           </PixelReveal>
         </div>
 
-        {/* =================================================================
-            CHAPTER 01: ACADEMIC OVERWORLD (Spacious 2x2 Grid beneath Map!)
-           ================================================================= */}
+        {/* CHAPTER: ACADEMIC OVERWORLD */}
         <div>
           <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-8">
-            <h3 className="font-pixel text-base sm:text-lg text-[#111827]">
-              01 · ACADEMIC OVERWORLD
+            <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
+              ACADEMIC OVERWORLD
             </h3>
-            <span className="font-pixel text-[10px] text-[#1D4ED8]">
-              KLIK LOKASI DI PETA · STAGE 01-04
+            <span className="font-pixel text-sm text-[#1D4ED8]">
+              KLIK LOKASI DI PETA
             </span>
           </PixelReveal>
 
@@ -432,21 +424,21 @@ export default function Progression() {
                   >
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span
-                        className="font-pixel text-[9.5px] px-2.5 py-0.5 text-white border border-[#111827]"
+                        className="font-pixel text-sm px-2.5 py-0.5 text-white border border-[#111827]"
                         style={{ backgroundColor: node.accent }}
                       >
                         {node.stage}
                       </span>
-                      <span className="font-pixel text-[9.5px] text-neutral-700">{node.period}</span>
+                      <span className="font-pixel text-sm text-neutral-700">{node.period}</span>
                     </div>
 
-                    <h4 className="font-pixel text-sm sm:text-base text-[#111827] leading-snug">
+                    <h4 className="font-arcade text-xl sm:text-2xl text-[#111827] leading-snug">
                       {node.school}
                     </h4>
-                    <p className="text-xs sm:text-sm font-bold text-[#1D4ED8] mt-1 mb-2.5">
+                    <p className="text-sm text-[#1D4ED8] mt-1 mb-2.5">
                       {node.level}
                     </p>
-                    <p className="text-xs sm:text-sm text-neutral-800 leading-relaxed">
+                    <p className="text-sm text-neutral-800 leading-relaxed">
                       {node.desc}
                     </p>
                   </button>
@@ -456,16 +448,14 @@ export default function Progression() {
           </StaggerGroup>
         </div>
 
-        {/* =================================================================
-            CHAPTER 02: GUILD LEADERSHIP (Spacious 3-Col Grid instead of cramped 5-col!)
-           ================================================================= */}
+        {/* CHAPTER: GUILD LEADERSHIP */}
         <div>
           <PixelReveal variant="up" className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-8">
             <div>
-              <h3 className="font-pixel text-base sm:text-lg text-[#111827]">
-                02 · GUILD LEADERSHIP
+              <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
+                GUILD LEADERSHIP
               </h3>
-              <p className="text-sm text-neutral-700 mt-1.5">
+              <p className="text-sm sm:text-base text-neutral-700 mt-2">
                 Lima mandat kepemimpinan lintas organisasi siswa, taruna, dan pramuka.
               </p>
             </div>
@@ -522,18 +512,18 @@ export default function Progression() {
                           style={{ backgroundColor: card.accent }}
                           aria-hidden="true"
                         />
-                        <span className="font-pixel text-[9.5px] text-neutral-600">{card.code}</span>
+                        <span className="font-pixel text-sm text-neutral-700">{card.code}</span>
                       </div>
 
-                      <h4 className="font-pixel text-sm text-[#111827] leading-snug">
+                      <h4 className="font-arcade text-xl text-[#111827] leading-snug">
                         {card.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-neutral-700 mt-2 leading-relaxed">
+                      <p className="text-sm text-neutral-700 mt-2 leading-relaxed">
                         {card.sub}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t-2 border-[#111827]/12 flex items-center justify-between font-pixel text-[9px]">
+                    <div className="mt-5 pt-3 border-t-2 border-[#111827]/12 flex items-center justify-between font-pixel text-sm">
                       <span className="text-[#1D4ED8]">{card.tag}</span>
                       <span className="text-neutral-700">{card.period}</span>
                     </div>
@@ -544,16 +534,14 @@ export default function Progression() {
           )}
         </div>
 
-        {/* =================================================================
-            CHAPTER 03: TROPHY CABINET (Generous 2x2 Medium-Large Cards!)
-           ================================================================= */}
+        {/* CHAPTER: TROPHY CABINET */}
         <div id="prestasi" aria-label="Prestasi dan Penghargaan Razief Afkar Rusli" className="scroll-mt-20">
           <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-8">
-            <h3 className="font-pixel text-base sm:text-lg text-[#111827]">
-              03 · TROPHY CABINET
+            <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
+              TROPHY CABINET
             </h3>
-            <span className="font-pixel text-[10px] text-neutral-700">
-              VERIFIED AWARDS · 01-04
+            <span className="font-pixel text-sm text-neutral-700">
+              VERIFIED AWARDS
             </span>
           </PixelReveal>
 
@@ -565,26 +553,26 @@ export default function Progression() {
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <PixelTrophyIcon accent={item.accent} />
                       <span
-                        className="font-pixel text-[10px] px-2.5 py-1 text-white border-2 border-[#111827]"
+                        className="font-pixel text-sm px-2.5 py-0.5 text-white border-2 border-[#111827]"
                         style={{ backgroundColor: item.accent }}
                       >
                         {item.badge}
                       </span>
                     </div>
 
-                    <h4 className="font-pixel text-sm sm:text-base text-[#111827] leading-snug mb-1.5">
+                    <h4 className="font-arcade text-xl sm:text-2xl text-[#111827] leading-snug mb-1.5">
                       {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-snug mb-4">
+                    <p className="text-sm text-neutral-700 leading-snug mb-4">
                       {item.subtitle}
                     </p>
 
                     <ul className="space-y-2 pt-3.5 border-t-2 border-[#111827]/10">
                       {item.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-800 leading-snug">
+                        <li key={bIdx} className="flex items-start gap-2.5 text-sm text-neutral-800 leading-snug">
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 w-1.5 h-1.5 bg-[#111827] flex-none"
+                            className="mt-2 w-1.5 h-1.5 bg-[#111827] flex-none"
                           />
                           <span>{bullet}</span>
                         </li>
@@ -592,10 +580,10 @@ export default function Progression() {
                     </ul>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t-2 border-[#111827]/10 flex items-center justify-between font-pixel text-[9px] text-[#15803D]">
+                  <div className="mt-5 pt-3 border-t-2 border-[#111827]/10 flex items-center justify-between font-pixel text-sm text-[#15803D]">
                     <span>RECORD #{item.num}</span>
                     <span className="inline-flex items-center gap-1">
-                      <Check className="w-3 h-3" aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
                       VERIFIED
                     </span>
                   </div>
@@ -605,20 +593,17 @@ export default function Progression() {
           </StaggerGroup>
         </div>
 
-        {/* =================================================================
-            CHAPTER 04: PKL DISKOMINFO & TOEFL 557 CERTIFICATE
-            (No AI-slop pill above titles; Central Course cleanly at bottom issuer footer!)
-           ================================================================= */}
+        {/* CHAPTER: PKL DISKOMINFO & TOEFL 557 CERTIFICATE */}
         <div
           id="sertifikasi"
           aria-label="Pengalaman PKL dan Sertifikasi TOEFL Razief Afkar Rusli"
           className="scroll-mt-20"
         >
           <PixelReveal variant="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5 mb-8">
-            <h3 className="font-pixel text-base sm:text-lg text-[#111827]">
-              04 · EXPERIENCE &amp; CERTIFICATIONS
+            <h3 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
+              EXPERIENCE &amp; CERTIFICATIONS
             </h3>
-            <span className="font-pixel text-[10px] text-neutral-700">
+            <span className="font-pixel text-sm text-neutral-700">
               VERIFIED RECORD · 2026
             </span>
           </PixelReveal>
@@ -640,10 +625,10 @@ export default function Progression() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-pixel text-sm sm:text-base text-[#111827] leading-snug">
+                    <h4 className="font-arcade text-xl sm:text-2xl text-[#111827] leading-snug">
                       Application Developer Intern
                     </h4>
-                    <p className="text-xs sm:text-sm font-semibold text-[#1D4ED8] mt-1">
+                    <p className="text-sm text-[#1D4ED8] mt-1">
                       Diskominfo Kabupaten Purwakarta · PKL 2026
                     </p>
                   </div>
@@ -687,19 +672,19 @@ export default function Progression() {
               <div className="relative z-10">
                 <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b-2 border-[#111827]/12">
                   <div>
-                    <h4 className="font-arcade text-sm sm:text-base text-[#111827] leading-snug">
+                    <h4 className="font-arcade text-2xl sm:text-3xl text-[#111827] leading-none">
                       TOEFL Prediction Test
                     </h4>
-                    <p className="text-xs sm:text-sm font-semibold text-neutral-700 mt-2">
+                    <p className="text-sm text-neutral-700 mt-2">
                       Certificate of Achievement · Razief Afkar Rusli
                     </p>
                   </div>
 
                   <div className="px-4 py-3 bg-[#111827] text-white border-[3px] border-[#111827] shadow-[4px_4px_0px_#1D4ED8] text-right">
-                    <span className="block font-pixel text-[8.5px] text-sky-300">
+                    <span className="block font-pixel text-xs text-sky-300">
                       TOTAL SCORE
                     </span>
-                    <span className="font-arcade text-xl sm:text-2xl text-[#FEF08A] tabular-nums leading-none mt-1.5 block">
+                    <span className="font-arcade text-4xl sm:text-5xl text-[#FEF08A] tabular-nums leading-none mt-0.5 block">
                       557
                     </span>
                   </div>
@@ -742,24 +727,24 @@ export default function Progression() {
                   })}
                 </div>
 
-                <dl className="mt-7 pt-5 border-t-2 border-[#111827]/12 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                <dl className="mt-7 pt-5 border-t-2 border-[#111827]/12 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
                   <div>
-                    <dt className="font-pixel text-[8.5px] text-neutral-600">REG. NO</dt>
-                    <dd className="font-pixel text-[11px] text-[#111827] tabular-nums mt-1">
+                    <dt className="font-pixel text-xs text-neutral-700">REG. NO</dt>
+                    <dd className="font-pixel text-base text-[#111827] tabular-nums mt-0.5">
                       2609308576
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-pixel text-[8.5px] text-neutral-600">NPSN</dt>
-                    <dd className="font-pixel text-[11px] text-[#111827] mt-1">K9998792</dd>
+                    <dt className="font-pixel text-xs text-neutral-700">NPSN</dt>
+                    <dd className="font-pixel text-base text-[#111827] mt-0.5">K9998792</dd>
                   </div>
                   <div>
-                    <dt className="font-pixel text-[8.5px] text-neutral-600">TEST DATE</dt>
-                    <dd className="font-bold text-[#111827] mt-1">13 Sep 2026</dd>
+                    <dt className="font-pixel text-xs text-neutral-700">TEST DATE</dt>
+                    <dd className="text-[#111827] mt-0.5">13 Sep 2026</dd>
                   </div>
                   <div>
-                    <dt className="font-pixel text-[8.5px] text-neutral-600">VALID UNTIL</dt>
-                    <dd className="font-bold text-[#15803D] mt-1">13 Sep 2028</dd>
+                    <dt className="font-pixel text-xs text-neutral-700">VALID UNTIL</dt>
+                    <dd className="text-[#15803D] mt-0.5">13 Sep 2028</dd>
                   </div>
                 </dl>
               </div>
@@ -767,10 +752,10 @@ export default function Progression() {
               {/* Bottom Issuer Block + PDF Actions */}
               <div className="relative z-10 mt-7 pt-5 border-t-2 border-[#111827]/12 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs sm:text-sm font-bold text-[#111827]">
+                  <p className="text-sm text-[#111827]">
                     Central Course, Kampung Inggris, Pare, Kediri
                   </p>
-                  <span className="font-pixel text-[9px] text-neutral-600 block mt-0.5">
+                  <span className="font-pixel text-xs text-neutral-700 block mt-0.5">
                     SK DIKNAS 421.9/7845/418.20/2024
                   </span>
                 </div>
@@ -780,18 +765,18 @@ export default function Progression() {
                     href="/toefl-central-course-razief.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#111827] text-white font-pixel text-[10px] hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                   >
                     <span>LIHAT PDF</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
                   </a>
 
                   <a
                     href="/toefl-central-course-razief.pdf"
                     download="TOEFL-Central-Course-Razief-Afkar-Rusli.pdf"
-                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-white text-[#111827] font-pixel text-[10px] hover:bg-[#FEF08A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    className="pixel-btn inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-white text-[#111827] font-pixel text-sm sm:text-base hover:bg-[#FEF08A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                   >
-                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Download className="w-4 h-4" aria-hidden="true" />
                     <span>UNDUH PDF</span>
                   </a>
                 </div>

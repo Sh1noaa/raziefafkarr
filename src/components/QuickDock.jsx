@@ -50,7 +50,7 @@ export default function QuickDock({ onOpenContact }) {
           transition={prefersReducedMotion ? { duration: 0.08 } : SPRING_DOCK}
           className="pixel-btn min-h-[44px] min-w-[78px] px-4 bg-[#FAF9F5] hover:bg-[#FEF08A] flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
         >
-          <span className="font-pixel text-[10px] text-[#111827]">MENU</span>
+          <span className="font-pixel text-base text-[#111827]">MENU</span>
         </motion.button>
       ) : (
         <motion.div
@@ -73,7 +73,7 @@ export default function QuickDock({ onOpenContact }) {
             <span className="w-8 h-8 bg-[#1D4ED8] border-2 border-[#111827] text-white flex items-center justify-center">
               <Mail className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">KONTAK</span>
+            <span className="font-pixel text-xs text-[#111827] mt-1">KONTAK</span>
           </button>
 
           <a
@@ -86,7 +86,7 @@ export default function QuickDock({ onOpenContact }) {
             <span className="w-8 h-8 bg-[#111827] border-2 border-[#111827] text-white flex items-center justify-center">
               <FileText className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">CV PDF</span>
+            <span className="font-pixel text-xs text-[#111827] mt-1">CV PDF</span>
           </a>
 
           <button
@@ -97,7 +97,7 @@ export default function QuickDock({ onOpenContact }) {
             <span className="w-8 h-8 bg-[#E0532C] border-2 border-[#111827] text-white flex items-center justify-center">
               <Award className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">TOEFL</span>
+            <span className="font-pixel text-xs text-[#111827] mt-1">TOEFL</span>
           </button>
 
           <a
@@ -110,7 +110,7 @@ export default function QuickDock({ onOpenContact }) {
             <span className="w-8 h-8 bg-[#15803D] border-2 border-[#111827] text-white flex items-center justify-center">
               <Code2 className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="font-pixel text-[8.5px] text-[#111827] mt-1">GITHUB</span>
+            <span className="font-pixel text-xs text-[#111827] mt-1">GITHUB</span>
           </a>
 
           <button
