@@ -230,6 +230,41 @@ body {
   background-size: 16px 16px;
 }
 
+/* Y2K Pixel Arcade Halftone Screen Backdrop (Reference PRESS START Monitor) */
+.y2k-arcade-screen {
+  background-color: #38BDF8;
+  background-image:
+    radial-gradient(rgba(30, 64, 175, 0.34) 2px, transparent 2px),
+    linear-gradient(180deg, #60A5FA 0%, #38BDF8 45%, #2563EB 100%);
+  background-size: 8px 8px, 100% 100%;
+}
+
+/* Chunky 3D-Beveled Pixel Gem Button (Reference START / APPLY buttons) */
+.pixel-gem-btn {
+  border: 3px solid #0F172A;
+  box-shadow:
+    inset 4px 4px 0px rgba(255, 255, 255, 0.55),
+    inset -4px -4px 0px rgba(15, 23, 42, 0.35),
+    4px 4px 0px #0F172A;
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end), filter 0.12s ease;
+}
+
+.pixel-gem-btn:hover {
+  transform: translate(-1px, -1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 4px 4px 0px rgba(255, 255, 255, 0.65),
+    inset -4px -4px 0px rgba(15, 23, 42, 0.35),
+    5px 5px 0px #0F172A;
+}
+
+.pixel-gem-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow:
+    inset 3px 3px 0px rgba(15, 23, 42, 0.35),
+    1px 1px 0px #0F172A;
+}
+
 /* Mario World Subtle Grass Grid Pattern */
 .pixel-mario-meadow {
   background-color: #4FA845;

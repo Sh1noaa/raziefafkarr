@@ -3,19 +3,18 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, Download, ExternalLink, RotateCw, Folder, Search } from 'lucide-react'
 import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
-// Retro Pixel Browser Journey & Education Profile Window (Ref Image 1)
+// Retro Pixel Browser Journey & Education Profile Window (Zero Photos: Pure Emblem & Speech Bubbles)
 const EDUCATION_STAGES = [
   {
     id: 'smk',
     tabLabel: 'SMKN 2',
+    code: 'STAGE 03',
     school: 'SMK Negeri 2 Purwakarta',
     major: 'Rekayasa Perangkat Lunak (RPL)',
     period: '2024 - Sekarang',
     city: 'Purwakarta',
     stars: 5,
-    photoWebp: '/profile-school.webp',
-    photoFallback: '/profile-school.jpg',
-    photoAlt: 'Razief Afkar Rusli di SMK Negeri 2 Purwakarta',
+    emblemBg: '#1D4ED8',
     desc: 'Fokus mendalam pada Rekayasa Perangkat Lunak, pengembangan aplikasi web full-stack, mobile Flutter, eksperimen Raspberry Pi IoT, serta PKL resmi di Diskominfo Purwakarta.',
     bubbles: [
       { label: 'JURUSAN', value: 'RPL FULL-STACK', bg: '#E2F93B' },
@@ -26,14 +25,13 @@ const EDUCATION_STAGES = [
   {
     id: 'smp',
     tabLabel: 'SMPN 1',
+    code: 'STAGE 02',
     school: 'SMP Negeri 1 Purwakarta',
     major: 'Pendidikan Menengah & Organisasi',
     period: '2021 - 2024',
     city: 'Purwakarta',
     stars: 4,
-    photoWebp: '/profile-batik.webp',
-    photoFallback: '/profile-batik.jpg',
-    photoAlt: 'Razief Afkar Rusli saat masa kepemimpinan siswa',
+    emblemBg: '#0369A1',
     desc: 'Mulai aktif dalam dinamika organisasi kesiswaan, public speaking, manajemen kegiatan sekolah, serta fondasi kuat kerja sama tim dan logika.',
     bubbles: [
       { label: 'FOKUS', value: 'PUBLIC SPEAKING', bg: '#E2F93B' },
@@ -44,14 +42,13 @@ const EDUCATION_STAGES = [
   {
     id: 'sd',
     tabLabel: 'SDIT',
+    code: 'STAGE 01',
     school: 'SDIT Al-Manar Purwakarta',
     major: 'Pendidikan Dasar & Karakter',
     period: '2015 - 2021',
     city: 'Purwakarta',
     stars: 4,
-    photoWebp: '/profile-party.webp',
-    photoFallback: '/profile-party.jpg',
-    photoAlt: 'Momen kebersamaan Razief Afkar Rusli',
+    emblemBg: '#15803D',
     desc: 'Fondasi awal karakter, kedisiplinan belajar, kemandirian, dan pembentukan nilai budi pekerti yang kokoh sejak sekolah dasar.',
     bubbles: [
       { label: 'DASAR', value: 'KARAKTER & ADAB', bg: '#E2F93B' },
@@ -62,14 +59,13 @@ const EDUCATION_STAGES = [
   {
     id: 'next',
     tabLabel: 'NEXT',
+    code: 'STAGE 04',
     school: 'Target Perguruan Tinggi & Karir',
     major: 'Software Engineering & CyberSec',
     period: '2027+',
     city: 'Nasional / Global',
     stars: 5,
-    photoWebp: '/profile-sporty.webp',
-    photoFallback: '/profile-sporty.jpg',
-    photoAlt: 'Razief Afkar Rusli bersiap menuju tahap pendidikan tinggi',
+    emblemBg: '#C2410C',
     desc: 'Mempersiapkan gerbang perguruan tinggi dan proyek rekayasa perangkat lunak berskala lebih luas dengan pondasi keamanan siber dan arsitektur bersih.',
     bubbles: [
       { label: 'TARGET', value: 'PTN / KEDINASAN', bg: '#E2F93B' },
@@ -192,6 +188,65 @@ const TOEFL_SECTIONS = [
   { label: 'Structure & Written Expression', score: 54, max: 68 },
   { label: 'Reading Comprehension', score: 59, max: 67 },
 ]
+
+// Pure Pixel School Stage Emblem (Zero Photos in Education Browser!)
+function PixelEducationEmblem({ stageId }) {
+  if (stageId === 'smk') {
+    return (
+      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
+        {/* Retro Dev Computer Monitor */}
+        <rect x="2" y="3" width="20" height="14" fill="#0F172A" />
+        <rect x="4" y="5" width="16" height="10" fill="#1D4ED8" />
+        <rect x="6" y="7" width="6" height="2" fill="#FDE047" />
+        <rect x="6" y="10" width="10" height="2" fill="#4ADE80" />
+        <rect x="6" y="13" width="5" height="1" fill="#93C5FD" />
+        <rect x="9" y="17" width="6" height="2" fill="#475569" />
+        <rect x="6" y="19" width="12" height="2" fill="#0F172A" />
+      </svg>
+    )
+  }
+  if (stageId === 'smp') {
+    return (
+      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
+        {/* Open Study Book & Sparkle */}
+        <rect x="2" y="6" width="20" height="13" fill="#0F172A" />
+        <rect x="3" y="7" width="8" height="11" fill="#FEF9C3" />
+        <rect x="13" y="7" width="8" height="11" fill="#FFFFFF" />
+        <rect x="11" y="7" width="2" height="11" fill="#0369A1" />
+        <rect x="5" y="9" width="4" height="1" fill="#0F172A" />
+        <rect x="5" y="12" width="5" height="1" fill="#0369A1" />
+        <rect x="15" y="9" width="4" height="1" fill="#0F172A" />
+        <rect x="15" y="12" width="4" height="1" fill="#0369A1" />
+        <rect x="11" y="2" width="2" height="3" fill="#FDE047" />
+        <rect x="10" y="3" width="4" height="1" fill="#FDE047" />
+      </svg>
+    )
+  }
+  if (stageId === 'sd') {
+    return (
+      <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
+        {/* Cozy Pixel Schoolhouse & Sprout */}
+        <polygon points="12,3 3,11 21,11" fill="#E0532C" stroke="#0F172A" strokeWidth="1.5" />
+        <rect x="5" y="11" width="14" height="9" fill="#FFFDF7" stroke="#0F172A" strokeWidth="1.5" />
+        <rect x="10" y="14" width="4" height="6" fill="#78350F" />
+        <rect x="7" y="13" width="2" height="2" fill="#38BDF8" />
+        <rect x="15" y="13" width="2" height="2" fill="#38BDF8" />
+      </svg>
+    )
+  }
+  return (
+    <svg width="96" height="96" viewBox="0 0 24 24" className="pixelated select-none" aria-hidden="true">
+      {/* Pixel Rocket Launching to Next Chapter */}
+      <rect x="10" y="3" width="4" height="2" fill="#E0532C" />
+      <rect x="9" y="5" width="6" height="10" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.5" />
+      <rect x="11" y="8" width="2" height="2" fill="#38BDF8" />
+      <rect x="6" y="12" width="3" height="4" fill="#1D4ED8" />
+      <rect x="15" y="12" width="3" height="4" fill="#1D4ED8" />
+      <rect x="10" y="16" width="4" height="3" fill="#F59E0B" />
+      <rect x="11" y="19" width="2" height="2" fill="#FDE047" />
+    </svg>
+  )
+}
 
 function PixelTrophyIcon({ accent }) {
   return (
@@ -364,36 +419,28 @@ function RetroJourneyBrowser() {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start relative z-10"
           >
-            {/* LEFT (4 Cols): Warm Peach-Cream Frame with Checkered Backdrop & Pixel Sunflower */}
+            {/* LEFT (4 Cols): Zero-Photo Pixel Stage Emblem Card + Pixel Sunflower */}
             <div className="lg:col-span-4 relative">
-              <div className="bg-[#FFEAD7] border-[3px] border-[#0F172A] shadow-[5px_5px_0px_#0F172A] p-3.5">
-                <div className="bg-[#FAF9F5] border-2 border-[#0F172A] px-3 py-1.5 text-center mb-3">
+              <div className="bg-[#FFEAD7] border-[3px] border-[#0F172A] shadow-[5px_5px_0px_#0F172A] p-4">
+                <div className="bg-[#FAF9F5] border-2 border-[#0F172A] px-3 py-1.5 flex items-center justify-between gap-2 mb-3">
                   <span className="font-pixel text-sm text-[#0F172A]">
-                    {activeStage.tabLabel} PROFILE
+                    {activeStage.code}
+                  </span>
+                  <span className="px-2 py-0.5 bg-[#FDE047] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A]">
+                    ★ {activeStage.stars}/5
                   </span>
                 </div>
 
-                {/* Checkered Pixel Transparency Backdrop Around Portrait (Ref Image 1!) */}
-                <div className="relative aspect-[4/4.3] pixel-checker-bg border-2 border-[#0F172A] overflow-hidden">
-                  <picture>
-                    <source srcSet={activeStage.photoWebp} type="image/webp" />
-                    <img
-                      src={activeStage.photoFallback}
-                      alt={activeStage.photoAlt}
-                      width={420}
-                      height={460}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </picture>
-
-                  {/* Tiny Golden Sparkle Accent on Portrait Frame */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-2 right-2 px-2 py-0.5 bg-[#FDE047] border-2 border-[#0F172A] font-pixel text-xs text-[#0F172A]"
+                {/* Pure Pixel Emblem Display (Zero Photos Here!) */}
+                <div className="relative aspect-[4/3.6] pixel-checker-bg border-2 border-[#0F172A] flex flex-col items-center justify-center p-5 text-center">
+                  <div
+                    className="w-28 h-28 border-[3px] border-[#0F172A] shadow-[4px_4px_0px_#0F172A] flex items-center justify-center mb-3"
+                    style={{ backgroundColor: activeStage.emblemBg }}
                   >
-                    ★ {activeStage.stars}/5
+                    <PixelEducationEmblem stageId={activeStage.id} />
+                  </div>
+                  <span className="px-3 py-1 bg-[#FAF9F5] border-2 border-[#0F172A] font-pixel text-sm text-[#0F172A]">
+                    {activeStage.period}
                   </span>
                 </div>
               </div>
