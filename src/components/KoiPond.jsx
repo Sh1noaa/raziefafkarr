@@ -1,15 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { CornerDownLeft, Pause, Play, ArrowUpRight, RotateCcw, Sparkles, ShieldAlert } from 'lucide-react'
-import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
-
-const PRESET_TOPICS = [
-  { id: 'projects', label: '6 PROYEK', query: 'Ceritakan 6 proyek terbaru Razief dong!' },
-  { id: 'stack', label: 'STACK & RASPI', query: 'Tech stack dan hobi Raspberry Pi Razief apa saja?' },
-  { id: 'pkl', label: 'PKL DISKOMINFO', query: 'Apa saja yang Razief kerjakan saat PKL di Diskominfo Purwakarta?' },
-  { id: 'toefl', label: 'TOEFL 557', query: 'Berapa skor TOEFL dan prestasi lomba Razief?' },
-  { id: 'contact', label: 'KONTAK & CV', query: 'Bagaimana cara menghubungi atau kolaborasi dengan Razief?' },
-]
+import { PixelReveal } from './PixelMotion'
 
 const KOI_TYPES = [
   { base: '#E0532C', accent: '#FFF7ED', fin: '#FDBA74', glyph: '#FFFBEB', scale: 1.08 },
@@ -23,7 +15,6 @@ const MOSAIC_GLYPHS = ['#', '%', '@', '+', '=', ':', '~', '0', '1']
 
 export default function KoiPond({ onOpenContact }) {
   const [query, setQuery] = useState('')
-  const [activeTopicId, setActiveTopicId] = useState(null)
   const [honeypot, setHoneypot] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
@@ -315,7 +306,7 @@ export default function KoiPond({ onOpenContact }) {
     }
   }, [prefersReducedMotion])
 
-  const askOracle = async (rawMessage, topicId = null) => {
+  const askOracle = async (rawMessage) => {
     const clean = rawMessage.trim()
     if (clean.length < 2) {
       setErrorMsg('Tuliskan pertanyaan minimal 2 karakter.')
@@ -326,7 +317,6 @@ export default function KoiPond({ onOpenContact }) {
     const controller = new AbortController()
     abortRef.current = controller
 
-    setActiveTopicId(topicId)
     setErrorMsg('')
     setIsLoading(true)
 
@@ -363,18 +353,12 @@ export default function KoiPond({ onOpenContact }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    askOracle(query, null)
-  }
-
-  const handleChipClick = (topic) => {
-    setQuery(topic.query)
-    askOracle(topic.query, topic.id)
+    askOracle(query)
   }
 
   const handleClear = () => {
     abortRef.current?.abort()
     setQuery('')
-    setActiveTopicId(null)
     setResponse(null)
     setErrorMsg('')
     setIsLoading(false)
@@ -479,33 +463,18 @@ export default function KoiPond({ onOpenContact }) {
               </div>
             </form>
 
-            {/* Staggered Starter Chips with Active State (Fixes F30) */}
-            <StaggerGroup
-              stagger={0.065}
-              delayChildren={0.12}
-              className="mt-5 flex flex-wrap justify-center sm:justify-start gap-2.5"
-            >
-              {PRESET_TOPICS.map((topic) => {
-                const isSelected = activeTopicId === topic.id
-                return (
-                  <StaggerItem key={topic.id} variant="pop">
-                    <button
-                      type="button"
-                      disabled={isLoading}
-                      aria-pressed={isSelected}
-                      onClick={() => handleChipClick(topic)}
-                      className={`min-h-[44px] px-3.5 py-1.5 border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
-                        isSelected
-                          ? 'bg-[#1D4ED8] text-white'
-                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
-                      }`}
-                    >
-                      {topic.label}
-                    </button>
-                  </StaggerItem>
-                )
-              })}
-            </StaggerGroup>
+            {/* Powered by Google Gemini AI Notice (Zero Version Number) */}
+            <div className="mt-4 pt-3.5 border-t-2 border-[#111827]/12 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-neutral-700">
+              <span className="inline-flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#1D4ED8] flex-none" aria-hidden="true" />
+                <span>
+                  Ditenagai oleh <strong className="text-[#111827]">Google Gemini AI</strong>
+                </span>
+              </span>
+              <span className="font-pixel text-xs text-[#1D4ED8]">
+                KHUSUS TENTANG RAZIEF
+              </span>
+            </div>
 
             {/* Loading State */}
             {isLoading && (
