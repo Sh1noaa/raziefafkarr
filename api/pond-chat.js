@@ -49,11 +49,11 @@ DATA RESMI RAZIEF AFKAR RUSLI:
 - Tech Stack Utama (16): React, TypeScript, Next.js, JavaScript, Flutter, Dart, Laravel, PHP, Node.js, Python, Tailwind CSS, MySQL, Supabase, Raspberry Pi (GPIO/IoT), Linux, Git.
 - Keamanan Web: Strict CSP, SHA-384 SRI, COEP/COOP/CORP, validasi URL & sanitasi input.
 - 5 Jabatan Kepemimpinan:
-  1) Leadership Coordinator PASUSJA / School Cadet Program (~1.600 siswa, 2026).
+  1) Ketua Umum PASUSJA (memimpin ketarunaan 1.600 siswa di SMKN 2 Purwakarta, 2026).
   2) Sekretaris Umum OSIS SMKN 2 Purwakarta (2025 - 2026).
   3) Battalion Leader Gapura Panca Waluya (~200 peserta, 2025).
   4) Scout Secretary & Pradana Ambalan Gajah Mada (2025 - 2026).
-  5) Ketua Pramuka Garuda Penegak (2026).
+  5) Ketua Pramuka Garuda Penegak tingkat Kecamatan Purwakarta hingga Kabupaten Purwakarta (2026).
 - 4 Prestasi Nasional:
   1) Juara Umum Arjuna (3 Medali Emas: Informatika & Logika, Bahasa Inggris, Pengetahuan Umum Nasional).
   2) Juara Umum LOGICFEST (Perak AI Implementation & Perunggu Bahasa Pemrograman).
@@ -154,7 +154,7 @@ const FALLBACK_TOPICS = [
   },
   {
     keywords: ['osis', 'organisasi', 'jabatan', 'pramuka', 'garuda', 'pasusja', 'sekolah', 'smk', 'smkn', 'smp', 'sdit', 'pendidikan', 'siapa', 'razief', 'profil', 'tentang'],
-    reply: 'Razief Afkar Rusli adalah pelajar RPL SMK Negeri 2 Purwakarta (alumni SMPN 1 Purwakarta & SDIT Al-Manar) yang memegang 5 mandat kepemimpinan: Leadership Coordinator PASUSJA (~1.600 siswa), Sekretaris Umum OSIS, Battalion Leader GPW, Scout Secretary & Pradana, serta Ketua Garuda Penegak 2026.',
+    reply: 'Razief Afkar Rusli adalah pelajar RPL SMK Negeri 2 Purwakarta (alumni SMPN 1 Purwakarta & SDIT Al-Manar) yang memegang 5 mandat kepemimpinan: Ketua Umum PASUSJA (memimpin ketarunaan 1.600 siswa), Sekretaris Umum OSIS, Battalion Leader GPW, Scout Secretary & Pradana, serta Ketua Garuda Penegak se-Kecamatan hingga se-Kabupaten Purwakarta.',
     suggestedAction: { label: 'LIHAT JOURNEY & JABATAN', href: '#progression' },
   },
   {
