@@ -259,8 +259,9 @@ export default async function handler(req, res) {
     })
   }
 
-  const apiKey = process.env.GEMINI_API_KEY
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim()
   if (!apiKey) {
+    console.error('pond-chat: GEMINI_API_KEY missing')
     const fb = runLocalFallback(message)
     return res.status(200).json({
       ok: true,
@@ -271,57 +272,73 @@ export default async function handler(req, res) {
     })
   }
 
+  const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']
+
   try {
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 12_000)
+    let rawText = ''
 
-    const geminiRes = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: RAZIEF_SYSTEM_PROMPT }],
-          },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: message }],
+    for (const model of MODELS) {
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 12_000)
+
+      try {
+        const geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
             },
-          ],
-          generationConfig: {
-            temperature: 0.35,
-            maxOutputTokens: 260,
-            thinkingConfig: { thinkingBudget: 0 },
-          },
-        }),
-        signal: controller.signal,
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: RAZIEF_SYSTEM_PROMPT }],
+              },
+              contents: [
+                {
+                  role: 'user',
+                  parts: [{ text: message }],
+                },
+              ],
+              generationConfig: {
+                temperature: 0.35,
+                maxOutputTokens: 320,
+              },
+            }),
+            signal: controller.signal,
+          }
+        )
+
+        clearTimeout(timeoutId)
+
+        if (!geminiRes.ok) {
+          const errJson = await geminiRes.json().catch(() => ({}))
+          console.error(
+            'pond-chat: gemini upstream error',
+            model,
+            geminiRes.status,
+            errJson?.error?.status || 'UNKNOWN',
+            (errJson?.error?.message || '').slice(0, 120)
+          )
+          continue
+        }
+
+        const data = await geminiRes.json()
+        const text =
+          data?.candidates?.[0]?.content?.parts
+            ?.map((p) => (typeof p.text === 'string' ? p.text : ''))
+            .join('')
+            .trim() || ''
+
+        if (text) {
+          rawText = text
+          break
+        }
+      } catch (innerErr) {
+        clearTimeout(timeoutId)
+        console.error('pond-chat: fetch exception', model, innerErr?.name || 'Error')
       }
-    )
-
-    clearTimeout(timeoutId)
-
-    if (!geminiRes.ok) {
-      const fb = runLocalFallback(message)
-      return res.status(200).json({
-        ok: true,
-        mode: 'fallback',
-        gated: fb.gated,
-        reply: fb.reply,
-        suggestedAction: fb.suggestedAction,
-      })
     }
-
-    const data = await geminiRes.json()
-    const rawText =
-      data?.candidates?.[0]?.content?.parts
-        ?.map((p) => (typeof p.text === 'string' ? p.text : ''))
-        .join('')
-        .trim() || ''
 
     if (!rawText) {
       const fb = runLocalFallback(message)
@@ -349,7 +366,8 @@ export default async function handler(req, res) {
         'Kolam Razief hanya menjawab pertanyaan seputar profil, proyek, pengalaman, dan kontak Razief Afkar Rusli.',
       suggestedAction: isOutOfScope ? null : detectSuggestedAction(`${message} ${cleanReply}`),
     })
-  } catch {
+  } catch (err) {
+    console.error('pond-chat: unhandled exception', err?.name || 'Error')
     const fb = runLocalFallback(message)
     return res.status(200).json({
       ok: true,
