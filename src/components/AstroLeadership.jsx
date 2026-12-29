@@ -1,570 +1,522 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { Pause, Play, Crosshair, ChevronRight } from 'lucide-react'
-import { playLaserSfx } from '../utils/retroSfx'
+import React, { useState, useRef, useEffect } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, Rocket } from 'lucide-react'
+import { playCoinSfx, playJumpSfx, playSwipeSfx } from '../utils/retroSfx'
 import { PixelReveal } from './PixelMotion'
 
 const LEADERSHIP_MISSIONS = [
   {
     id: 'pasusja',
-    wave: '01',
+    num: '01',
+    shortTab: 'PASUSJA',
     code: 'CADET-01',
     title: 'Leadership Coordinator',
     org: 'School Cadet Program (PASUSJA)',
-    scale: '~1.600 siswa',
+    scale: '~1.600 Siswa · Sistem & Komando',
     period: '2026',
-    tag: 'SYSTEMS',
-    accent: '#F97316',
-    detail: 'Mengoordinasi sistem kedisiplinan, alur operasional, dan komando lapangan untuk sekitar 1.600 siswa.',
+    tag: 'SYSTEMS LEAD',
+    detail:
+      'Mengoordinasi sistem kedisiplinan, alur operasional, dan komando lapangan untuk sekitar 1.600 siswa di lingkungan sekolah.',
   },
   {
     id: 'osis',
-    wave: '02',
+    num: '02',
+    shortTab: 'OSIS',
     code: 'OSIS-02',
     title: 'Sekretaris Umum OSIS',
     org: 'SMK Negeri 2 Purwakarta',
-    scale: 'Tata Kelola Organisasi',
+    scale: 'Tata Kelola & Administrasi',
     period: '2025 - 2026',
-    tag: 'GOVERN',
-    accent: '#38BDF8',
-    detail: 'Memimpin administrasi resmi, surat-menyurat, dokumentasi rapat, serta sinkronisasi program kerja antar sekbid OSIS.',
+    tag: 'GOVERNANCE',
+    detail:
+      'Memimpin administrasi resmi, surat-menyurat, dokumentasi rapat, serta sinkronisasi program kerja antar sekbid OSIS.',
   },
   {
     id: 'gpw',
-    wave: '03',
+    num: '03',
+    shortTab: 'GPW',
     code: 'GPW-03',
     title: 'Battalion Leader',
     org: 'Gapura Panca Waluya',
-    scale: '~200 peserta',
+    scale: '~200 Peserta · Komando Lapangan',
     period: '2025',
     tag: 'COMMAND',
-    accent: '#FDE047',
-    detail: 'Memimpin komando batalyon beranggotakan ~200 peserta dalam pelatihan karakter, ketahanan, dan koordinasi pasukan.',
+    detail:
+      'Memimpin komando batalyon beranggotakan ~200 peserta dalam pelatihan karakter, ketahanan fisik, dan koordinasi pasukan.',
   },
   {
     id: 'scout',
-    wave: '04',
+    num: '04',
+    shortTab: 'PRAMUKA',
     code: 'SCOUT-04',
     title: 'Scout Secretary & Pradana',
     org: 'Ambalan Gajah Mada · Pramuka',
     scale: 'Arsip & Operasi Lapangan',
     period: '2025 - 2026',
     tag: 'FIELD OPS',
-    accent: '#67E8F9',
-    detail: 'Mengelola arsip keanggotaan, korespondensi ambalan, sekaligus memimpin pelaksanaan agenda kepramukaan lapangan.',
+    detail:
+      'Mengelola arsip keanggotaan, korespondensi ambalan, sekaligus memimpin pelaksanaan agenda kepramukaan lapangan.',
   },
   {
     id: 'garuda',
-    wave: '05',
+    num: '05',
+    shortTab: 'GARUDA',
     code: 'GARUDA-05',
     title: 'Ketua Garuda Penegak',
     org: 'Pramuka Garuda Penegak',
     scale: 'Tingkatan Tertinggi 2026',
     period: '2026',
     tag: 'HONOR RANK',
-    accent: '#4ADE80',
-    detail: 'Memegang amanah ketua pada tingkatan tertinggi Pramuka Penegak dengan standar keteladanan, kepemimpinan, dan pengabdian.',
+    detail:
+      'Memegang amanah ketua pada tingkatan tertinggi Pramuka Penegak dengan standar keteladanan, kepemimpinan, dan pengabdian.',
   },
 ]
 
-// Live 8-Bit Space-Shooter Canvas inspired by SEGA 1986 Astro Warrior
-function AstroShooterCanvas({ isPaused, burstSignal, onScoreGain, onManualFire }) {
-  const canvasRef = useRef(null)
-  const containerRef = useRef(null)
-  const prefersReducedMotion = useReducedMotion()
-  const pausedRef = useRef(isPaused)
-  const visibleRef = useRef(true)
-  const pendingVolleyRef = useRef(0)
-  const onScoreRef = useRef(onScoreGain)
+// Authentic 8-Bit Pixel Stepped Circle Clip Path (Direct Homage to ARCADE LIFE Left Portal!)
+const PIXEL_CIRCLE_CLIP =
+  'polygon(30% 0%, 70% 0%, 70% 5%, 82% 5%, 82% 11%, 89% 11%, 89% 18%, 95% 18%, 95% 30%, 100% 30%, 100% 70%, 95% 70%, 95% 82%, 89% 82%, 89% 89%, 82% 89%, 82% 95%, 70% 95%, 70% 100%, 30% 100%, 30% 95%, 18% 95%, 18% 89%, 11% 89%, 11% 82%, 5% 82%, 5% 70%, 0% 70%, 0% 30%, 5% 30%, 5% 18%, 11% 18%, 11% 11%, 18% 11%, 18% 5%, 30% 5%)'
 
-  useEffect(() => {
-    pausedRef.current = isPaused
-  }, [isPaused])
-
-  useEffect(() => {
-    onScoreRef.current = onScoreGain
-  }, [onScoreGain])
-
-  useEffect(() => {
-    if (burstSignal > 0) {
-      pendingVolleyRef.current += 3
-    }
-  }, [burstSignal])
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const box = containerRef.current
-    if (!canvas || !box) return undefined
-
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return undefined
-
-    // Authentic 160x136 low-res pixel grid scaled crisp with pixelated rendering
-    const W = 160
-    const H = 136
-    canvas.width = W
-    canvas.height = H
-    ctx.imageSmoothingEnabled = false
-
-    const stars = Array.from({ length: 42 }, (_, i) => ({
-      x: (i * 37 + 11) % W,
-      y: (i * 23 + 7) % H,
-      speed: i % 3 === 0 ? 1.35 : i % 2 === 0 ? 0.8 : 0.45,
-      color: i % 7 === 0 ? '#FDE047' : i % 5 === 0 ? '#67E8F9' : i % 9 === 0 ? '#F472B6' : '#FFFFFF',
-    }))
-
-    const comets = [
-      { x: 18, y: 14, len: 14, color: '#E879F9' },
-      { x: 128, y: 26, len: 16, color: '#38BDF8' },
-      { x: 112, y: 88, len: 12, color: '#C084FC' },
-    ]
-
-    let shipX = W * 0.5
-    const shipY = H - 24
-    let tick = 0
-    let lastDraw = 0
-    let rafId = 0
-
-    const lasers = []
-    const explosions = []
-    const enemies = [
-      { x: 34, y: 20, vx: 0.75, color: '#38BDF8', trim: '#E0F2FE' },
-      { x: 84, y: 34, vx: -0.9, color: '#67E8F9', trim: '#FDE047' },
-      { x: 126, y: 16, vx: -0.65, color: '#818CF8', trim: '#F472B6' },
-    ]
-
-    const px = (x, y, w, h, color) => {
-      ctx.fillStyle = color
-      ctx.fillRect(Math.floor(x), Math.floor(y), w, h)
-    }
-
-    const drawStarfighter = (cx, cy, frame) => {
-      const x = Math.floor(cx)
-      const y = Math.floor(cy)
-
-      // Twin blazing yellow/orange/red thruster flames (SEGA Astro Warrior signature!)
-      const flameLen = frame % 2 === 0 ? 10 : 7
-      px(x - 6, y + 10, 3, flameLen, '#FDE047')
-      px(x - 5, y + 10, 1, flameLen - 2, '#FFFFFF')
-      px(x - 6, y + 10, 3, 3, '#F97316')
-      px(x + 4, y + 10, 3, flameLen, '#FDE047')
-      px(x + 5, y + 10, 1, flameLen - 2, '#FFFFFF')
-      px(x + 4, y + 10, 3, 3, '#F97316')
-
-      // Outer swept cyan wings
-      px(x - 13, y + 4, 27, 5, '#0F172A')
-      px(x - 12, y + 5, 25, 3, '#22D3EE')
-      px(x - 9, y + 1, 19, 6, '#67E8F9')
-      px(x - 12, y + 3, 4, 2, '#0284C7')
-      px(x + 9, y + 3, 4, 2, '#0284C7')
-
-      // Twin wing laser cannons
-      px(x - 9, y - 2, 2, 5, '#E0F2FE')
-      px(x + 8, y - 2, 2, 5, '#E0F2FE')
-      px(x - 9, y - 3, 2, 1, '#FDE047')
-      px(x + 8, y - 3, 2, 1, '#FDE047')
-
-      // Central nose & fuselage
-      px(x - 4, y - 6, 9, 14, '#A5F3FC')
-      px(x - 2, y - 10, 5, 5, '#E0F2FE')
-      px(x - 1, y - 12, 3, 3, '#FFFFFF')
-      // Cockpit canopy
-      px(x - 2, y - 4, 5, 4, '#0F172A')
-      px(x - 1, y - 3, 3, 2, '#1D4ED8')
-      px(x - 1, y - 3, 1, 1, '#93C5FD')
-      // Thruster nozzles
-      px(x - 6, y + 8, 3, 2, '#38BDF8')
-      px(x + 4, y + 8, 3, 2, '#38BDF8')
-    }
-
-    const drawUfo = (u) => {
-      const x = Math.floor(u.x)
-      const y = Math.floor(u.y)
-      px(x - 4, y - 3, 8, 2, u.trim)
-      px(x - 7, y - 1, 14, 3, u.color)
-      px(x - 5, y + 2, 10, 2, '#1E3A8A')
-      px(x - 4, y, 2, 1, '#0F172A')
-      px(x - 1, y, 2, 1, '#FDE047')
-      px(x + 2, y, 2, 1, '#0F172A')
-    }
-
-    const firePair = (fromX, isHyper = false) => {
-      lasers.push({ x: fromX - 8, y: shipY - 6, vy: isHyper ? -4.2 : -3.4, color: isHyper ? '#FDE047' : '#67E8F9' })
-      lasers.push({ x: fromX + 8, y: shipY - 6, vy: isHyper ? -4.2 : -3.4, color: isHyper ? '#FDE047' : '#67E8F9' })
-      if (isHyper) {
-        lasers.push({ x: fromX, y: shipY - 12, vy: -4.6, color: '#F472B6' })
-      }
-    }
-
-    const renderFrame = (stepPhysics) => {
-      px(0, 0, W, H, '#050814')
-
-      // Diagonal pixel nebula streaks (Astro Warrior cosmic atmosphere)
-      comets.forEach((c) => {
-        for (let i = 0; i < c.len; i += 2) {
-          px(c.x + i, (c.y + i + (stepPhysics ? tick * 0.25 : 0)) % H, 2, 1, c.color)
-        }
-      })
-
-      // Scrolling multi-layer starfield
-      stars.forEach((s) => {
-        if (stepPhysics) {
-          s.y += s.speed
-          if (s.y >= H) {
-            s.y = 0
-            s.x = (s.x + 29) % W
-          }
-        }
-        px(s.x, s.y, 1, 1, s.color)
-      })
-
-      if (stepPhysics) {
-        // Smooth patrol weave across screen
-        shipX = W * 0.5 + Math.sin(tick * 0.045) * 48
-
-        // Continuous automatic arcade firing + hyper bursts on click/selection
-        if (pendingVolleyRef.current > 0 && tick % 4 === 0) {
-          firePair(shipX, true)
-          pendingVolleyRef.current -= 1
-        } else if (tick % 11 === 0) {
-          firePair(shipX, false)
-        }
-
-        // Move UFO saucers
-        enemies.forEach((u, idx) => {
-          u.x += u.vx
-          u.y += Math.sin(tick * 0.08 + idx * 1.9) * 0.18
-          if (u.x < 16) {
-            u.x = 16
-            u.vx = Math.abs(u.vx)
-          } else if (u.x > W - 16) {
-            u.x = W - 16
-            u.vx = -Math.abs(u.vx)
-          }
-        })
-
-        // Advance lasers & check hits against UFOs
-        for (let i = lasers.length - 1; i >= 0; i--) {
-          const l = lasers[i]
-          l.y += l.vy
-          if (l.y < -8) {
-            lasers.splice(i, 1)
-            continue
-          }
-          let hit = false
-          for (let j = 0; j < enemies.length; j++) {
-            const u = enemies[j]
-            if (Math.abs(l.x - u.x) < 10 && Math.abs(l.y - u.y) < 7) {
-              hit = true
-              explosions.push({ x: u.x, y: u.y, life: 12 })
-              // Respawn UFO cleanly at top edge
-              u.x = 22 + ((tick * 19 + j * 47) % (W - 44))
-              u.y = 12 + ((j * 11 + tick) % 24)
-              if (onScoreRef.current) onScoreRef.current(100)
-              break
-            }
-          }
-          if (hit) lasers.splice(i, 1)
-        }
-
-        // Advance pixel explosions
-        for (let i = explosions.length - 1; i >= 0; i--) {
-          explosions[i].life -= 1
-          if (explosions[i].life <= 0) explosions.splice(i, 1)
-        }
-      } else {
-        // Static crisp reduced-motion preview shot
-        px(shipX - 8, 52, 2, 7, '#67E8F9')
-        px(shipX + 8, 52, 2, 7, '#67E8F9')
-        px(shipX - 8, 82, 2, 7, '#FDE047')
-        px(shipX + 8, 82, 2, 7, '#FDE047')
-      }
-
-      // Draw UFO saucers
-      enemies.forEach(drawUfo)
-
-      // Draw lasers
-      lasers.forEach((l) => {
-        px(l.x, l.y, 2, 6, l.color)
-        px(l.x, l.y, 1, 2, '#FFFFFF')
-      })
-
-      // Draw pixel starburst explosions
-      explosions.forEach((ex) => {
-        const r = (13 - ex.life) * 1.1
-        const col = ex.life > 7 ? '#FFFFFF' : ex.life > 4 ? '#FDE047' : '#F97316'
-        px(ex.x - r, ex.y, 2, 2, col)
-        px(ex.x + r, ex.y, 2, 2, col)
-        px(ex.x, ex.y - r, 2, 2, col)
-        px(ex.x, ex.y + r, 2, 2, col)
-        px(ex.x - r * 0.7, ex.y - r * 0.7, 2, 2, '#F472B6')
-        px(ex.x + r * 0.7, ex.y + r * 0.7, 2, 2, '#67E8F9')
-      })
-
-      // Draw player Cyan Starfighter
-      drawStarfighter(shipX, shipY, tick)
-    }
-
-    // Pause animation loop automatically when scrolled off-screen
-    let observer = null
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          visibleRef.current = entries[0]?.isIntersecting ?? true
-        },
-        { threshold: 0.05 }
-      )
-      observer.observe(box)
-    }
-
-    renderFrame(false)
-    if (prefersReducedMotion) {
-      return () => observer?.disconnect()
-    }
-
-    const loop = (now) => {
-      if (!pausedRef.current && visibleRef.current && now - lastDraw >= 42) {
-        tick += 1
-        renderFrame(true)
-        lastDraw = now
-      }
-      rafId = requestAnimationFrame(loop)
-    }
-
-    rafId = requestAnimationFrame(loop)
-    return () => {
-      cancelAnimationFrame(rafId)
-      observer?.disconnect()
-    }
-  }, [prefersReducedMotion])
-
+// Crisp Pixel Gold Coin (ARCADE LIFE Floating Accent)
+function ArcadeCoin({ size = 26, className = '' }) {
   return (
-    <div ref={containerRef} className="relative w-full">
-      <button
-        type="button"
-        onClick={onManualFire}
-        aria-label="Klik layar pesawat ruang angkasa untuk menembakkan laser"
-        className="group relative block w-full aspect-[160/136] bg-[#050814] border-[3px] border-[#38BDF8] shadow-[4px_4px_0px_#1D4ED8] overflow-hidden focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047]"
-      >
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="w-full h-full pixelated block"
+    <svg width={size} height={size} viewBox="0 0 12 12" className={`pixelated flex-none ${className}`} aria-hidden="true">
+      <rect x="4" y="1" width="4" height="1" fill="#78350F" />
+      <rect x="2" y="2" width="2" height="1" fill="#78350F" />
+      <rect x="8" y="2" width="2" height="1" fill="#78350F" />
+      <rect x="1" y="3" width="1" height="6" fill="#78350F" />
+      <rect x="10" y="3" width="1" height="6" fill="#78350F" />
+      <rect x="2" y="9" width="2" height="1" fill="#78350F" />
+      <rect x="8" y="9" width="2" height="1" fill="#78350F" />
+      <rect x="4" y="10" width="4" height="1" fill="#78350F" />
+      <rect x="4" y="2" width="4" height="8" fill="#F59E0B" />
+      <rect x="2" y="3" width="8" height="6" fill="#FACC15" />
+      <rect x="3" y="3" width="2" height="2" fill="#FEF9C3" />
+      <rect x="5" y="4" width="2" height="4" fill="#B45309" />
+      <rect x="5" y="4" width="1" height="3" fill="#FEF08A" />
+    </svg>
+  )
+}
+
+// Crisp Pixel Heart (ARCADE LIFE Floating Accent: full crimson or half silver/red)
+function ArcadeHeart({ size = 26, half = false, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 11 10" className={`pixelated flex-none ${className}`} aria-hidden="true">
+      <rect x="2" y="1" width="3" height="1" fill={half ? '#CBD5E1' : '#DC2626'} />
+      <rect x="6" y="1" width="3" height="1" fill="#DC2626" />
+      <rect x="1" y="2" width="4" height="3" fill={half ? '#CBD5E1' : '#EF4444'} />
+      <rect x="5" y="2" width="5" height="3" fill="#DC2626" />
+      <rect x="2" y="5" width="3" height="2" fill={half ? '#94A3B8' : '#EF4444'} />
+      <rect x="5" y="5" width="4" height="2" fill="#B91C1C" />
+      <rect x="3" y="7" width="2" height="1" fill={half ? '#94A3B8' : '#DC2626'} />
+      <rect x="5" y="7" width="3" height="1" fill="#B91C1C" />
+      <rect x="4" y="8" width="1" height="1" fill={half ? '#64748B' : '#991B1B'} />
+      <rect x="5" y="8" width="2" height="1" fill="#991B1B" />
+      {/* Tiny pixel specular gleam */}
+      <rect x="2" y="2" width="1" height="1" fill="#FFFFFF" />
+      <rect x="3" y="3" width="1" height="1" fill="#FFFFFF" />
+    </svg>
+  )
+}
+
+// 3D-Angled Isometric Cyan Pixel Starfighter (Direct Homage to ASTRO WARRIOR Cruiser, Zero Combat)
+function Pixel3DCruiseShip({ isBoosting }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      className="w-full h-full pixelated select-none drop-shadow-[6px_10px_0px_rgba(2,6,23,0.75)]"
+      aria-hidden="true"
+    >
+      {/* Twin Blazing Golden-Orange Thruster Exhaust Plumes (Stretch when boosting!) */}
+      <g className={isBoosting ? 'opacity-100' : 'opacity-95'}>
+        {/* Left main engine beam */}
+        <polygon
+          points={isBoosting ? '34,82 44,88 12,120 2,114' : '34,82 44,88 18,116 9,110'}
+          fill="#FACC15"
         />
-        <span className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-[#050814]/85 border border-[#38BDF8]/60 font-pixel text-xs text-[#67E8F9]">
-          AUTO-FIRE · KLIK UNTUK HYPER LASER
-        </span>
-      </button>
+        <polygon
+          points={isBoosting ? '36,83 42,87 17,114 11,110' : '36,83 42,87 22,109 16,105'}
+          fill="#FEF9C3"
+        />
+        <polygon points="33,80 43,86 35,95 26,89" fill="#F97316" />
+
+        {/* Right secondary engine beam */}
+        <polygon
+          points={isBoosting ? '64,95 73,99 48,120 39,116' : '64,95 73,99 54,117 45,113'}
+          fill="#FACC15"
+        />
+        <polygon
+          points={isBoosting ? '66,96 71,98 51,116 46,114' : '66,96 71,98 56,112 51,110'}
+          fill="#FEF9C3"
+        />
+        <polygon points="62,93 71,97 64,105 56,101" fill="#F97316" />
+      </g>
+
+      {/* Far Right Swept Wing (3D foreshortened side) */}
+      <polygon points="74,44 96,68 82,88 64,74" fill="#0F172A" />
+      <polygon points="75,48 92,68 81,84 67,72" fill="#0284C7" />
+      <polygon points="76,52 88,67 80,79 70,70" fill="#38BDF8" />
+
+      {/* Tall Swept Left Hero Wing (3D angled perspective like Astro Warrior cover!) */}
+      <polygon points="22,12 56,42 42,74 26,64" fill="#0F172A" />
+      <polygon points="25,17 53,43 41,70 29,61" fill="#A5F3FC" />
+      <polygon points="27,22 49,43 40,63 32,57" fill="#67E8F9" />
+      {/* Dark grey recessed wing detail strip */}
+      <polygon points="31,34 40,42 36,52 29,46" fill="#64748B" />
+      {/* Wingtip accent fins */}
+      <rect x="20" y="10" width="9" height="4" fill="#E0F2FE" />
+      <rect x="44" y="28" width="7" height="3" fill="#0284C7" />
+
+      {/* Main 3D Angled Fuselage Body */}
+      <polygon points="72,28 84,36 68,86 38,76 50,42" fill="#0F172A" />
+      <polygon points="71,32 80,38 66,82 42,74 52,44" fill="#A5F3FC" />
+      <polygon points="71,32 76,36 64,76 50,70 57,46" fill="#E0F2FE" />
+
+      {/* Nose Cone Highlight */}
+      <polygon points="72,28 79,34 73,42 66,36" fill="#FFFFFF" />
+
+      {/* Armored Belly & Twin Thruster Nacelles (3D underside depth) */}
+      <polygon points="40,72 68,82 62,96 34,84" fill="#1E293B" />
+      <polygon points="44,75 63,82 59,92 40,84" fill="#475569" />
+      <rect x="47" y="79" width="5" height="5" fill="#7DD3FC" />
+      <rect x="54" y="82" width="5" height="5" fill="#7DD3FC" />
+
+      {/* Left & Right Glowing Cyan Thruster Rings */}
+      <rect x="33" y="75" width="12" height="9" fill="#0284C7" stroke="#0F172A" strokeWidth="2" />
+      <rect x="36" y="77" width="6" height="5" fill="#67E8F9" />
+      <rect x="61" y="87" width="12" height="9" fill="#0284C7" stroke="#0F172A" strokeWidth="2" />
+      <rect x="64" y="89" width="6" height="5" fill="#67E8F9" />
+
+      {/* Sleek Cockpit Canopy */}
+      <polygon points="62,42 71,47 65,60 56,55" fill="#0F172A" />
+      <polygon points="63,44 69,48 64,57 58,53" fill="#1D4ED8" />
+      <rect x="63" y="45" width="3" height="3" fill="#93C5FD" />
+    </svg>
+  )
+}
+
+// Bottom Arcade Red & Gold Brick Strip (Exact Homage to ARCADE LIFE Footer Border!)
+function ArcadeBrickFloor() {
+  return (
+    <div className="w-full overflow-hidden leading-none select-none border-t-[3px] border-[#0F172A]" aria-hidden="true">
+      <svg viewBox="0 0 640 28" preserveAspectRatio="none" className="w-full h-7 sm:h-8 block pixelated">
+        <rect x="0" y="0" width="640" height="28" fill="#7F1D1D" />
+        {Array.from({ length: 16 }).map((_, i) => {
+          const isGoldBlock = i === 2 || i === 3 || i === 7 || i === 8 || i === 12 || i === 13
+          const x = i * 40
+          return isGoldBlock ? (
+            <g key={i}>
+              <rect x={x + 1} y="1" width="38" height="26" fill="#D97706" stroke="#0F172A" strokeWidth="2" />
+              <rect x={x + 4} y="4" width="32" height="20" fill="#FACC15" />
+              <rect x={x + 4} y="4" width="32" height="4" fill="#FEF08A" />
+              <rect x={x + 7} y="7" width="3" height="3" fill="#92400E" />
+              <rect x={x + 30} y="7" width="3" height="3" fill="#92400E" />
+              <rect x={x + 7} y="19" width="3" height="3" fill="#92400E" />
+              <rect x={x + 30} y="19" width="3" height="3" fill="#92400E" />
+            </g>
+          ) : (
+            <g key={i}>
+              <rect x={x + 1} y="1" width="38" height="12" fill="#DC2626" stroke="#0F172A" strokeWidth="2" />
+              <rect x={x + 3} y="3" width="34" height="3" fill="#F87171" />
+              <rect x={x + 1} y="15" width="18" height="12" fill="#B91C1C" stroke="#0F172A" strokeWidth="2" />
+              <rect x={x + 21} y="15" width="18" height="12" fill="#DC2626" stroke="#0F172A" strokeWidth="2" />
+            </g>
+          )
+        })}
+      </svg>
     </div>
   )
 }
 
 export default function AstroLeadership() {
   const [activeIdx, setActiveIdx] = useState(0)
-  const [score, setScore] = useState(2500)
-  const [isPaused, setIsPaused] = useState(false)
-  const [burstSignal, setBurstSignal] = useState(0)
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+  const [boostPulse, setBoostPulse] = useState(0)
+  const [isBoosting, setIsBoosting] = useState(false)
+  const boostTimerRef = useRef(null)
+  const prefersReducedMotion = useReducedMotion()
 
   const activeMission = LEADERSHIP_MISSIONS[activeIdx]
 
-  const handleScoreGain = useCallback((pts) => {
-    setScore((prev) => prev + pts)
+  useEffect(() => {
+    return () => {
+      if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
+    }
   }, [])
 
-  const triggerFire = useCallback(() => {
-    setBurstSignal((s) => s + 1)
-    setScore((prev) => prev + 250)
-    playLaserSfx()
-  }, [])
+  const triggerJetBoost = (playSound = true) => {
+    setBoostPulse((p) => p + 1)
+    setIsBoosting(true)
+    if (boostTimerRef.current) clearTimeout(boostTimerRef.current)
+    boostTimerRef.current = setTimeout(() => setIsBoosting(false), 520)
+    if (playSound) {
+      playJumpSfx()
+      setTimeout(() => playCoinSfx(), 80)
+    }
+  }
 
   const selectMission = (idx) => {
     setActiveIdx(idx)
-    triggerFire()
+    triggerJetBoost(true)
   }
 
-  const nextMission = () => {
-    setActiveIdx((prev) => (prev + 1) % LEADERSHIP_MISSIONS.length)
-    triggerFire()
+  const stepMission = (delta) => {
+    setActiveIdx((prev) => (prev + delta + LEADERSHIP_MISSIONS.length) % LEADERSHIP_MISSIONS.length)
+    triggerJetBoost(true)
+  }
+
+  const handlePortalPointerMove = (e) => {
+    if (prefersReducedMotion) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({
+      rx: Number((-ny * 22).toFixed(2)),
+      ry: Number((nx * 24).toFixed(2)),
+    })
   }
 
   return (
     <div>
-      <PixelReveal variant="up" className="pixel-window-dark bg-[#050814] text-white overflow-hidden">
-        {/* TOP 1986 SEGA ARCADE HEADER */}
-        <div className="px-5 sm:px-8 py-5 border-b-[3px] border-[#1E293B] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#070B1C]">
-          <div>
-            <h3 className="font-arcade text-4xl sm:text-5xl astro-title-shadow leading-none tracking-wide">
-              ASTRO LEADERSHIP
-            </h3>
-            <p className="text-sm text-sky-200 mt-2">
-              Lima mandat jabatan organisasi Razief dalam mode arcade pesawat ruang angkasa.
-            </p>
+      <PixelReveal variant="up" className="pixel-window-dark bg-[#1D1F23] text-white overflow-hidden">
+        {/* TOP ARCADE LIFE HEADER BAR (Gold Coin Title Left + Crimson Red Nav Strip Right) */}
+        <div className="px-5 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-white/10">
+          <div className="flex items-center gap-3">
+            <ArcadeCoin size={30} className={isBoosting && !prefersReducedMotion ? 'animate-hud-coin' : ''} />
+            <div>
+              <span className="block font-pixel text-xs text-slate-300 leading-none tracking-widest">
+                ARCADE ARCHIVE
+              </span>
+              <h3 className="font-arcade text-2xl sm:text-3xl text-[#FACC15] leading-none mt-0.5">
+                LEADERSHIP ROLES
+              </h3>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="px-4 py-2 bg-[#0F172A] border-2 border-[#FDE047] text-right">
-              <span className="block font-pixel text-xs text-[#67E8F9] leading-none">
-                HIGH SCORE
-              </span>
-              <span className="block font-arcade text-2xl text-[#FDE047] tabular-nums leading-none mt-1">
-                {score.toLocaleString('en-US')} PTS
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={triggerFire}
-              className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-[#DC2626] hover:bg-[#EF4444] text-white font-pixel text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047]"
-            >
-              <Crosshair className="w-4 h-4" aria-hidden="true" />
-              <span>FIRE</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              aria-pressed={isPaused}
-              aria-label={isPaused ? 'Lanjutkan animasi pesawat' : 'Jeda animasi pesawat'}
-              className="pixel-btn inline-flex items-center justify-center w-11 h-11 bg-[#1E293B] hover:bg-[#38BDF8] hover:text-[#050814] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047]"
-            >
-              {isPaused ? (
-                <Play className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Pause className="w-4 h-4" aria-hidden="true" />
-              )}
-            </button>
+          {/* Signature Crimson Red Arcade Nav Bar (Reference ARCADE LIFE!) */}
+          <div
+            role="tablist"
+            aria-label="Pilih jabatan kepemimpinan"
+            className="flex flex-wrap items-center bg-[#B91C1C] border-[3px] border-[#0F172A] shadow-[4px_4px_0px_#0F172A] p-1 gap-1"
+          >
+            {LEADERSHIP_MISSIONS.map((m, idx) => {
+              const selected = idx === activeIdx
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => selectMission(idx)}
+                  className={`min-h-[44px] px-3.5 py-1.5 font-pixel text-sm sm:text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047] ${
+                    selected
+                      ? 'bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A]'
+                      : 'text-white hover:bg-[#991B1B]'
+                  }`}
+                >
+                  {m.shortTab}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        {/* MAIN ARCADE STAGE: LIVE SHOOTING SHIP (LEFT) + 5 LEADERSHIP MANDATES (RIGHT) */}
-        <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
-          {/* LEFT (5 Cols): Live Space-Shooter Fighter Canvas */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <AstroShooterCanvas
-              isPaused={isPaused}
-              burstSignal={burstSignal}
-              onScoreGain={handleScoreGain}
-              onManualFire={triggerFire}
-            />
+        {/* MAIN ARCADE LIFE SPLIT STAGE: STEPPED PIXEL CIRCLE 3D CRUISING JET (LEFT) + ROLE DISPLAY (RIGHT) */}
+        <div className="px-5 sm:px-9 lg:px-12 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* LEFT (5 Cols): Jagged Pixel Circle Portal + Interactive 3D Tilting Cruiser Jet + Coins/Hearts */}
+          <div className="lg:col-span-5 flex items-center justify-center relative">
+            <div className="relative w-[264px] h-[264px] sm:w-[304px] sm:h-[304px]">
+              {/* Crisp Offset Pixel-Circle Drop Shadow Silhouette (Exact ARCADE LIFE Left Shape!) */}
+              <div
+                aria-hidden="true"
+                style={{ clipPath: PIXEL_CIRCLE_CLIP }}
+                className="absolute inset-0 translate-x-2.5 translate-y-2.5 bg-[#9CA3AF]/55"
+              />
 
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#0B1226] border-2 border-[#1E293B] text-xs sm:text-sm">
-              <span className="font-pixel text-[#FDE047]">
-                PUSH MISSION TO FIRE
-              </span>
-              <span className="font-pixel text-sky-300">
-                5 MANDAT AKTIF
-              </span>
+              {/* Interactive 3D Perspective Portal Button */}
+              <button
+                type="button"
+                onClick={() => triggerJetBoost(true)}
+                onPointerMove={handlePortalPointerMove}
+                onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+                aria-label="Pesawat 3D interaktif. Arahkan kursor untuk memiringkan atau klik untuk boost"
+                style={{
+                  clipPath: PIXEL_CIRCLE_CLIP,
+                  perspective: '900px',
+                }}
+                className="group relative w-full h-full bg-[#060B1E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15] overflow-hidden cursor-pointer"
+              >
+                {/* Inner Crisp White Stepped Rim Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 border-[6px] border-white/15"
+                />
+
+                {/* 3D Layered Parallax Cosmos + Cruising Starfighter */}
+                <motion.div
+                  key={boostPulse}
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          rotateX: tilt.rx,
+                          rotateY: tilt.ry,
+                          scale: isBoosting ? 1.07 : 1,
+                          y: isBoosting ? -10 : 0,
+                        }
+                  }
+                  transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="relative w-full h-full flex items-center justify-center"
+                >
+                  {/* Back Z-Layer: Deep Starfield & Diagonal Cosmic Comets */}
+                  <svg
+                    viewBox="0 0 120 120"
+                    style={{ transform: 'translateZ(-24px)' }}
+                    className="absolute inset-0 w-full h-full pixelated pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <rect x="16" y="18" width="2" height="2" fill="#FFFFFF" />
+                    <rect x="92" y="16" width="2" height="2" fill="#67E8F9" />
+                    <rect x="26" y="88" width="2" height="2" fill="#FDE047" />
+                    <rect x="96" y="84" width="2" height="2" fill="#F472B6" />
+                    <rect x="84" y="42" width="2" height="2" fill="#FFFFFF" />
+                    <rect x="20" y="54" width="2" height="2" fill="#38BDF8" />
+                    <rect x="52" y="14" width="2" height="2" fill="#FDE047" />
+                    {/* Diagonal pixel comet streaks (Astro Warrior cosmic feel) */}
+                    <rect x="84" y="22" width="3" height="2" fill="#E879F9" />
+                    <rect x="88" y="26" width="3" height="2" fill="#C084FC" />
+                    <rect x="92" y="30" width="3" height="2" fill="#67E8F9" />
+                    <rect x="14" y="70" width="3" height="2" fill="#38BDF8" />
+                    <rect x="18" y="74" width="3" height="2" fill="#E879F9" />
+                  </svg>
+
+                  {/* Hero Z-Layer: 3D-Angled Cruising Cyan Pixel Starfighter (Zero Combat!) */}
+                  <div
+                    style={{ transform: 'translateZ(42px)' }}
+                    className={`w-[78%] h-[78%] ${prefersReducedMotion ? '' : 'animate-pixel-bob'}`}
+                  >
+                    <Pixel3DCruiseShip isBoosting={isBoosting} />
+                  </div>
+                </motion.div>
+
+                <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 px-2.5 py-0.5 bg-[#0F172A]/85 border border-[#67E8F9]/60 font-pixel text-xs text-[#67E8F9] whitespace-nowrap">
+                  {isBoosting ? 'TURBO BOOST!' : '3D JET · KLIK / GERAK'}
+                </span>
+              </button>
+
+              {/* Floating Pixel Coins & Pixel Hearts Orbiting Right Side of Portal (ARCADE LIFE Signature!) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 sm:-right-7 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4 z-20"
+              >
+                <ArcadeCoin size={28} className={prefersReducedMotion ? '' : 'animate-pixel-bob'} />
+                <div className="flex items-center gap-2 -ml-4">
+                  <ArcadeHeart size={28} half />
+                  <ArcadeHeart size={24} className={prefersReducedMotion ? '' : 'animate-pixel-hop'} />
+                </div>
+                <ArcadeCoin size={26} />
+              </div>
             </div>
           </div>
 
-          {/* RIGHT (7 Cols): Active Mission Spotlight + 5-Row Arcade Rank Selector */}
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            {/* Active Mandate Spotlight Console */}
-            <div className="bg-[#0B1226] border-[3px] border-[#38BDF8] p-5 sm:p-6 shadow-[4px_4px_0px_#1D4ED8]">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-slate-700">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-3 h-3 border border-white/50 flex-none"
-                    style={{ backgroundColor: activeMission.accent }}
-                    aria-hidden="true"
-                  />
-                  <span className="font-pixel text-sm text-[#67E8F9]">
-                    MISSION {activeMission.wave}/05 · {activeMission.code}
-                  </span>
-                </div>
-                <span className="px-2.5 py-0.5 bg-[#FDE047] text-[#050814] font-pixel text-xs">
-                  {activeMission.period}
-                </span>
-              </div>
-
-              <h4 className="font-arcade text-3xl sm:text-4xl text-white leading-tight">
-                {activeMission.title}
-              </h4>
-              <p className="font-pixel text-base text-[#FDE047] mt-1">
-                {activeMission.org} · {activeMission.scale}
-              </p>
-              <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
-                {activeMission.detail}
-              </p>
-
-              <div className="mt-4 pt-3.5 border-t border-slate-700 flex flex-wrap items-center justify-between gap-3">
-                <span className="font-pixel text-sm text-[#4ADE80]">
-                  ROLE CLASS: {activeMission.tag}
-                </span>
-                <button
-                  type="button"
-                  onClick={nextMission}
-                  className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-1.5 bg-[#FDE047] hover:bg-white text-[#050814] font-pixel text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <span>NEXT JABATAN</span>
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* 5-Row Arcade Rank Roster (Zero 3-Col SaaS Cards!) */}
-            <div
-              role="tablist"
-              aria-label="Pilih jabatan kepemimpinan"
-              className="divide-y-2 divide-[#1E293B] border-[3px] border-[#1E293B] bg-[#070B1C]"
-            >
+          {/* RIGHT (7 Cols): ARCADE LIFE Typographic Mission Display */}
+          <div className="lg:col-span-7 flex flex-col items-start lg:items-end text-left lg:text-right">
+            {/* Top Row of 5 Crimson Circular Quick-Jump Badges (Homage to ARCADE LIFE Red Dots!) */}
+            <div className="flex items-center gap-2.5 mb-5" role="group" aria-label="Nomor urutan jabatan">
               {LEADERSHIP_MISSIONS.map((m, idx) => {
                 const selected = idx === activeIdx
                 return (
                   <button
                     key={m.id}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
                     onClick={() => selectMission(idx)}
-                    className={`w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047] ${
+                    aria-pressed={selected}
+                    aria-label={`Jabatan ${m.num}: ${m.title}`}
+                    className={`w-11 h-11 rounded-full border-2 font-pixel text-sm flex items-center justify-center transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] ${
                       selected
-                        ? 'bg-[#1D4ED8] text-white'
-                        : 'text-slate-200 hover:bg-[#0F172A]'
+                        ? 'bg-[#FACC15] text-[#0F172A] border-[#0F172A] scale-110 shadow-[2px_2px_0px_#0F172A]'
+                        : 'bg-[#B91C1C] text-white border-[#0F172A] hover:bg-[#DC2626]'
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`font-pixel text-sm w-6 flex-none ${
-                          selected ? 'text-[#FDE047]' : 'text-slate-400'
-                        }`}
-                      >
-                        {selected ? '▶' : m.wave}
-                      </span>
-                      <div className="min-w-0">
-                        <span className="block font-arcade text-xl leading-tight truncate text-white">
-                          {m.title}
-                        </span>
-                        <span
-                          className={`block text-xs truncate mt-0.5 ${
-                            selected ? 'text-sky-100' : 'text-slate-400'
-                          }`}
-                        >
-                          {m.org} ({m.scale})
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-none">
-                      <span
-                        className={`hidden sm:inline px-2 py-0.5 border font-pixel text-xs ${
-                          selected
-                            ? 'bg-[#FDE047] text-[#050814] border-[#050814]'
-                            : 'bg-[#0F172A] text-sky-300 border-slate-700'
-                        }`}
-                      >
-                        {m.tag}
-                      </span>
-                      <span className="font-pixel text-xs text-slate-300 tabular-nums">
-                        {m.period}
-                      </span>
-                    </div>
+                    {m.num}
                   </button>
                 )
               })}
             </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMission.id}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -10, transition: { duration: 0.1 } }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full flex flex-col items-start lg:items-end"
+              >
+                <p className="font-pixel text-sm sm:text-base text-slate-300 tracking-widest uppercase">
+                  {activeMission.org} · {activeMission.period}
+                </p>
+
+                {/* Signature Arcade Yellow Headline (Matching LOADING... in ARCADE LIFE!) */}
+                <h4 className="font-arcade text-4xl xs:text-5xl sm:text-6xl text-[#FACC15] leading-[0.98] mt-2 tracking-wide">
+                  {activeMission.title.toUpperCase()}
+                </h4>
+
+                <p className="font-pixel text-lg sm:text-xl text-white mt-2.5 tracking-wide">
+                  {activeMission.scale}
+                </p>
+
+                {/* Signature Crisp Light-Ivory Highlight Strip (Matching "...RETRO GAME DAY" in ARCADE LIFE!) */}
+                <div className="mt-4 inline-block bg-[#E5E7EB] text-[#111827] border-2 border-[#0F172A] px-4 py-1.5 shadow-[3px_3px_0px_#0F172A]">
+                  <span className="font-pixel text-base sm:text-lg tracking-wider">
+                    ... {activeMission.code} · {activeMission.tag}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+                  {activeMission.detail}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Interactive Arcade Controls */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => stepMission(-1)}
+                aria-label="Jabatan sebelumnya"
+                className="pixel-btn inline-flex items-center justify-center w-11 h-11 bg-[#2B2E35] hover:bg-[#FACC15] hover:text-[#0F172A] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => stepMission(1)}
+                aria-label="Jabatan berikutnya"
+                className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-[#FACC15] hover:bg-white text-[#0F172A] font-pixel text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>NEXT ROLE</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  triggerJetBoost(true)
+                  playSwipeSfx()
+                }}
+                className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 bg-[#B91C1C] hover:bg-[#DC2626] text-white font-pixel text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+              >
+                <Rocket className="w-4 h-4" aria-hidden="true" />
+                <span>BOOST 3D JET</span>
+              </button>
+            </div>
           </div>
         </div>
+
+        {/* BOTTOM RED & GOLD ARCADE BRICK FLOOR (Exact Homage to ARCADE LIFE Footer!) */}
+        <ArcadeBrickFloor />
       </PixelReveal>
     </div>
   )
