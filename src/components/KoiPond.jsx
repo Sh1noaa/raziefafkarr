@@ -1,92 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { CornerDownLeft, Pause, Play, ArrowUpRight, RotateCcw } from 'lucide-react'
+import { CornerDownLeft, Pause, Play, ArrowUpRight, RotateCcw, Sparkles, ShieldAlert } from 'lucide-react'
 import { PixelReveal, StaggerGroup, StaggerItem } from './PixelMotion'
 
 const PRESET_TOPICS = [
-  { id: 'projects', label: '6 PROYEK', query: 'proyek' },
-  { id: 'stack', label: 'STACK & RASPI', query: 'tech stack raspberry pi' },
-  { id: 'pkl', label: 'PKL DISKOMINFO', query: 'pkl diskominfo' },
-  { id: 'toefl', label: 'TOEFL 557', query: 'toefl' },
-  { id: 'contact', label: 'KONTAK & CV', query: 'kontak cv' },
+  { id: 'projects', label: '6 PROYEK', query: 'Ceritakan 6 proyek terbaru Razief dong!' },
+  { id: 'stack', label: 'STACK & RASPI', query: 'Tech stack dan hobi Raspberry Pi Razief apa saja?' },
+  { id: 'pkl', label: 'PKL DISKOMINFO', query: 'Apa saja yang Razief kerjakan saat PKL di Diskominfo Purwakarta?' },
+  { id: 'toefl', label: 'TOEFL 557', query: 'Berapa skor TOEFL dan prestasi lomba Razief?' },
+  { id: 'contact', label: 'KONTAK & CV', query: 'Bagaimana cara menghubungi atau kolaborasi dengan Razief?' },
 ]
-
-const KNOWLEDGE_ENTRIES = [
-  {
-    id: 'projects',
-    keywords: ['proyek', 'project', 'karya', 'portfolio', 'striv', 'modul', 'arrahman', 'ar-rahman', 'kafka', 'digisafe', 'purwakartakab', 'aplikasi', 'web', 'mobile'],
-    title: '6 PROYEK TERBARU (WEB, MOBILE & SISTEM)',
-    body: 'Razief membangun Striv (Flutter offline-first UTBK/Kedinasan), Pustaka Bahan Ajar (Laravel 13 + payment gateway), KB Ar-Rahman & SPMB Online (React 19 + TypeScript + Express 5), Direktori Purwakartakab.go.id, Franz Kafka Monografi (Next.js 15 + halftone canvas), dan DigiSafe Purwakarta.',
-    ctaLabel: 'BUKA KONSOL PROYEK',
-    ctaHref: '#projects',
-  },
-  {
-    id: 'stack',
-    keywords: ['stack', 'tech', 'teknologi', 'bahasa', 'code', 'coding', 'flutter', 'react', 'laravel', 'typescript', 'python', 'rust', 'iot', 'raspberry', 'raspi', 'linux', 'hardware'],
-    title: 'TECH STACK, KEAMANAN & RASPBERRY PI',
-    body: 'Sehari-hari menggunakan TypeScript, React, Next.js, Flutter/Dart, Laravel/PHP, Node.js, Python, MySQL, dan Supabase. Di luar web dan mobile, Razief aktif mengoprek Raspberry Pi (IoT, Linux, jaringan) serta menerapkan keamanan web ketat (strict CSP, SRI, validasi input).',
-    ctaLabel: 'BUKA STUDIO RPG',
-    ctaHref: '#about',
-  },
-  {
-    id: 'pkl',
-    keywords: ['pkl', 'magang', 'intern', 'diskominfo', 'kerja', 'pengalaman', 'experience', 'pemerintah', 'purwakarta'],
-    title: 'PKL APPLICATION DEVELOPER DISKOMINFO',
-    body: 'Selama PKL 2026 di Dinas Komunikasi dan Informatika Kabupaten Purwakarta, Razief mengelola aplikasi internal pemerintahan serta merancang Direktori Subdomain purwakartakab.go.id, katalog layanan digital desa.id, dan platform literasi keamanan siber DigiSafe Purwakarta.',
-    ctaLabel: 'LIHAT QUEST PKL',
-    ctaHref: '#sertifikasi',
-  },
-  {
-    id: 'toefl',
-    keywords: ['toefl', 'sertifikat', 'bahasa', 'inggris', 'english', '557', 'prestasi', 'juara', 'medali', 'lomba', 'arjuna', 'logicfest', 'marinir'],
-    title: 'TOEFL PREDICTION 557 & PRESTASI',
-    body: 'Memperoleh skor TOEFL Prediction Test 557 (Listening 54, Structure 54, Reading 59) dari Central Course, Kampung Inggris, Pare (berlaku hingga 13 Sep 2028). Juga peraih Juara Umum Arjuna (3 Emas), Juara Umum LOGICFEST, Quick Math Vol 2, dan Purna Gapura Pancawaluya VII.',
-    ctaLabel: 'LIHAT SERTIFIKAT',
-    ctaHref: '#sertifikasi',
-  },
-  {
-    id: 'org',
-    keywords: ['osis', 'organisasi', 'leader', 'kepemimpinan', 'pramuka', 'garuda', 'pasusja', 'xtik', 'sekolah', 'smk', 'smkn'],
-    title: 'SEKRETARIS UMUM OSIS & 5 MANDAT',
-    body: 'Pelajar RPL SMKN 2 Purwakarta yang memegang amanah Sekretaris Umum OSIS, Koordinator Taruna (~1.600 siswa), Komandan Batalyon Gapura Panca Waluya (~200 peserta), Scout Secretary & Pradana, serta Ketua Pramuka Garuda Penegak 2026.',
-    ctaLabel: 'BUKA PROFIL PENDIDIKAN',
-    ctaHref: '#progression',
-  },
-  {
-    id: 'contact',
-    keywords: ['kontak', 'contact', 'hubungi', 'hire', 'kolaborasi', 'email', 'wa', 'whatsapp', 'github', 'jobstreet', 'cv', 'resume', 'pdf'],
-    title: 'TERBUKA UNTUK KOLABORASI & KERJA',
-    body: 'Razief berbasis di Purwakarta, Jawa Barat dan terbuka untuk diskusi proyek web/mobile, kolaborasi komunitas, maupun peluang magang dan kerja. CV PDF terbaru dan seluruh tautan resmi (Email, WhatsApp, GitHub Sh1noaa, JobStreet, Instagram) tersedia langsung.',
-    ctaLabel: 'BUKA KANAL KONTAK',
-    ctaAction: 'contact',
-  },
-]
-
-function matchPondQuery(raw) {
-  const clean = raw.trim().toLowerCase()
-  if (!clean) return null
-
-  let bestEntry = null
-  let bestScore = 0
-  const tokens = clean.split(/[\s,?.!/-]+/).filter(Boolean)
-
-  for (const entry of KNOWLEDGE_ENTRIES) {
-    let score = 0
-    for (const kw of entry.keywords) {
-      if (clean.includes(kw)) score += 3
-      for (const tok of tokens) {
-        if (tok.length >= 2 && (kw.includes(tok) || tok.includes(kw))) score += 1
-      }
-    }
-    if (score > bestScore) {
-      bestScore = score
-      bestEntry = entry
-    }
-  }
-
-  if (bestEntry && bestScore > 0) return { matched: true, entry: bestEntry }
-  return { matched: false, query: raw.trim() }
-}
 
 const KOI_TYPES = [
   { base: '#E0532C', accent: '#FFF7ED', fin: '#FDBA74', glyph: '#FFFBEB', scale: 1.08 },
@@ -100,7 +23,11 @@ const MOSAIC_GLYPHS = ['#', '%', '@', '+', '=', ':', '~', '0', '1']
 
 export default function KoiPond({ onOpenContact }) {
   const [query, setQuery] = useState('')
-  const [result, setResult] = useState(null)
+  const [activeTopicId, setActiveTopicId] = useState(null)
+  const [honeypot, setHoneypot] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [response, setResponse] = useState(null)
   const [isCardActive, setIsCardActive] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const prefersReducedMotion = useReducedMotion()
@@ -109,18 +36,25 @@ export default function KoiPond({ onOpenContact }) {
   const canvasRef = useRef(null)
   const cardRef = useRef(null)
   const inputRef = useRef(null)
+  const abortRef = useRef(null)
   const pointerRef = useRef({ x: -999, y: -999, active: false })
   const ripplesRef = useRef([])
   const cardPartingRef = useRef(false)
   const pausedRef = useRef(false)
 
   useEffect(() => {
-    cardPartingRef.current = isCardActive || query.trim().length > 0 || result !== null
-  }, [isCardActive, query, result])
+    cardPartingRef.current = isCardActive || query.trim().length > 0 || response !== null || isLoading
+  }, [isCardActive, query, response, isLoading])
 
   useEffect(() => {
     pausedRef.current = isPaused
   }, [isPaused])
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort()
+    }
+  }, [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -135,6 +69,7 @@ export default function KoiPond({ onOpenContact }) {
     const cell = 11
     let rafId = 0
     let tick = 0
+    let isVisible = true
 
     const initFish = () =>
       KOI_TYPES.map((spec, idx) => {
@@ -332,6 +267,17 @@ export default function KoiPond({ onOpenContact }) {
       })
     }
 
+    let observer = null
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true
+        },
+        { threshold: 0.05 }
+      )
+      observer.observe(container)
+    }
+
     resize()
     fishes = initFish()
     drawGridAndRipples()
@@ -344,10 +290,15 @@ export default function KoiPond({ onOpenContact }) {
     }
     window.addEventListener('resize', onResize)
 
-    if (prefersReducedMotion) return () => window.removeEventListener('resize', onResize)
+    if (prefersReducedMotion) {
+      return () => {
+        window.removeEventListener('resize', onResize)
+        observer?.disconnect()
+      }
+    }
 
     const loop = () => {
-      if (!pausedRef.current) {
+      if (!pausedRef.current && isVisible) {
         tick += 1
         stepFishes()
         drawGridAndRipples()
@@ -360,27 +311,73 @@ export default function KoiPond({ onOpenContact }) {
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('resize', onResize)
+      observer?.disconnect()
     }
   }, [prefersReducedMotion])
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const matched = matchPondQuery(query)
-    if (!matched) {
-      setResult(null)
+  const askOracle = async (rawMessage, topicId = null) => {
+    const clean = rawMessage.trim()
+    if (clean.length < 2) {
+      setErrorMsg('Tuliskan pertanyaan minimal 2 karakter.')
       return
     }
-    setResult(matched)
+
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+
+    setActiveTopicId(topicId)
+    setErrorMsg('')
+    setIsLoading(true)
+
+    try {
+      const res = await fetch('/api/pond-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: clean, website: honeypot }),
+        signal: controller.signal,
+      })
+
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.ok) {
+        setErrorMsg(data?.error || 'Koneksi ke Kolam AI gagal. Silakan coba lagi sebentar.')
+        setIsLoading(false)
+        return
+      }
+
+      setResponse({
+        question: clean,
+        reply: data.reply,
+        gated: Boolean(data.gated),
+        mode: data.mode || 'ai',
+        suggestedAction: data.suggestedAction || null,
+      })
+    } catch (err) {
+      if (err?.name !== 'AbortError') {
+        setErrorMsg('Tidak dapat terhubung ke Kolam AI. Periksa koneksi lalu coba lagi.')
+      }
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    askOracle(query, null)
   }
 
   const handleChipClick = (topic) => {
     setQuery(topic.query)
-    setResult(matchPondQuery(topic.query))
+    askOracle(topic.query, topic.id)
   }
 
   const handleClear = () => {
+    abortRef.current?.abort()
     setQuery('')
-    setResult(null)
+    setActiveTopicId(null)
+    setResponse(null)
+    setErrorMsg('')
+    setIsLoading(false)
     inputRef.current?.focus()
   }
 
@@ -411,7 +408,6 @@ export default function KoiPond({ onOpenContact }) {
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none block" />
 
-      {/* Spacious Centered Koi Oracle Block (Zero Eyebrow Kicker) */}
       <div className="relative z-10 w-full max-w-2xl flex flex-col items-center text-center">
         <PixelReveal variant="pop" className="mb-8 bg-[#FAF9F5]/92 px-5 py-3">
           <h2
@@ -421,24 +417,34 @@ export default function KoiPond({ onOpenContact }) {
             TANYA KOLAM RAZIEF.
           </h2>
           <p className="text-sm sm:text-base text-neutral-800 mt-3 max-w-lg mx-auto leading-relaxed">
-            Ketik topik apa saja tentang portofolio saya. Ikan koi pixel otomatis menepi saat kamu
-            mulai mengetik.
+            Asisten AI khusus seputar Razief Afkar Rusli. Tanya proyek, PKL, organisasi, TOEFL,
+            atau kontak; topik di luar Razief otomatis diblokir gate.
           </p>
         </PixelReveal>
 
-        <PixelReveal variant="up" delay={0.12} className="w-full">
-          <div
-            ref={cardRef}
-            className="w-full bg-white pixel-window p-6 sm:p-8 text-left"
-          >
+        <PixelReveal variant="up" delay={0.1} className="w-full">
+          <div ref={cardRef} className="w-full bg-white pixel-window p-6 sm:p-8 text-left">
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+              {/* Hidden honeypot field against automated spam bots */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="sr-only"
+              />
+
               <label htmlFor="pond-query-input" className="sr-only">
-                Tanyakan informasi portofolio Razief Afkar Rusli
+                Tanyakan informasi seputar Razief Afkar Rusli
               </label>
               <input
                 ref={inputRef}
                 id="pond-query-input"
                 type="text"
+                maxLength={240}
                 value={query}
                 onFocus={() => setIsCardActive(true)}
                 onBlur={() => setIsCardActive(false)}
@@ -446,20 +452,21 @@ export default function KoiPond({ onOpenContact }) {
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') handleClear()
                 }}
-                placeholder="Misal: proyek Flutter, Raspberry Pi, PKL, TOEFL..."
+                placeholder="Tanya bebas soal Razief: proyek, PKL, OSIS, TOEFL..."
                 className="flex-1 min-h-[48px] px-4 py-2.5 bg-[#FAF9F5] border-[3px] border-[#111827] text-sm sm:text-base text-[#111827] placeholder:text-neutral-500 focus:outline-none focus:bg-white focus:border-[#1D4ED8]"
               />
 
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
-                  className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#1D4ED8] text-white font-pixel text-base hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                  disabled={isLoading}
+                  className="pixel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 bg-[#1D4ED8] text-white font-pixel text-base hover:bg-[#1E40AF] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                 >
-                  <span>TANYA</span>
+                  <span>{isLoading ? 'TUNGGU...' : 'TANYA AI'}</span>
                   <CornerDownLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
 
-                {(query || result) && (
+                {(query || response || errorMsg) && (
                   <button
                     type="button"
                     onClick={handleClear}
@@ -472,69 +479,114 @@ export default function KoiPond({ onOpenContact }) {
               </div>
             </form>
 
-            {/* Staggered Topic Chips popping in one by one */}
+            {/* Staggered Starter Chips with Active State (Fixes F30) */}
             <StaggerGroup
               stagger={0.065}
-              delayChildren={0.14}
+              delayChildren={0.12}
               className="mt-5 flex flex-wrap justify-center sm:justify-start gap-2.5"
             >
-              {PRESET_TOPICS.map((topic) => (
-                <StaggerItem key={topic.id} variant="pop">
-                  <button
-                    type="button"
-                    onClick={() => handleChipClick(topic)}
-                    className="min-h-[44px] px-3.5 py-1.5 bg-[#FAF9F5] hover:bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-sm text-[#111827] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                  >
-                    {topic.label}
-                  </button>
-                </StaggerItem>
-              ))}
+              {PRESET_TOPICS.map((topic) => {
+                const isSelected = activeTopicId === topic.id
+                return (
+                  <StaggerItem key={topic.id} variant="pop">
+                    <button
+                      type="button"
+                      disabled={isLoading}
+                      aria-pressed={isSelected}
+                      onClick={() => handleChipClick(topic)}
+                      className={`min-h-[44px] px-3.5 py-1.5 border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-pixel text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                        isSelected
+                          ? 'bg-[#1D4ED8] text-white'
+                          : 'bg-[#FAF9F5] hover:bg-[#FEF08A] text-[#111827]'
+                      }`}
+                    >
+                      {topic.label}
+                    </button>
+                  </StaggerItem>
+                )
+              })}
             </StaggerGroup>
 
-            {result && (
+            {/* Loading State */}
+            {isLoading && (
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 pt-5 border-t-[3px] border-dashed border-[#111827]/20 animate-fadeIn"
+                className="mt-6 pt-5 border-t-[3px] border-dashed border-[#111827]/20 flex items-center gap-3 text-sm text-[#1D4ED8]"
               >
-                {result.matched ? (
-                  <div>
-                    <h3 className="font-arcade text-xl sm:text-2xl text-[#1D4ED8] leading-snug">
-                      {result.entry.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-neutral-800 mt-2.5 leading-relaxed">
-                      {result.entry.body}
-                    </p>
+                <Sparkles className="w-4 h-4 animate-pulse flex-none" aria-hidden="true" />
+                <span className="font-pixel text-base">KOLAM AI SEDANG MENJAWAB...</span>
+              </div>
+            )}
 
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      {result.entry.ctaAction === 'contact' ? (
-                        <button
-                          type="button"
-                          onClick={onOpenContact}
-                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
-                        >
-                          <span>{result.entry.ctaLabel}</span>
-                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        </button>
-                      ) : (
-                        <a
-                          href={result.entry.ctaHref}
-                          className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
-                        >
-                          <span>{result.entry.ctaLabel}</span>
-                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
+            {/* Error State */}
+            {!isLoading && errorMsg && (
+              <div
+                role="alert"
+                className="mt-6 p-4 bg-[#FEF2F2] border-2 border-[#B91C1C] text-sm text-[#991B1B]"
+              >
+                {errorMsg}
+              </div>
+            )}
+
+            {/* AI / Gate Response Panel */}
+            {!isLoading && response && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mt-6 p-5 border-[3px] animate-fadeIn ${
+                  response.gated
+                    ? 'bg-[#FFFBEB] border-[#B45309]'
+                    : 'bg-[#FAF9F5] border-[#111827]'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 border-2 border-[#111827] font-pixel text-xs ${
+                      response.gated
+                        ? 'bg-[#FEF08A] text-[#111827]'
+                        : 'bg-[#1D4ED8] text-white'
+                    }`}
+                  >
+                    {response.gated ? (
+                      <>
+                        <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>SCOPE GATE · KHUSUS RAZIEF</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{response.mode === 'ai' ? 'GEMINI AI · RAZIEF ORACLE' : 'RAZIEF ORACLE'}</span>
+                      </>
+                    )}
+                  </span>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#111827] leading-relaxed whitespace-pre-line">
+                  {response.reply}
+                </p>
+
+                {response.suggestedAction && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {response.suggestedAction.action === 'contact' ? (
+                      <button
+                        type="button"
+                        onClick={onOpenContact}
+                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
+                      >
+                        <span>{response.suggestedAction.label}</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <a
+                        href={response.suggestedAction.href}
+                        className="pixel-btn inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2 bg-[#111827] text-white font-pixel text-sm sm:text-base hover:bg-[#1D4ED8]"
+                      >
+                        <span>{response.suggestedAction.label}</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                ) : (
-                  <p className="text-sm text-neutral-700 leading-relaxed">
-                    Belum ada catatan untuk{' '}
-                    <strong className="text-[#111827]">&ldquo;{result.query}&rdquo;</strong>. Coba
-                    kata kunci: <strong>proyek</strong>, <strong>Raspberry Pi</strong>,{' '}
-                    <strong>PKL</strong>, <strong>TOEFL</strong>, <strong>OSIS</strong>, atau{' '}
-                    <strong>kontak</strong>.
-                  </p>
                 )}
               </div>
             )}
@@ -542,7 +594,7 @@ export default function KoiPond({ onOpenContact }) {
         </PixelReveal>
       </div>
 
-      {/* Bottom-left Koi Pause Control (keeps bottom-right completely clear for QuickDock!) */}
+      {/* Bottom-left Koi Pause Control */}
       <div className="absolute bottom-5 left-4 sm:bottom-8 sm:left-8 z-10 flex items-center gap-2">
         <span className="hidden sm:inline font-pixel text-sm text-[#111827] bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] px-3 py-1.5">
           5 ASCII KOI · KLIK AIR
